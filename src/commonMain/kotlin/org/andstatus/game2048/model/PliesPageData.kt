@@ -2,34 +2,49 @@ package org.andstatus.game2048.model
 
 import korlibs.io.serialization.json.Json
 import korlibs.io.serialization.json.toJson
-import kotlinx.atomicfu.AtomicRef
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
 import org.andstatus.game2048.MyContext
-import org.andstatus.game2048.initAtomicReference
 import org.andstatus.game2048.myLog
-import org.andstatus.game2048.update
-import kotlin.math.abs
 
 private const val keyPlies = "plies"
 
-class PliesPageData(val myContext: MyContext) {
-    init {
-        pliesMapRef.value = emptyMap()
+class PliesPageData(private val myContext: MyContext) {
+    private val lock = SynchronizedObject()
+    private val pages = linkedMapOf<Pair<Int, Int>, List<Ply>>()
+
+    fun isLoaded(gameId: Int, pageNumber: Int): Boolean = synchronized(lock) {
+        (gameId to pageNumber) in pages
     }
 
-    fun readPlies(
+    fun load(shortRecord: ShortRecord, pageNumber: Int): List<Ply> = synchronized(lock) {
+        val key = shortRecord.id to pageNumber
+        val plies = pages[key] ?: run {
+            val storageKey = storageKey(shortRecord.id, pageNumber)
+            val data = myContext.storage.getOrNull(storageKey)
+            if (data == null) {
+                myLog("Missing game history page $storageKey")
+                emptyList()
+            } else {
+                SequenceLineReader(sequenceOf(data)).use { readPlies(shortRecord, pageNumber, it, true) }
+            }
+        }
+        cache(key, plies)
+        plies
+    }
+
+    fun readSharedPlies(shortRecord: ShortRecord, pageNumber: Int, reader: SequenceLineReader): List<Ply> =
+        readPlies(shortRecord, pageNumber, reader, false)
+
+    private fun readPlies(
         shortRecord: ShortRecord,
         pageNumber: Int,
-        readerIn: SequenceLineReader,
+        reader: SequenceLineReader,
         readAll: Boolean
     ): List<Ply> {
         if (shortRecord.isStub) return emptyList()
 
-        val list: MutableList<Ply> = ArrayList()
-        val storageKey = storageKey(shortRecord.id, pageNumber)
-        val reader: SequenceLineReader = if (readerIn.isEmpty) {
-            myContext.storage.getOrNull(storageKey)
-                ?.let { SequenceLineReader(sequenceOf(it)) } ?: emptySequenceLineReader
-        } else readerIn
+        val list = ArrayList<Ply>()
         reader.readNext { strReader ->
             while (strReader.hasMore && (readAll || list.size < myContext.settings.pliesPageSize)) {
                 Json.parse(strReader)
@@ -38,78 +53,40 @@ class PliesPageData(val myContext: MyContext) {
             }
         }.onFailure {
             myLog("Failed to parse page $pageNumber, loaded ${list.size} plies, pos:${reader.posFromInput}: $it")
-        }.onSuccess {
-            myLog(
-                "Loaded ${list.size} plies of $storageKey from " +
-                    if (readerIn.isEmpty) "storage" else readerIn::class.simpleName
-            )
         }
-        update(shortRecord, pageNumber, list)
         return list
     }
 
-    fun update(
-        shortRecord: ShortRecord,
-        pageNumber: Int,
-        list: List<Ply>
-    ) {
-        pliesMapRef.update {
-            val map: MutableMap<Int, List<Ply>> = HashMap(it)
-            val mapKey = mapKey(shortRecord.id, pageNumber)
-            map[mapKey] = list
-            if (map.size > maxPagesStored) {
-                map.keys.maxByOrNull { key -> abs(key - mapKey) }?.let { keyToDelete ->
-                    myLog("Removing key $keyToDelete to store $mapKey")
-                    map.remove(keyToDelete)
-                }
-            }
-            map
-        }
-    }
-
-    fun save(shortRecord: ShortRecord, pageNumber: Int) {
+    fun save(shortRecord: ShortRecord, pageNumber: Int, plies: List<Ply>) {
         if (shortRecord.isStub) return
 
-        if (isLoaded(shortRecord.id, pageNumber)) {
-            val plies = getPlies(shortRecord.id, pageNumber)
+        synchronized(lock) {
+            val key = storageKey(shortRecord.id, pageNumber)
             if (plies.isEmpty()) {
-                shortRecord.myContext.storage.remove(storageKey(shortRecord.id, pageNumber))
+                myContext.storage.remove(key)
             } else {
-                shortRecord.myContext.storage[storageKey(shortRecord.id, pageNumber)] = toJson(plies)
+                myContext.storage[key] = toJson(plies)
             }
+            cache(shortRecord.id to pageNumber, plies)
         }
     }
 
-    /**
-     * @return true if the page was found in storage
-     */
-    fun remove(gameId: Int, pageNumber: Int): Boolean {
-        pliesMapRef.update {
-            val map: MutableMap<Int, List<Ply>> = HashMap(it)
-            map.remove(mapKey(gameId, pageNumber))
-            map
-        }
-        val storageKey = storageKey(gameId, pageNumber)
-        return myContext.storage.remove(storageKey).also {
-            val old = myContext.storage.getOrNull(storageKey)
-            if (old != null) {
-                myLog("Still stored after removal $storageKey: $old")
-            }
-        }
+    /** Returns true if the page was found in storage. */
+    fun remove(gameId: Int, pageNumber: Int): Boolean = synchronized(lock) {
+        pages.remove(gameId to pageNumber)
+        myContext.storage.remove(storageKey(gameId, pageNumber))
+    }
+
+    private fun cache(key: Pair<Int, Int>, plies: List<Ply>) {
+        pages.remove(key)
+        pages[key] = plies
+        if (pages.size > maxPagesStored) pages.remove(pages.keys.first())
     }
 
     companion object {
         private const val maxPagesStored = 5
-        private val pliesMapRef: AtomicRef<Map<Int, List<Ply>>> = initAtomicReference(emptyMap())
-
-        fun isLoaded(gameId: Int, pageNumber: Int): Boolean = pliesMapRef.value[mapKey(gameId, pageNumber)] != null
-
-        fun getPlies(gameId: Int, pageNumber: Int): List<Ply> =
-            pliesMapRef.value[mapKey(gameId, pageNumber)] ?: emptyList()
 
         private fun storageKey(gameId: Int, pageNumber: Int): String = "$keyPlies${gameId}.$pageNumber"
-
-        private fun mapKey(gameId: Int, pageNumber: Int): Int = gameId * 1000 + pageNumber
 
         fun toJson(plies: List<Ply>): String = StringBuilder().also { stringBuilder ->
             plies.forEach { ply ->

@@ -163,12 +163,7 @@ class History(
         ?.makeGameRecord()
 
     val plyToRedo: Ply?
-        get() = currentGame.let { game ->
-            when {
-                redoPlyPointer < 1 || redoPlyPointer > game.gamePlies.size -> null
-                else -> game.gamePlies[redoPlyPointer]
-            }
-        }
+        get() = currentGame.gamePlies.getOrNull(redoPlyPointer)
 
     fun add(position: PlyAndPosition) = currentGame.let { game ->
         currentGameRef.value = when (position.ply.plyEnum) {
@@ -234,43 +229,33 @@ class History(
         }
     }
 
-    fun canUndo(): Boolean = currentGame.let { game ->
-        myContext.settings.allowUndo &&
-            redoPlyPointer != 1 && redoPlyPointer != 2 &&
-            game.gamePlies.size > 1 &&
-            (redoPlyPointer > 2 || game.gamePlies.lastOrNull()?.player == PlayerEnum.COMPUTER)
-    }
+    fun canUndo(): Boolean = previousPly(currentGame.gamePlies) != null
 
-    fun undo(): Ply? = currentGame.let { game ->
-        if (!canUndo()) {
-            return null
-        } else if (redoPlyPointer < 1 && game.gamePlies.size > 0) {
-            // Point to the last ply
-            redoPlyPointer = game.gamePlies.size
-        } else if (redoPlyPointer > 1 && redoPlyPointer <= game.gamePlies.size + 1)
-            redoPlyPointer--
-        else {
-            return null
+    fun undo(): Ply? {
+        val plies = currentGame.gamePlies
+        return previousPly(plies)?.also {
+            redoPlyPointer = previousPlyNumber(plies)
         }
-        return plyToRedo
     }
 
-    fun canRedo(): Boolean = currentGame.let { game ->
-        return redoPlyPointer > 0 && redoPlyPointer <= game.gamePlies.size
+    private fun previousPlyNumber(plies: GamePlies): Int =
+        if (redoPlyPointer < 1) plies.size else redoPlyPointer - 1
+
+    private fun previousPly(plies: GamePlies): Ply? {
+        if (!myContext.settings.allowUndo || redoPlyPointer in 1..2 || plies.size <= 1) return null
+
+        return plies.getOrNull(previousPlyNumber(plies))
+            ?.takeIf { redoPlyPointer > 2 || it.player == PlayerEnum.COMPUTER }
     }
 
-    fun redo(): Ply? = currentGame.let { game ->
-        if (canRedo()) {
-            return plyToRedo?.also {
-                if (redoPlyPointer < game.gamePlies.size)
-                    redoPlyPointer++
-                else {
-                    redoPlyPointer = 0
-                }
-            }
+    fun canRedo(): Boolean = plyToRedo != null
+
+    fun redo(): Ply? {
+        val plies = currentGame.gamePlies
+        if (redoPlyPointer !in 0..plies.size) redoPlyPointer = 0
+        return plies.getOrNull(redoPlyPointer)?.also {
+            redoPlyPointer = if (redoPlyPointer < plies.size) redoPlyPointer + 1 else 0
         }
-        redoPlyPointer = 0
-        return null
     }
 
     fun gotoBookmark(position: GamePosition) = currentGame.let { game ->

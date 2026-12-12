@@ -11,53 +11,35 @@ class PliesPage(
     val pageNumber: Int,
     val firstPlyNumber: Int,
     val count: Int,
-    iPlies: List<Ply>?,
+    unsavedPlies: List<Ply>?,
     val isFirstEmpty: Boolean = false
 ) {
-    init {
-        iPlies?.let {
-            if (!isFirstEmpty) {
-                shortRecord.myContext.pliesPageData.update(shortRecord, pageNumber, it)
-            }
-        }
+    // Keep unsaved moves with the page until storage accepts them.
+    private val pending = atomic(unsavedPlies)
+    private val pageData get() = shortRecord.myContext.pliesPageData
+
+    val nextPageFirstPlyNumber get() = firstPlyNumber + count
+    val size get() = count
+    val loaded get() = isFirstEmpty || pending.value != null || pageData.isLoaded(shortRecord.id, pageNumber)
+
+    fun load(): List<Ply> =
+        if (isFirstEmpty) emptyList() else pending.value ?: pageData.load(shortRecord, pageNumber)
+
+    fun take(n: Int): PliesPage {
+        val plies = load().take(n)
+        return PliesPage(shortRecord, pageNumber, firstPlyNumber, plies.size, plies)
     }
 
-    val nextPageFirstPlyNumber get() = firstPlyNumber + size
-
-    val loaded get() = isFirstEmpty || PliesPageData.isLoaded(shortRecord.id, pageNumber)
-    val saved get() = savedRef.value
-    private val savedRef = atomic(isFirstEmpty)
-
-    val plies: List<Ply> get() = if (isFirstEmpty) emptyList() else PliesPageData.getPlies(shortRecord.id, pageNumber)
-
-    fun load(): PliesPage {
-        if (!isFirstEmpty && !loaded) {
-            shortRecord.myContext.pliesPageData.readPlies(shortRecord, pageNumber, emptySequenceLineReader, true)
-            savedRef.value = true
-        }
-        return this
-    }
-
-    val size: Int get() = if (loaded) plies.size else count
-
-    operator fun get(index: Int): Ply = plies[index]
-
-    operator fun plus(ply: Ply): PliesPage = PliesPage(
-        shortRecord, pageNumber, firstPlyNumber, plies.size + 1,
-        plies + ply
-    )
-
-    fun take(n: Int): PliesPage = with(load()) {
-        PliesPage(shortRecord, pageNumber, firstPlyNumber, n, plies.take(n))
-    }
-
-    fun toLongString(): String = plies.mapIndexed { ind, playerMove ->
+    fun toLongString(): String = load().mapIndexed { ind, playerMove ->
         "\n" + (ind + 1).toString() + ":" + playerMove
     }.toString()
 
     fun save(): PliesPage {
-        if (loaded && savedRef.compareAndSet(false, true)) {
-            shortRecord.myContext.pliesPageData.save(shortRecord, pageNumber)
+        if (!isFirstEmpty && !shortRecord.isStub) {
+            pending.value?.let { plies ->
+                pageData.save(shortRecord, pageNumber, plies)
+                pending.value = null
+            }
         }
         return this
     }
@@ -68,7 +50,7 @@ class PliesPage(
         keyCount to count
     )
 
-    fun toJson(): String = PliesPageData.toJson(PliesPageData.getPlies(shortRecord.id, pageNumber))
+    fun toJson(): String = PliesPageData.toJson(load())
 
     companion object {
         fun fromSharedJson(
@@ -77,7 +59,7 @@ class PliesPage(
             plyNumber: Int,
             reader: SequenceLineReader
         ): PliesPage =
-            shortRecord.myContext.pliesPageData.readPlies(shortRecord, pageNumber, reader, false).let {
+            shortRecord.myContext.pliesPageData.readSharedPlies(shortRecord, pageNumber, reader).let {
                 PliesPage(shortRecord, pageNumber, plyNumber, it.size, it)
             }
 

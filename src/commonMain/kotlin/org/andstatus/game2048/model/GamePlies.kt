@@ -24,56 +24,46 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
     val lastPage get() = pages.last()
 
     val isReady: Boolean
-        get() = if (reader.isEmpty) {
-            lastPage.loaded
-        } else {
-            pliesLoaded.isInitialized()
-        }
-    private val pliesLoaded: Lazy<Boolean> = lazy {
-        if (reader.isEmpty) {
-            lastPage.load()
-        } else {
-            var pageNumber = 1
-            var plyNumber = 1
-            while (reader.hasMore) {
-                val page = PliesPage.fromSharedJson(shortRecord, pageNumber, plyNumber, reader)
-                    .save()
-                if (page.size == 0) break
+        get() = if (reader.isEmpty) lastPage.loaded else sharedPliesLoaded.isInitialized()
 
-                pagesRef.value = if (pageNumber == 1) listOf(page) else pagesRef.value + page
-                pageNumber += 1
-                plyNumber += page.size
-            }
+    private val sharedPliesLoaded = lazy {
+        var pageNumber = 1
+        var plyNumber = 1
+        while (reader.hasMore) {
+            val page = PliesPage.fromSharedJson(shortRecord, pageNumber, plyNumber, reader)
+            if (page.size == 0) break
+
+            page.save()
+            pagesRef.value = if (pageNumber == 1) listOf(page) else pagesRef.value + page
+            pageNumber += 1
+            plyNumber += page.size
         }
-        true
     }
 
-    init {
-        pliesLoaded
+    fun load(): GamePlies {
+        if (reader.isEmpty) lastPage.load() else sharedPliesLoaded.value
+        return this
     }
-
-    fun load() = pliesLoaded.value.let { this }
 
     val size: Int get() = lastPage.nextPageFirstPlyNumber - 1
 
-    operator fun get(num: Int): Ply {
-        pages.forEach {
-            if (num >= it.firstPlyNumber && num < it.nextPageFirstPlyNumber) {
-                return it.load().plies[num - it.firstPlyNumber]  // Numbers start with plyNumber
-            }
-        }
-        throw IllegalArgumentException("No ply with index:$num found. " + toLongString())
+    operator fun get(num: Int): Ply =
+        getOrNull(num) ?: throw IllegalArgumentException("No ply with index:$num found in ${toShortString()}")
+
+    fun getOrNull(num: Int): Ply? {
+        val page = pages.firstOrNull { num >= it.firstPlyNumber && num < it.nextPageFirstPlyNumber } ?: return null
+        return page.load().getOrNull(num - page.firstPlyNumber)  // Numbers start with plyNumber
     }
 
     operator fun plus(ply: Ply): GamePlies {
-        with(lastPage) {
-            val pagesNew = if (plies.size < shortRecord.myContext.settings.pliesPageSize) {
-                pages.take(pages.size - 1) + plus(ply)
-            } else {
-                pages + PliesPage(shortRecord, pageNumber + 1, nextPageFirstPlyNumber, 1, listOf(ply))
-            }
-            return GamePlies(shortRecord, pagesNew)
+        val page = lastPage
+        val plies = page.load()
+        val pagesNew = if (plies.size == page.count && page.count < shortRecord.myContext.settings.pliesPageSize) {
+            pages.dropLast(1) + PliesPage(shortRecord, page.pageNumber, page.firstPlyNumber, page.count + 1, plies + ply)
+        } else {
+            pages + PliesPage(shortRecord, page.pageNumber + 1, page.nextPageFirstPlyNumber, 1, listOf(ply))
         }
+        return GamePlies(shortRecord, pagesNew)
     }
 
     fun take(n: Int): GamePlies = when {
@@ -87,16 +77,15 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
         deletePagesStartingWith(shortRecord.myContext, shortRecord.id, newGamePlies.pages.size + 1)
     }
 
-    fun lastOrNull(): Ply? = lastPage.load().plies.lastOrNull()
-
     fun toLongString(): String = toShortString() + " " + lastPage.toLongString()
 
     fun save() {
         if (shortRecord.isStub) return
 
+        val pagesToSave = pages
+        pagesToSave.forEach { it.save() }
         shortRecord.myContext.storage[keyHead(shortRecord.id)] =
-            pages.map { it.toHeaderMap() }.let(Json::stringify)
-        pages.forEach { it.save() }
+            pagesToSave.map { it.toHeaderMap() }.let(Json::stringify)
     }
 
     fun toSharedJsonSequence(): Sequence<String> {
@@ -104,7 +93,7 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
         return generateSequence {
             if (pageNumber < pages.size) {
                 pageNumber += 1
-                pages[pageNumber - 1].load().toJson()
+                pages[pageNumber - 1].toJson()
             } else null
         }
     }
