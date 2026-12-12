@@ -13,6 +13,7 @@ import korlibs.time.milliseconds
 import korlibs.time.seconds
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,7 +58,6 @@ import org.andstatus.game2048.view.showRecentGames
 class Presenter(val view: ViewData, history: History) {
     val model = Model(history)
     val aiPlayer: AiPlayer = AiPlayer(model.myContext)
-    private val multithreadedScope: CoroutineScope get() = model.myContext.multithreadedScope
     val mainViewShown = atomic(false)
     val isPresenting = atomic(false)
     val presentedCounter = atomic(0L)
@@ -386,11 +386,9 @@ class Presenter(val view: ViewData, history: History) {
 
     private fun loadPlies() = model.history.currentGame.apply {
         if (!isReady) afterStop {
-            multithreadedScope.launch {
-                load()
-                withContext(view.korgeCoroutineContext) {
-                    showMainView()
-                }
+            view.korgeCoroutineScope.launch {
+                withContext(Dispatchers.Default) { load() }
+                if (model.history.currentGame === this@apply) showMainView()
             }
         }
     }
@@ -510,7 +508,7 @@ class Presenter(val view: ViewData, history: History) {
                 val startCount = clickCounter.incrementAndGet()
                 gameMode.modeEnum = newMode
                 showMainView()
-                multithreadedScope.launch {
+                view.korgeCoroutineScope.launch {
                     while (startCount == clickCounter.value &&
                         if (gameMode.modeEnum == GameModeEnum.BACKWARDS) canUndo() else canRedo()
                     ) {
@@ -520,9 +518,7 @@ class Presenter(val view: ViewData, history: History) {
                         }
                     }
                     gameMode.stop()
-                    withContext(view.korgeCoroutineContext) {
-                        showMainView()
-                    }
+                    showMainView()
                 }
             }
         }
@@ -532,7 +528,7 @@ class Presenter(val view: ViewData, history: History) {
         val startCount = clickCounter.incrementAndGet()
         gameMode.modeEnum = GameModeEnum.AI_PLAY
         showMainView()
-        multithreadedScope.aiPlayLoop(this, startCount)
+        view.korgeCoroutineScope.aiPlayLoop(this, startCount)
     }
 
     private fun logClick(buttonName: String) {
@@ -626,7 +622,7 @@ class Presenter(val view: ViewData, history: History) {
                 if (!view.closed) {
                     view.mainView.show(buttonsToShow(), gameMode.speed)
                     if (gameMode.isPlaying && gameMode.aiEnabled && gameMode.speed == 0) {
-                        multithreadedScope.showAiTip(this@Presenter)
+                        view.korgeCoroutineScope.showAiTip(this@Presenter)
                     }
                 }
                 mainViewShown.value = true

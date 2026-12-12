@@ -1,5 +1,6 @@
 package org.andstatus.game2048.view
 
+import korlibs.event.DestroyEvent
 import korlibs.event.PauseEvent
 import korlibs.image.font.Font
 import korlibs.korge.animate.Animator
@@ -19,6 +20,8 @@ import korlibs.time.minutes
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -33,7 +36,6 @@ import org.andstatus.game2048.myLog
 import org.andstatus.game2048.myMeasured
 import org.andstatus.game2048.presenter.Presenter
 import org.andstatus.game2048.view.MainView.Companion.setupMainView
-import kotlin.coroutines.CoroutineContext
 import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.properties.Delegates
@@ -80,15 +82,20 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
     }
 
     val view = ViewData(quick, myContext, font.await(), strings.await(), gameColors.await())
-    view.presenter = myMeasured("Presenter${view.id} created") { Presenter(view, historyLoaded) }
-    view.mainView = myMeasured("MainView${view.id} created") { view.setupMainView(this) }
+    try {
+        view.presenter = myMeasured("Presenter${view.id} created") { Presenter(view, historyLoaded) }
+        view.mainView = myMeasured("MainView${view.id} created") { view.setupMainView(this) }
 
-    splashThemed.removeFromParent()
-    view.presenter.onAppEntry()
-    view.gameStage.gameWindow.onEvent(PauseEvent) { view.presenter.onPauseEvent() }
-        .also { view.closeables.add(it) }
-    myLog("GameView${view.id} initialized")
-    view
+        splashThemed.removeFromParent()
+        view.closeables.add(stage.gameWindow.onEvent(PauseEvent) { view.presenter.onPauseEvent() })
+        view.closeables.add(stage.gameWindow.onEvent(DestroyEvent) { view.close() })
+        view.presenter.onAppEntry()
+        myLog("GameView${view.id} initialized")
+        view
+    } catch (failure: Throwable) {
+        view.close()
+        throw failure
+    }
 }
 
 suspend fun waitForGameLoading() {
@@ -111,8 +118,9 @@ class ViewData(
     val stringResources: StringResources,
     val gameColors: ColorTheme
 ) : ViewDataBase by viewDataQuick, AutoCloseable {
-    val korgeCoroutineScope: CoroutineScope get() = gameStage.views
-    val korgeCoroutineContext: CoroutineContext get() = gameStage.views.coroutineContext
+    private val windowScope: CoroutineScope get() = gameStage.views
+    private val viewJob = SupervisorJob(windowScope.coroutineContext[Job])
+    val korgeCoroutineScope = CoroutineScope(windowScope.coroutineContext + viewJob)
 
     val boardSize: BoardSizeEnum get() = myContext.settings.boardSize
     val cellSize: Float = (
@@ -128,11 +136,10 @@ class ViewData(
     val closed get() = closedRef.value
 
     fun reInitialize(handler: suspend ViewData.() -> Unit = {}) {
-        closedRef.value = true
-        this.close()
-        korgeCoroutineScope.launch {
-            viewData(gameStage)
-            handler()
+        if (!closeView()) return
+        windowScope.launch {
+            viewJob.join()
+            viewData(gameStage).handler()
         }
     }
 
@@ -153,7 +160,15 @@ class ViewData(
     private fun Square.positionY() = cellMargin + (cellSize + cellMargin) * y
 
     override fun close() {
+        closeView()
+    }
+
+    private fun closeView(): Boolean {
+        if (!closedRef.compareAndSet(false, true)) return false
+        viewJob.cancel()
         closeables.forEach { it.close() }
+        closeables.clear()
+        return true
     }
 
     companion object {

@@ -44,10 +44,14 @@ fun ViewsForTesting.myViewsTest(testObject: Any, block: suspend ViewData.() -> U
         viewsTest2(timeout = TimeSpan(60000.0)) {
             viewData(stage).run {
                 myLog("Initialized in test")
-                waitForMainViewShown(false)
-                block()
-                testWasExecuted.value = true
-                myLog("initializeViewDataInTest after 'viewData' function ended")
+                try {
+                    waitForMainViewShown(false)
+                    block()
+                    testWasExecuted.value = true
+                    myLog("initializeViewDataInTest after 'viewData' function ended")
+                } finally {
+                    close()
+                }
             }
         }
         waitFor("Test $testObject was executed") { testWasExecuted.value }

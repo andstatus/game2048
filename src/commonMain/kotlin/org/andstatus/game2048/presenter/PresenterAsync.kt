@@ -4,6 +4,7 @@ import korlibs.time.Stopwatch
 import korlibs.time.millisecondsLong
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -22,7 +23,7 @@ fun CoroutineScope.showAiTip(presenter: Presenter) = launch {
             myLog("AI-$aiCount tip launched")
             val position = model.gamePosition
             do {
-                val result = aiPlayer.calcNextPly(position)
+                val result = withContext(Dispatchers.Default) { aiPlayer.calcNextPly(position) }
                     .onSuccess { showAiResult(aiCount, it) }
                 if (result.isFailure) {
                     // TODO: Avoided onFailure for now to not use non-local break
@@ -56,14 +57,13 @@ fun CoroutineScope.aiPlayLoop(presenter: Presenter, startCount: Int) = launch {
                 Stopwatch().start().let { stopWatch ->
                     presenter.delayWhilePresenting()
                     do {
-                        val result = aiPlayer.calcNextPly(model.gamePosition)
+                        val position = model.gamePosition
+                        val result = withContext(Dispatchers.Default) { aiPlayer.calcNextPly(position) }
                             .onSuccess { aiResult ->
                                 if (gameMode.speed in 1..3 || aiResult.takenMillis > 500) {
                                     showAiResult(aiCount, aiResult)
                                 } else {
-                                    withContext(view.korgeCoroutineContext) {
-                                        view.mainView.hideStatusBar()
-                                    }
+                                    view.mainView.hideStatusBar()
                                 }
                                 delay(gameMode.delayMs.toLong() - stopWatch.elapsed.millisecondsLong)
                                 if (!isPresenting.value && model.gamePosition === aiResult.initialPosition &&
@@ -83,9 +83,7 @@ fun CoroutineScope.aiPlayLoop(presenter: Presenter, startCount: Int) = launch {
                 }
             }
             if (gameMode.modeEnum == GameModeEnum.AI_PLAY) {
-                withContext(view.korgeCoroutineContext) {
-                    onAiStopClick()
-                }
+                onAiStopClick()
             }
         } finally {
             myLog("AI-$aiCount play loop completed")
@@ -93,12 +91,10 @@ fun CoroutineScope.aiPlayLoop(presenter: Presenter, startCount: Int) = launch {
     }
 }
 
-suspend fun Presenter.showAiResult(aiCount: Int, aiResult: AiResult) {
+private fun Presenter.showAiResult(aiCount: Int, aiResult: AiResult) {
     if (model.gamePosition == aiResult.initialPosition) {
-        withContext(view.korgeCoroutineContext) {
-            myLog("AI-$aiCount showing result ${aiResult.initialPosition.moveNumber}, ${aiResult.plyEnum}")
-            view.mainView.showStatusBar(aiResult)
-        }
+        myLog("AI-$aiCount showing result ${aiResult.initialPosition.moveNumber}, ${aiResult.plyEnum}")
+        view.mainView.showStatusBar(aiResult)
     } else {
         myLog("AI-$aiCount show result skipped: position changed")
     }
