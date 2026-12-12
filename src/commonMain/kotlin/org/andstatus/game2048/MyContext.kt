@@ -6,18 +6,10 @@ import korlibs.io.file.std.resourcesVfs
 import korlibs.io.lang.parseInt
 import korlibs.korge.view.Stage
 import kotlinx.atomicfu.AtomicRef
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import org.andstatus.game2048.model.PliesPageData
 import org.andstatus.game2048.view.StringResources
 
-class MyContext(private val stage: Stage) {
-    val multithreadedScope: CoroutineScope
-        get() = CoroutineScope(
-            stage.coroutineContext + Job()
-                + Dispatchers.Default
-        )
+class MyContext(stage: Stage) {
     val storage: MyStorage = MyStorage.load(stage)
     private val settingsRef: AtomicRef<Settings> = initAtomicReference(
         Settings.load(storage)

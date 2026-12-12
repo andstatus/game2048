@@ -5,11 +5,8 @@ import korlibs.time.weeks
 import kotlinx.atomicfu.AtomicInt
 import kotlinx.atomicfu.AtomicRef
 import kotlinx.atomicfu.atomic
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
 import org.andstatus.game2048.MyContext
-import org.andstatus.game2048.gameIsLoading
 import org.andstatus.game2048.keyCurrentGameId
 import org.andstatus.game2048.model.GameRecord.Companion.makeGameRecord
 import org.andstatus.game2048.myLog
@@ -102,22 +99,18 @@ class History(
             null
         }
 
-    fun saveCurrent(coroutineScope: CoroutineScope): History {
+    fun saveCurrent() {
         myContext.storage[keyGameMode] = gameMode.modeEnum.id
-        currentGame.takeIf { it.canBeSaved }?.let { game ->
-            myContext.storage[keyCurrentGameId] = game.id
+        val game = currentGame
+        if (!game.canBeSaved) return
 
-            coroutineScope.launch {
-                myMeasuredIt("Game saved") {
-                    saveBestScore(game)
-                    game.save()
-                    gameIsLoading.compareAndSet(expect = true, update = false)
-                    game
-                }
-                loadRecentGames()
-            }
+        myMeasuredIt("Game saved") {
+            saveBestScore(game)
+            game.save()
+            myContext.storage[keyCurrentGameId] = game.id
+            game
         }
-        return this
+        loadRecentGames()
     }
 
     private fun saveBestScore(game: GameRecord) {

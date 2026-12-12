@@ -3,8 +3,11 @@ package org.andstatus.game2048.ai
 import korlibs.time.Stopwatch
 import korlibs.time.millisecondsInt
 import korlibs.time.seconds
-import kotlinx.atomicfu.AtomicRef
-import kotlinx.atomicfu.atomic
+import korlibs.platform.Platform
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import org.andstatus.game2048.MyContext
 import org.andstatus.game2048.meanBy
 import org.andstatus.game2048.model.GamePosition
@@ -19,25 +22,6 @@ import kotlin.math.pow
 
 /** @author yvolk@yurivolkov.com */
 class AiPlayer(val myContext: MyContext) {
-    val FAILURE_IS_WORKING = Result.failure<AiResult>(Exception("AiPlayer is working"))
-    private val stopWatchRef: AtomicRef<Stopwatch?> = atomic(null)
-    private val doStop = atomic(true)
-    private val maxSeconds: Int = when (myContext.settings.aiAlgorithm) {
-        AiAlgorithm.RANDOM -> 5
-        AiAlgorithm.MAX_SCORE_OF_ONE_MOVE -> 5
-        AiAlgorithm.MAX_EMPTY_BLOCKS_OF_N_MOVES -> 5
-        AiAlgorithm.MAX_SCORE_OF_N_MOVES -> 5
-        AiAlgorithm.LONGEST_RANDOM_PLAY -> 10
-    }
-    val timeIsUp: Boolean
-        get() = doStop.value ||
-            (stopWatchRef.value?.let { it.elapsed.seconds >= maxSeconds } ?: true)
-
-    fun stop(): Boolean {
-        doStop.value = true
-        return timeIsUp
-    }
-
     private class FirstMove(val plyEnum: PlyEnum, val positions: List<GamePosition>) {
         fun randomComputerPly() = FirstMove(plyEnum, positions.map { it.randomComputerPly().position })
         inline fun mapPliesAndPositions(action: (List<GamePosition>) -> List<GamePosition>): FirstMove =
@@ -46,25 +30,32 @@ class AiPlayer(val myContext: MyContext) {
         override fun toString(): String = "$plyEnum, positions:${positions.size}"
     }
 
-    fun calcNextPly(position: GamePosition): Result<AiResult> = if (
-        timeIsUp && stopWatchRef.compareAndSet(null, Stopwatch())
-    ) {
-        doStop.value = false
-        val stopWatch = stopWatchRef.value?.start() ?: throw IllegalStateException("Stopwatch is null")
-        try {
-            when (myContext.settings.aiAlgorithm) {
+    suspend fun calcNextPly(position: GamePosition): AiResult {
+        val algorithm = myContext.settings.aiAlgorithm
+        return withContext(Dispatchers.Default) {
+            val stopWatch = Stopwatch().start()
+            val maxSeconds = if (algorithm == AiAlgorithm.LONGEST_RANDOM_PLAY) 10 else 5
+            var checksUntilYield = 32
+            suspend fun timeIsUp(): Boolean {
+                ensureActive()
+                if (Platform.isJs && --checksUntilYield == 0) {
+                    checksUntilYield = 32
+                    yield()
+                }
+                return stopWatch.elapsed.seconds >= maxSeconds
+            }
+
+            val result = when (algorithm) {
                 AiAlgorithm.RANDOM -> AiResult(allowedRandomPly(position))
                 AiAlgorithm.MAX_SCORE_OF_ONE_MOVE -> moveWithMaxScore(position)
-                AiAlgorithm.MAX_EMPTY_BLOCKS_OF_N_MOVES -> maxEmptyBlocksNMoves(position, 12)
-                AiAlgorithm.MAX_SCORE_OF_N_MOVES -> maxScoreNMoves(position, 12)
-                AiAlgorithm.LONGEST_RANDOM_PLAY -> longestRandomPlayAdaptive(position, 3)
-            }.withContext(position, stopWatch.elapsed.millisecondsInt)
-                .also { myLog(it) }
-                .let { Result.success(it) }
-        } finally {
-            stopWatchRef.compareAndSet(stopWatch, null)
+                AiAlgorithm.MAX_EMPTY_BLOCKS_OF_N_MOVES -> maxEmptyBlocksNMoves(position, 12, ::timeIsUp)
+                AiAlgorithm.MAX_SCORE_OF_N_MOVES -> maxScoreNMoves(position, 12, ::timeIsUp)
+                AiAlgorithm.LONGEST_RANDOM_PLAY -> longestRandomPlayAdaptive(position, 3, ::timeIsUp)
+            }
+            ensureActive()
+            result.withContext(position, stopWatch.elapsed.millisecondsInt).also { myLog(it) }
         }
-    } else FAILURE_IS_WORKING
+    }
 
     private fun moveWithMaxScore(position: GamePosition): AiResult = UserPlies
         .map(position::userPly)
@@ -73,8 +64,10 @@ class AiPlayer(val myContext: MyContext) {
         ?.let(::AiResult)
         ?: AiResult.empty(position)
 
-    private fun maxEmptyBlocksNMoves(position: GamePosition, nMoves: Int): AiResult =
-        playNMoves(position, nMoves)
+    private suspend fun maxEmptyBlocksNMoves(
+        position: GamePosition, nMoves: Int, timeIsUp: suspend () -> Boolean
+    ): AiResult =
+        playNMoves(position, nMoves, timeIsUp)
             .maxByOrNull {
                 it.positions.meanBy { it.freeCount() }
             }
@@ -89,8 +82,10 @@ class AiPlayer(val myContext: MyContext) {
             }
             ?: AiResult.empty(position)
 
-    private fun maxScoreNMoves(position: GamePosition, nMoves: Int): AiResult =
-        playNMoves(position, nMoves)
+    private suspend fun maxScoreNMoves(
+        position: GamePosition, nMoves: Int, timeIsUp: suspend () -> Boolean
+    ): AiResult =
+        playNMoves(position, nMoves, timeIsUp)
             .map {
                 AiResult(
                     it.plyEnum,
@@ -102,7 +97,9 @@ class AiPlayer(val myContext: MyContext) {
             }
             .maxByOrNull { it.referencePosition.score } ?: AiResult.empty(position)
 
-    private fun playNMoves(position: GamePosition, nMoves: Int): List<FirstMove> {
+    private suspend fun playNMoves(
+        position: GamePosition, nMoves: Int, timeIsUp: suspend () -> Boolean
+    ): List<FirstMove> {
         var allMoves: List<FirstMove> = emptyList()
         for (i in 1..nMoves) {
             allMoves = if (allMoves.isEmpty()) {
@@ -110,7 +107,7 @@ class AiPlayer(val myContext: MyContext) {
             } else allMoves.map {
                 it.mapPliesAndPositions { positions: List<GamePosition> ->
                     positions.flatMap {
-                        if (timeIsUp) return allMoves
+                        if (timeIsUp()) return allMoves
                         playUserPlies(it)
                     }
                         .map { it.randomComputerPly() }
@@ -121,7 +118,9 @@ class AiPlayer(val myContext: MyContext) {
         return allMoves
     }
 
-    private fun longestRandomPlayAdaptive(position: GamePosition, powerInitial: Int): AiResult {
+    private suspend fun longestRandomPlayAdaptive(
+        position: GamePosition, powerInitial: Int, timeIsUp: suspend () -> Boolean
+    ): AiResult {
         var attemptsPowerOf2: Int = powerInitial + when (position.freeCount()) {
             in 0..1 -> 4
             in 2..5 -> 3
@@ -132,11 +131,11 @@ class AiPlayer(val myContext: MyContext) {
         var additionalAttempts = 0
         var prevMoves: List<FirstMove> = emptyList()
         do {
-            prevMoves = longestRandomPlay(prevMoves, position, attemptsPowerOf2)
+            prevMoves = longestRandomPlay(prevMoves, position, attemptsPowerOf2, timeIsUp)
             val bestMove: FirstMove? = prevMoves.maxByOrNull { it.positions.meanBy(GamePosition::score) }
             val referencePosition = bestMove?.positions?.mean() ?: position
             val maxPosition = bestMove?.positions?.maxByOrNull { it.score } ?: position
-            if (maxPosition.moveNumber - position.moveNumber > 50 || additionalAttempts > 13 || timeIsUp)
+            if (maxPosition.moveNumber - position.moveNumber > 50 || additionalAttempts > 13 || timeIsUp())
                 return bestMove?.let { firstMove ->
                     AiResult(
                         firstMove.plyEnum,
@@ -161,21 +160,22 @@ class AiPlayer(val myContext: MyContext) {
         }
     }
 
-    private fun longestRandomPlay(
+    private suspend fun longestRandomPlay(
         prevResult: List<FirstMove>, position: GamePosition,
-        attemptsPower: Int
+        attemptsPower: Int, timeIsUp: suspend () -> Boolean
     ): List<FirstMove> {
         var allMoves: List<FirstMove> = prevResult
         val firstMoves: List<FirstMove> = playUserPlies(position)
         if (firstMoves.isEmpty()) return allMoves
 
         for (i in 1..attemptsPower.intPowerOf2() * 10) {
+            if (timeIsUp()) break
             allMoves = firstMoves.map { firstMove ->
                 val nextMove = firstMove.randomComputerPly()
                     .mapPliesAndPositions {
                         it.map { pos ->
-                            if (timeIsUp) pos
-                            else playRandomTillEnd(firstMove.plyEnum, pos)
+                            if (timeIsUp()) pos
+                            else playRandomTillEnd(firstMove.plyEnum, pos, timeIsUp)
                         }
                     }
 
@@ -189,7 +189,9 @@ class AiPlayer(val myContext: MyContext) {
         return allMoves
     }
 
-    private fun playRandomTillEnd(plyEnum: PlyEnum, positionIn: GamePosition): GamePosition {
+    private suspend fun playRandomTillEnd(
+        plyEnum: PlyEnum, positionIn: GamePosition, timeIsUp: suspend () -> Boolean
+    ): GamePosition {
         var position = PlyAndPosition(Ply(PlayerEnum.USER, plyEnum, 0, 0, emptyList()), positionIn)
         do {
             var nextPosition = allowedRandomPly(position.position)
@@ -199,7 +201,7 @@ class AiPlayer(val myContext: MyContext) {
             if (nextPosition.ply.isNotEmpty()) {
                 position = nextPosition
             }
-        } while (nextPosition.ply.isNotEmpty() && !timeIsUp)
+        } while (nextPosition.ply.isNotEmpty() && !timeIsUp())
         return position.position
     }
 

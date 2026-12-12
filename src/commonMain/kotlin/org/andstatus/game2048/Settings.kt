@@ -1,6 +1,5 @@
 package org.andstatus.game2048
 
-import korlibs.korge.service.storage.NativeStorage
 import org.andstatus.game2048.ai.AiAlgorithm
 import org.andstatus.game2048.model.Board
 import org.andstatus.game2048.view.AnimationSpeed
@@ -39,16 +38,13 @@ data class Settings(
     val maxOlderGames = 30
 
     fun save(storage: MyStorage) {
-        storage.native.setBoolean(keyAllowResultingTileToMerge, allowResultingTileToMerge)
-            .setBoolean(keyAllowUsersMoveWithoutBlockMoves, allowUsersMoveWithoutBlockMoves)
-            .setBoolean(keyAllowUndo, allowUndo)
-            .setInt(keyBoardSize, boardSize.width)
-            .setInt(keyAnimationSpeed, animationSpeed.save())
-            // TODO: Separate screen needed
-            //  .setBoolean(keyFullscreen, colorThemeEnum == ColorThemeEnum.DEVICE_DEFAULT)
-            .set(keyColorTheme, colorThemeEnum.labelKey)
-
-        storage.native.set(keyAiAlgorithm, aiAlgorithm.id)
+        storage[keyAllowResultingTileToMerge] = allowResultingTileToMerge
+        storage[keyAllowUsersMoveWithoutBlockMoves] = allowUsersMoveWithoutBlockMoves
+        storage[keyAllowUndo] = allowUndo
+        storage[keyBoardSize] = boardSize.width
+        storage[keyAnimationSpeed] = animationSpeed.save()
+        storage[keyColorTheme] = colorThemeEnum.labelKey
+        storage[keyAiAlgorithm] = aiAlgorithm.id
     }
 
     companion object {
@@ -64,14 +60,4 @@ data class Settings(
             )
         }
     }
-}
-
-private fun NativeStorage.setBoolean(key: String, value: Boolean): NativeStorage {
-    set(key, if (value) "true" else "false")
-    return this
-}
-
-private fun NativeStorage.setInt(key: String, value: Int): NativeStorage {
-    set(key, value.toString())
-    return this
 }

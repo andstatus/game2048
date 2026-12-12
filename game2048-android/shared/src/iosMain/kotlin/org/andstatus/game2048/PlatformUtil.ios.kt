@@ -24,6 +24,7 @@ actual fun Stage.loadJsonGameRecord(
     myContext: MyContext,
     sharedJsonHandler: (Sequence<String>) -> Unit
 ) {
+    sharedJsonHandler(emptySequence())
 }
 
 actual fun Stage.exitApp() {

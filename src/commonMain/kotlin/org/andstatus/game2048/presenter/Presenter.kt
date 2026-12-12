@@ -13,10 +13,18 @@ import korlibs.time.milliseconds
 import korlibs.time.seconds
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import org.andstatus.game2048.ai.AiAlgorithm
 import org.andstatus.game2048.ai.AiPlayer
 import org.andstatus.game2048.exitApp
@@ -66,7 +74,10 @@ class Presenter(val view: ViewData, history: History) {
     val retries get() = model.gamePosition.retries
     var boardViews = BoardViews(view)
     val gameMode get() = model.gameMode
-    var clickCounter = atomic(0)
+    private val commandCounter = atomic(0)
+    private val commands = Mutex()
+    private var automationJob: Job? = null
+    private var aiTipJob: Job? = null
 
     private fun CoroutineScope.presentGameClock(model: Model, textSupplier: () -> Text) = launch {
         while (true) {
@@ -108,6 +119,7 @@ class Presenter(val view: ViewData, history: History) {
     fun onMagicClick() {
         logClick("Magic")
         gameMode.aiEnabled = false
+        aiTipJob?.cancel()
         if (gameMode.modeEnum == GameModeEnum.AI_PLAY) {
             gameMode.modeEnum = GameModeEnum.PLAY
             pauseGame()
@@ -121,11 +133,11 @@ class Presenter(val view: ViewData, history: History) {
         startAiPlay()
     }
 
-    fun onAiStopClick() {
+    fun onAiStopClick() = afterStop {
         logClick("AiStop")
         gameMode.modeEnum = GameModeEnum.PLAY
         pauseGame()
-        asyncShowMainView()
+        showMainView()
     }
 
     fun onMoveButtonClick() {
@@ -207,6 +219,7 @@ class Presenter(val view: ViewData, history: History) {
                 when (swipeDirection) {
                     SwipeDirection.LEFT -> {
                         gameMode.decrementSpeed()
+                        if (gameMode.modeEnum == GameModeEnum.PLAY) pauseGame()
                         asyncShowMainView()
                     }
 
@@ -244,13 +257,18 @@ class Presenter(val view: ViewData, history: History) {
 
     fun onPauseEvent() {
         logClick("onPauseEvent")
+        commandCounter.incrementAndGet()
         pauseGame()
         asyncShowMainView()
     }
 
-    fun onExitAppClick() {
+    internal fun onWindowDestroy() = pauseGame()
+
+    fun onExitAppClick() = afterStop {
         logClick("onExitApp")
         pauseGame()
+        hideMainView()
+        model.myContext.storage.flush()
         view.gameStage.gameWindow.close()
         view.gameStage.exitApp()
     }
@@ -307,6 +325,7 @@ class Presenter(val view: ViewData, history: History) {
     }
 
     private fun hideMainView() {
+        aiTipJob?.cancel()
         view.mainView.hideStatusBar()
         view.mainView.removeFromParent()
     }
@@ -385,11 +404,10 @@ class Presenter(val view: ViewData, history: History) {
     }
 
     private fun loadPlies() = model.history.currentGame.apply {
-        if (!isReady) afterStop {
-            view.korgeCoroutineScope.launch {
-                withContext(Dispatchers.Default) { load() }
-                if (model.history.currentGame === this@apply) showMainView()
-            }
+        if (!isReady) view.korgeCoroutineScope.launch {
+            delayWhilePresenting()
+            withContext(Dispatchers.Default) { load() }
+            if (model.history.currentGame === this@apply) showMainView()
         }
     }
 
@@ -407,28 +425,28 @@ class Presenter(val view: ViewData, history: History) {
         logClick("Load")
         presentAnd({ model.tryAgain() }) {
             gameIsLoading.value = true
-            view.gameStage.loadJsonGameRecord(model.history.myContext) { sequence ->
-                loadSharedJson(sequence)
+            try {
+                view.gameStage.loadJsonGameRecord(model.history.myContext, ::loadSharedJson)
+            } catch (failure: Throwable) {
+                gameIsLoading.value = false
+                throw failure
             }
         }
     }
 
     fun loadSharedJson(json: Sequence<String>) {
         gameIsLoading.value = true
-        SequenceLineReader(json).use { reader ->
-            GameRecord.fromSharedJson(model.history.myContext, reader, model.history.idForNewGame())
-                ?.also {
-                    it.load().save()
-                    model.history.loadRecentGames()
-                    present {
-                        model.openGame(it.id).also {
-                            gameIsLoading.value = false
-                        }
-                    }
-                }
-                ?: run {
-                    gameIsLoading.value = false
-                }
+        try {
+            SequenceLineReader(json).use { reader ->
+                if (!reader.hasMore) return
+                val history = model.history
+                val game = GameRecord.fromSharedJson(history.myContext, reader, history.idForNewGame()) ?: return
+                game.load().save()
+                history.loadRecentGames()
+                present { model.openGame(game.id) }
+            }
+        } finally {
+            gameIsLoading.value = false
         }
     }
 
@@ -481,69 +499,95 @@ class Presenter(val view: ViewData, history: History) {
             val squareTo2 = Square(view.boardSize.width - 1, y + 1)
             val block2 = Block(Piece.N4096, view)
                 .addTo(view.mainView.boardView, squareFrom2)
-            delay(200.milliseconds)
-            view.gameStage.animate {
-                parallel {
-                    moveTo(view, block1, squareTo1, gameMode.moveMs.milliseconds, Easing.LINEAR)
-                    moveTo(view, block2, squareTo2, gameMode.moveMs.milliseconds, Easing.LINEAR)
+            try {
+                delay(200.milliseconds)
+                view.gameStage.animate {
+                    parallel {
+                        moveTo(view, block1, squareTo1, gameMode.moveMs.milliseconds, Easing.LINEAR)
+                        moveTo(view, block2, squareTo2, gameMode.moveMs.milliseconds, Easing.LINEAR)
+                    }
                 }
+                ensureActive()
+                delay(500.milliseconds)
+            } finally {
+                block1.removeFromParent()
+                block2.removeFromParent()
             }
-            delay(500.milliseconds)
-            block1.removeFromParent()
-            block2.removeFromParent()
         }
     }
 
     private fun pauseGame() {
-        clickCounter.incrementAndGet()
+        automationJob?.cancel()
+        aiTipJob?.cancel()
+        val wasPlaying = gameMode.isPlaying
         model.pauseGame()
+        if (gameMode.autoPlaying) {
+            gameMode.modeEnum = if (wasPlaying) GameModeEnum.PLAY else GameModeEnum.WATCH
+        }
     }
 
     private fun startAutoReplay(newMode: GameModeEnum) {
-        if (gameMode.modeEnum == newMode) {
+        if (gameMode.modeEnum == newMode && automationJob?.isActive == true) {
             if (newMode == GameModeEnum.BACKWARDS) gameMode.decrementSpeed() else gameMode.incrementSpeed()
             asyncShowMainView()
-        } else if (if (newMode == GameModeEnum.BACKWARDS) canUndo() else canRedo()) {
-            afterStop {
-                val startCount = clickCounter.incrementAndGet()
-                gameMode.modeEnum = newMode
+            return
+        }
+        afterStop { request ->
+            if (request != commandCounter.value) return@afterStop
+            val canReplay = if (newMode == GameModeEnum.BACKWARDS) canUndo() else canRedo()
+            if (!canReplay) {
                 showMainView()
-                view.korgeCoroutineScope.launch {
-                    while (startCount == clickCounter.value &&
-                        if (gameMode.modeEnum == GameModeEnum.BACKWARDS) canUndo() else canRedo()
-                    ) {
-                        delayWhilePresenting()
-                        if (gameMode.speed != 0) {
-                            if (gameMode.modeEnum == GameModeEnum.BACKWARDS) undo() else redo()
-                        }
+                return@afterStop
+            }
+            gameMode.modeEnum = newMode
+            showMainView()
+            automationJob = view.korgeCoroutineScope.launch {
+                while (true) {
+                    delayWhilePresenting()
+                    currentCoroutineContext().ensureActive()
+                    when {
+                        gameMode.modeEnum == GameModeEnum.BACKWARDS && canUndo() -> undo()
+                        gameMode.modeEnum == GameModeEnum.FORWARD && canRedo() -> redo()
+                        else -> break
                     }
-                    gameMode.stop()
-                    showMainView()
                 }
+                gameMode.stop()
+                showMainView()
             }
         }
     }
 
-    private fun startAiPlay() = afterStop {
-        val startCount = clickCounter.incrementAndGet()
+    private fun startAiPlay() = afterStop { request ->
+        if (request != commandCounter.value || !gameMode.aiEnabled) return@afterStop
         gameMode.modeEnum = GameModeEnum.AI_PLAY
         showMainView()
-        view.korgeCoroutineScope.aiPlayLoop(this, startCount)
+        automationJob = view.korgeCoroutineScope.launch {
+            aiPlayLoop()
+            currentCoroutineContext().ensureActive()
+            if (gameMode.modeEnum == GameModeEnum.AI_PLAY) {
+                gameMode.modeEnum = GameModeEnum.PLAY
+                model.pauseGame()
+                showMainView()
+            }
+        }
     }
 
     private fun logClick(buttonName: String) {
-        myLog("$buttonName-${view.id} clicked:${clickCounter.value}, mode:${gameMode.modeEnum}")
+        myLog("$buttonName-${view.id} clicked:${commandCounter.value}, mode:${gameMode.modeEnum}")
         gameStopWatch.start()
     }
 
-    private fun afterStop(action: suspend () -> Unit) {
+    private fun afterStop(action: suspend (Int) -> Unit) {
+        val request = commandCounter.incrementAndGet()
+        automationJob?.cancel()
+        aiTipJob?.cancel()
         view.korgeCoroutineScope.launch {
-            val startCount = clickCounter.incrementAndGet()
-            while (gameMode.autoPlaying && startCount == clickCounter.value) {
-                delay(100)
+            commands.withLock {
+                automationJob?.cancelAndJoin()
+                delayWhilePresenting()
+                if (gameMode.autoPlaying) pauseGame()
+                action(request)
             }
-            delayWhilePresenting()
-            action()
         }
     }
 
@@ -570,41 +614,50 @@ class Presenter(val view: ViewData, history: History) {
     private fun presentAnd(block: () -> List<Ply>, next: () -> Unit) = present(next, block)
 
     private fun present(next: () -> Unit = {}, block: () -> List<Ply>) {
-        if (isPresenting.compareAndSet(expect = false, update = true)) {
-            presentedCounter.incrementAndGet().let {
-                myLogInTest { "present ${presentedCounter.value} started" }
-                block()
-            }.let { plies ->
-                view.korgeCoroutineScope.launch {
-                    presentFrom(plies, 0)
-                    if (gameMode.modeEnum != GameModeEnum.AI_PLAY || gameMode.speed == 0) {
-                        // TODO: This is to hide AI tip. Invent explicit way for that
-                        view.mainView.hideStatusBar()
-                    }
-                    showMainView()
-                    if (model.noMoreMoves()) {
-                        boardViews = boardViews
-                            .hideGameOver()
-                            .copy()
-                            .apply {
-                                view.mainView.boardView.showGameOver()
-                                pauseGame()
-                            }
-                    }
-                    myLogInTest { "present ${presentedCounter.value} ended" }
-                    isPresenting.value = false
-                    next()
-                }
+        presentPlies(block, ::presentPly, next) {
+            if (gameMode.modeEnum != GameModeEnum.AI_PLAY || gameMode.speed == 0) {
+                view.mainView.hideStatusBar()
             }
-        } else {
-            myLog { "present ${presentedCounter.value} is in progress, skipped" }
+            showMainView()
+            if (model.noMoreMoves()) {
+                boardViews = boardViews.hideGameOver().copy()
+                view.mainView.boardView.showGameOver()
+                pauseGame()
+            }
         }
     }
 
-    private suspend fun presentFrom(plies: List<Ply>, from: Int) {
-        if (from < plies.size) {
-            presentPly(plies[from])
-            presentFrom(plies, from + 1)
+    private fun presentPlies(
+        moves: () -> List<Ply>,
+        animatePly: suspend (Ply) -> Unit,
+        next: () -> Unit = {},
+        onPresented: () -> Unit
+    ) {
+        // Apply model updates immediately, then dispatch animation on the KorGE scope.
+        view.korgeCoroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            ensureActive()
+            if (!isPresenting.compareAndSet(expect = false, update = true)) {
+                myLog { "present ${presentedCounter.value} is in progress, skipped" }
+                return@launch
+            }
+
+            try {
+                val count = presentedCounter.incrementAndGet()
+                myLogInTest { "present $count started" }
+                val plies = moves()
+                yield()
+                for (ply in plies) {
+                    animatePly(ply)
+                    // KorGE's Animator.await handles cancellation internally.
+                    ensureActive()
+                }
+                onPresented()
+                myLogInTest { "present $count ended" }
+            } finally {
+                isPresenting.value = false
+            }
+            ensureActive()
+            next()
         }
     }
 
@@ -621,8 +674,9 @@ class Presenter(val view: ViewData, history: History) {
                 myLogInTest { "showMainView started" }
                 if (!view.closed) {
                     view.mainView.show(buttonsToShow(), gameMode.speed)
-                    if (gameMode.isPlaying && gameMode.aiEnabled && gameMode.speed == 0) {
-                        view.korgeCoroutineScope.showAiTip(this@Presenter)
+                    aiTipJob?.cancel()
+                    if (gameMode.modeEnum == GameModeEnum.PLAY && gameMode.aiEnabled) {
+                        aiTipJob = view.korgeCoroutineScope.launch { showAiTip() }
                     }
                 }
                 mainViewShown.value = true
@@ -746,30 +800,8 @@ class Presenter(val view: ViewData, history: History) {
         }
     }
 
-    private fun presentReversed(block: () -> List<Ply>) {
-        if (isPresenting.compareAndSet(expect = false, update = true)) {
-            presentedCounter.incrementAndGet().let {
-                myLogInTest { "presentReversed ${presentedCounter.value} started" }
-                block()
-            }.let { plies ->
-                view.korgeCoroutineScope.launch {
-                    presentFromReversed(plies, 0)
-                    showMainView()
-                    myLogInTest { "presentReversed ${presentedCounter.value} ended" }
-                    isPresenting.value = false
-                }
-            }
-        } else {
-            myLog { "presentReversed ${presentedCounter.value} is in progress, skipped" }
-        }
-    }
-
-    private suspend fun presentFromReversed(plies: List<Ply>, from: Int) {
-        if (from < plies.size) {
-            presentPlyReversed(plies[from])
-            presentFromReversed(plies, from + 1)
-        }
-    }
+    private fun presentReversed(block: () -> List<Ply>) =
+        presentPlies(block, ::presentPlyReversed, onPresented = ::showMainView)
 
     private suspend fun presentPlyReversed(ply: Ply) = view.gameStage.animate {
         parallel {

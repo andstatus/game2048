@@ -67,16 +67,15 @@ class MyMainActivity : KorgwActivity(config = GameWindowCreationConfig(msaa = 1,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         myLog("Got result $resultCode on request $requestCode")
+        if (requestCode != REQUEST_CODE_OPEN_JSON_GAME) {
+            super.onActivityResult(requestCode, resultCode, data)
+            return
+        }
+
         val consumer = gameRecordConsumer
         gameRecordConsumer = null
-        if (resultCode == RESULT_OK && requestCode == REQUEST_CODE_OPEN_JSON_GAME && consumer != null) {
-            data?.data?.let { uri ->
-                DocumentSequence(this, uri)
-                    .let { strValue -> consumer.invoke(strValue) }
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data)
-        }
+        val uri = if (resultCode == RESULT_OK) data?.data else null
+        consumer?.invoke(uri?.let { DocumentSequence(this, it) } ?: emptySequence())
     }
 
 }

@@ -1,14 +1,17 @@
+import korlibs.korge.service.storage.NativeStorage
 import korlibs.korge.tests.ViewsForTesting
 import org.andstatus.game2048.model.GamePosition
 import org.andstatus.game2048.model.Piece
 import org.andstatus.game2048.model.PlacedPiece
 import org.andstatus.game2048.model.Ply
+import org.andstatus.game2048.model.ShortRecord
 import org.andstatus.game2048.myLog
 import org.andstatus.game2048.view.ViewData
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PersistenceTest : ViewsForTesting(log = true) {
@@ -18,6 +21,42 @@ class PersistenceTest : ViewsForTesting(log = true) {
         persistGameRecordTest(0)
         persistGameRecordTest(1)
         persistGameRecordTest(2)
+    }
+
+    @Test
+    fun bookmarkWritesAndDeletionAreFlushedInOrder() = myViewsTest(this) {
+        val game = generateGame(15)
+        assertTrue(game.canBeSaved)
+        val model = presenter.model
+        val currentPly = model.gamePosition.plyNumber
+
+        model.createBookmark()
+        assertEquals(listOf(currentPly), ShortRecord.fromId(myContext, game.id)?.bookmarks?.map { it.plyNumber })
+        val key = game.shortRecord.keyGameRecord
+        val storage = myContext.storage
+        storage.flush()
+        assertEquals(storage[key], NativeStorage(gameStage.views).getOrNull(key))
+
+        model.deleteBookmark()
+        assertEquals(emptyList(), ShortRecord.fromId(myContext, game.id)?.bookmarks)
+
+        model.history.deleteCurrent()
+        assertNull(ShortRecord.fromId(myContext, game.id))
+        storage.flush()
+        assertNull(NativeStorage(gameStage.views).getOrNull(key))
+    }
+
+    @Test
+    fun finishingWritesPersistsTheLastQueuedSave() = myViewsTest(this) {
+        val game = generateGame(15)
+        assertTrue(game.canBeSaved)
+        presenter.model.createBookmark()
+        val key = game.shortRecord.keyGameRecord
+        val expected = myContext.storage[key]
+
+        myContext.storage.finishWrites()
+
+        assertEquals(expected, NativeStorage(gameStage.views).getOrNull(key))
     }
 
     private suspend fun ViewData.persistGameRecordTest(nPlies: Int) {

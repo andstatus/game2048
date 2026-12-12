@@ -60,9 +60,7 @@ actual fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Se
         "./src/commonTest/resources/sharedGames/game1.json"
     } else findSharedGameToLoad()
     Console.log("$platformSourceFolder, loadJsonGameRecord from file: $fileName")
-    if (!fileName.isNullOrBlank()) {
-        sharedJsonHandler(FileSequence(fileName))
-    }
+    sharedJsonHandler(if (fileName.isNullOrBlank()) emptySequence() else FileSequence(fileName))
 }
 
 private fun findSharedGameToLoad(): String? {

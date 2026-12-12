@@ -47,11 +47,12 @@ fun ViewsForTesting.myViewsTest(testObject: Any, block: suspend ViewData.() -> U
                 try {
                     waitForMainViewShown(false)
                     block()
-                    testWasExecuted.value = true
-                    myLog("initializeViewDataInTest after 'viewData' function ended")
                 } finally {
                     close()
+                    myContext.storage.finishWrites()
                 }
+                testWasExecuted.value = true
+                myLog("initializeViewDataInTest after 'viewData' function ended")
             }
         }
         waitFor("Test $testObject was executed") { testWasExecuted.value }

@@ -83,7 +83,8 @@ actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Seq
 
 actual fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Sequence<String>) -> Unit) {
     myLog("$platformSourceFolder, loadJsonGameRecord")
-    mainActivity?.openJsonGameRecord(sharedJsonHandler)
+    val activity = mainActivity
+    if (activity != null) activity.openJsonGameRecord(sharedJsonHandler) else sharedJsonHandler(emptySequence())
 }
 
 actual fun Stage.exitApp() = mainActivity?.finish() ?: Unit

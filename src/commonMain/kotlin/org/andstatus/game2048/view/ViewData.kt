@@ -88,7 +88,13 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
 
         splashThemed.removeFromParent()
         view.closeables.add(stage.gameWindow.onEvent(PauseEvent) { view.presenter.onPauseEvent() })
-        view.closeables.add(stage.gameWindow.onEvent(DestroyEvent) { view.close() })
+        view.closeables.add(stage.views.onEvent(DestroyEvent) {
+            try {
+                view.presenter.onWindowDestroy()
+            } finally {
+                view.close()
+            }
+        })
         view.presenter.onAppEntry()
         myLog("GameView${view.id} initialized")
         view
@@ -139,6 +145,7 @@ class ViewData(
         if (!closeView()) return
         windowScope.launch {
             viewJob.join()
+            myContext.storage.flush()
             viewData(gameStage).handler()
         }
     }

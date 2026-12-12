@@ -33,12 +33,12 @@ class Model(val history: History) {
 
     fun createBookmark() {
         history.createBookmark(gamePosition)
-        saveCurrent()
+        history.saveCurrent()
     }
 
     fun deleteBookmark() {
         history.deleteBookmark(gamePosition)
-        saveCurrent()
+        history.saveCurrent()
     }
 
     fun tryAgain(): List<Ply> = history.openNewGame().let {
@@ -59,10 +59,8 @@ class Model(val history: History) {
             GameModeEnum.PLAY, GameModeEnum.AI_PLAY -> GameModeEnum.PLAY
             else -> GameModeEnum.WATCH
         }
-        saveCurrent()
+        history.saveCurrent()
     }
-
-    private fun saveCurrent() = history.saveCurrent(history.myContext.multithreadedScope)
 
     fun canUndo(): Boolean {
         return history.canUndo()

@@ -17,14 +17,11 @@ class AiPlayerTest : ViewsForTesting(log = true) {
 
         val position1 = presenter.model.gamePosition.copy()
         val aiPlayer = AiPlayer(myContext)
-        val result1 = aiPlayer.calcNextPly(position1)
-        assertTrue(result1.isSuccess, result1.toString())
-        result1.onSuccess { aiResult ->
-            assertTrue(
-                aiResult.maxPosition.score > 100, aiResult.toString() +
-                    ", maxPosition: " + aiResult.maxPosition.toString()
-            )
-        }
+        val aiResult = aiPlayer.calcNextPly(position1)
+        assertTrue(
+            aiResult.maxPosition.score > 100, aiResult.toString() +
+                ", maxPosition: " + aiResult.maxPosition.toString()
+        )
 
         presenter.model.myContext.update {
             it.copy(aiAlgorithm = storedAiAlgorithm)
