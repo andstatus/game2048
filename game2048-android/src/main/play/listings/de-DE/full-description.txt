@@ -1,0 +1,39 @@
+"2048 Open Fun Game" ist ein 2048-Spiel mit KI, Lesezeichen, Auto-Replay, Geschichte und anderen lustigen Features,
+open-Source, keine Werbung.
+
+So spielt man es:
+Wische das Spielbrett, um alle Kacheln nach links, rechts, oben oder unten zu bewegen.
+Wenn sich zwei Kacheln mit der gleichen Zahl berühren, verbinden sie sich und die Zahlen addieren sich
+d.h. 2+2 wird zu 4, 4+4 zu 8 und so weiter.
+Ziel ist es, eine Kachel mit der höchsten Zahl zu erstellen.
+Die Zahl 2048 ist ein guter erster Sieg…
+
+Features von "2048 Open Fun Game", die im Originalspiel nicht vorhanden sind:
+
+* Unbegrenztes und animiertes Rückgängig machen und Wiederherstellen.
+* Wiederholungszähler. Wenn du einen Zug nach "Rückgängig" machst (egal ob es sich um den gleichen Zug handelt oder um einen anderen Zug),
+  erhöht sich die Anzahl der Wiederholungen. Der Zähler zeigt die Gesamtzahl an Wiederholungen in einem Spiel
+  und ermöglicht einen faireren Vergleich von Ergebnissen.
+* Wählen Sie eine Anzeige für die App: Geräteeinstellung (für Android 9+), dunkel oder hell.
+  Die Dunkle Anzeige für Android 9+ ist standardmäßig aktiviert, wenn es systemweit in den Geräteeinstellungen aktiviert ist.
+* Verschiedene Layouts im Hochformat und im Querformat. Das Hochformat ist mehr oder weniger klassisch für das Spiel 2048,
+  während das Querformat die bessere Nutzung von Bildschirmplatz und ein größeres Felder erlaubt.
+* Schalte den KI-Modus (künstliche Intelligenz) ein und lass die KI für dich spielen.
+  Erhöhe oder verringere die Geschwindigkeit des KI-Spielers. Halte ihn an und spiele selber weiter.
+  Wähle einen von mehreren KI-Algorithmen aus, schau ihnen zu und vergleiche ihre Spielstile.
+* Lesezeichen an interessanten Spielpositionen. Kehre zu einem Lesezeichen zurück und spiele ab da weiter.
+* Anzeige für Zuganzahl und Spieldauer. Die Zeit beginnt wenn du einen Zug machst.
+  Sie hält an, wenn du auf "Rückgängig machen" oder "Pause" tippst.
+* "Beobachtungs"-Modus. Aktuelles Spiel bei beliebiger Geschwindigkeit automatisch vor- und rückwärts wiedergeben,
+  an jeder Position anhalten.
+  In den "Play"-Modus wechseln und weiterspielen, und so die Geschichte neuschreiben.
+* Jüngste Spiele mit allen Zügen, Lesezeichen und Punktzahlen werden im Verlauf gespeichert und können angesehen werden.
+  Oder du kannst sie wieder von jeder Position / Lesezeichen aus weiterspielen.
+* Das Spielmenü erlaubt es, das aktuelle Spiel aus der Geschichte zu löschen, um ein Spiel neu zu starten ("Erneut versuchen")
+  oder ein jüngst gespieltes Spiel aus einer Liste zu öffnen.
+* Wenn du den "Nochmal versuchen"-Knopf antippst oder das aktuelle Spiel öffnest, wird das aktuelle Spiel automatisch im Verlauf gespeichert
+  damit du es später ansehen oder weiterspielen kannst.
+* Teile ein Spiel als Datei, sodass es geladen, beobachtet und sogar auf jedem anderen Gerät gespielt werden kann.
+* Die App ist mehrsprachig. Bitte füge neue Übersetzungen auf https://crowdin.com/project/2048-open-fun-game hinzu
+
+Für Geräte mit Android v.7.0+.

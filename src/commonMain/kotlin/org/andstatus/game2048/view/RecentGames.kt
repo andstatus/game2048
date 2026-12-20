@@ -58,9 +58,9 @@ fun ViewData.showRecentGames(recentGames: List<ShortRecord>) = myWindow("recent_
         backgroundColor = gameColors.stageBackground
     }) {
         oneRow(
-            0, stringResources.text("score"), stringResources.text("last_changed"),
-            stringResources.text("duration"), stringResources.text("id"),
-            stringResources.text("note")
+            0, stringResources.label("score"), stringResources.label("last_changed"),
+            stringResources.label("duration"), stringResources.label("id"),
+            stringResources.label("note")
         ) {}
 
         recentGames.sortedByDescending { it.finalPosition.startingDateTime }.forEachIndexed { index, game ->

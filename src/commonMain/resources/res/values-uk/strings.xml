@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Випадковий хід</string>
+  <string name="ai_max_score_one">Максимальний рахунок за один хід</string>
+  <string name="ai_max_empty_n">Максимальна кількість порожніх блоків</string>
+  <string name="ai_max_score_n">Максимальний рахунок за N ходів</string>
+  <string name="ai_longest_random">Найдовша випадкова гра</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">РЕКОРД</string>
+  <string name="dark">Темна</string>
+  <string name="delete_game">Видалити гру</string>
+  <string name="device_default">За замовчуванням</string>
+  <string name="duration">Тривалість</string>
+  <string name="game_actions">Ігрові дії</string>
+  <string name="game_over">Гра закінчена</string>
+  <string name="goto_bookmark">Перейти до закладки</string>
+  <string name="help_title">Як грати</string>
+  <string name="help">Проведіть по ігровому полю щоб перемістити всі плитки вліво, вправо, вверх або вниз. 
+Коли дві плитки з однаковим числом доторкаються, вони з\'єднуються в одну з подвоєнним числом. Наприклад: 2+2 зливається в 4, а 4+4 в 8 і так далі. 
+Ціль — створити плитку з найбільшим числом. 
+Число 2048 — гарно підходить для першої перемоги…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Остання зміна</string>
+  <string name="light">Світла</string>
+  <string name="load_game">Завантаження гри</string>
+  <string name="move">Зсунути</string>
+  <string name="move_upper">ЗСУНУТИ</string>
+  <string name="milliseconds">мс</string>
+  <string name="note">Нотатка</string>
+  <string name="recent_games">Недавні ігри</string>
+  <string name="retries">ПОВТОРНІ СПРОБИ</string>
+  <string name="score">Рахунок</string>
+  <string name="score_upper">РАХУНОК</string>
+  <string name="select_ai_algorithm">Вибрати ШІ алгоритм</string>
+  <string name="select_theme">Вибрати тему</string>
+  <string name="share">Поділитися грою</string>
+  <string name="time">ЧАС</string>
+  <string name="try_again">Спробувати ще</string>
+</resources>

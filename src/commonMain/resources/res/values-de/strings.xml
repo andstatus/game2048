@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Zufälliger Zug</string>
+  <string name="ai_max_score_one">Meiste Punkte ein Zug</string>
+  <string name="ai_max_empty_n">Wenigste Kacheln</string>
+  <string name="ai_max_score_n">Meiste Punkte n Züge</string>
+  <string name="ai_longest_random">Längste zufällige Folge</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">HÖCHSTERGEBNIS</string>
+  <string name="dark">Dunkel</string>
+  <string name="delete_game">Spiel löschen</string>
+  <string name="device_default">Gerätestandard</string>
+  <string name="duration">Dauer</string>
+  <string name="game_actions">Spielzüge</string>
+  <string name="game_over">Spiel vorbei</string>
+  <string name="goto_bookmark">Zum Lesezeichen</string>
+  <string name="help_title">Spielanleitung</string>
+  <string name="help">Wische das Spielbrett, um alle Kacheln nach links, rechts, oben oder unten zu bewegen.
+Wenn sich zwei Kacheln mit der gleichen Nummer berühren, werden sie mit der Summe zusammengeführt. 2+2 wird zu 4, 4+4 zu 8 und so weiter.
+Ziel ist es, eine Kachel mit der höchsten Zahl zu erstellen.
+Die Zahl 2048 ist ein guter erster Sieg…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Zuletzt geändert</string>
+  <string name="light">Hell</string>
+  <string name="load_game">Spiel laden</string>
+  <string name="move">Ziehen</string>
+  <string name="move_upper">ZIEHEN</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Notiz</string>
+  <string name="recent_games">Letzte Spiele</string>
+  <string name="retries">Versuche</string>
+  <string name="score">Punkte</string>
+  <string name="score_upper">PUNKTE</string>
+  <string name="select_ai_algorithm">KI-Algorithmus auswählen</string>
+  <string name="select_theme">Farbdesign auswählen</string>
+  <string name="share">Spiel teilen</string>
+  <string name="time">ZEIT</string>
+  <string name="try_again">Erneut versuchen</string>
+</resources>

@@ -8,7 +8,6 @@ import korlibs.korge.view.Container
 import korlibs.korge.view.addTo
 import korlibs.korge.view.addUpdater
 import korlibs.korge.view.align.centerOn
-import korlibs.korge.view.container
 import korlibs.korge.view.image
 import korlibs.korge.view.position
 import korlibs.korge.view.roundRect
@@ -70,13 +69,11 @@ class MyWindow(val viewData: ViewData, val titleKey: String) : Container() {
                 position(buttonSize / 5, buttonSize / 5)
             }
             if (labelKey.isNotEmpty()) {
-                container {
-                    text(
-                        stringResources.text(labelKey), defaultTextSize, gameColors.labelText,
-                        font, TextAlignment.MIDDLE_LEFT
-                    ) {
-                        position(buttonSize + cellMargin, buttonSize / 2)
-                    }
+                val label = stringResources.label(labelKey)
+                val labelX = buttonSize + cellMargin
+                val size = font.fitTextSize(label, defaultTextSize, buttonWidth - labelX - cellMargin)
+                text(label, size, gameColors.labelText, font, TextAlignment.MIDDLE_LEFT) {
+                    position(labelX, buttonSize / 2)
                 }
             }
             customOnClick { handler() }
@@ -101,10 +98,10 @@ class MyWindow(val viewData: ViewData, val titleKey: String) : Container() {
             }.addTo(window)
 
             if (titleKey.isNotEmpty()) {
-                text(
-                    stringResources.text(titleKey), defaultTextSize, gameColors.labelText, font,
-                    TextAlignment.MIDDLE_CENTER
-                ) {
+                val title = stringResources.label(titleKey)
+                val titleWidth = xPos - winLeft - 3 * cellMargin
+                val size = font.fitTextSize(title, defaultTextSize, titleWidth.toDouble())
+                text(title, size, gameColors.labelText, font, TextAlignment.MIDDLE_CENTER) {
                     position((winLeft + xPos - cellMargin) / 2f, winTop + cellMargin + buttonSize / 2f)
                 }
             }

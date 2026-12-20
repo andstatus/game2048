@@ -3,6 +3,7 @@ package org.andstatus.game2048
 import korlibs.korge.view.Stage
 import korlibs.logger.Console
 import korlibs.math.geom.SizeInt
+import kotlinx.browser.window
 import kotlinx.atomicfu.AtomicRef
 import kotlinx.atomicfu.atomic
 import org.andstatus.game2048.presenter.Presenter
@@ -14,7 +15,9 @@ actual val CoroutineContext.gameWindowSize: SizeInt get() = defaultDesktopGameWi
 
 actual val CoroutineContext.isDarkThemeOn: Boolean get() = false
 
-actual val defaultLanguage: String get() = ""
+actual val defaultLanguage: String get() = window.navigator.language
+
+internal actual fun orderGameLabel(text: String): String = text
 
 actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Sequence<String>) =
     shareTextCommon(actionTitle, fileName, value)

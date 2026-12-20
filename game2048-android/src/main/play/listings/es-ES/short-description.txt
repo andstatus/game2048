@@ -1,0 +1,1 @@
+Juega a 2048 con IA, repetición e historial. Código abierto y sin anuncios.

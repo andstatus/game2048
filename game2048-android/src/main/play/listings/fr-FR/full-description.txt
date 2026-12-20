@@ -1,0 +1,39 @@
+"2048 avec IA, Replay, Sauvegarde et autres fonctionnalités amusantes,
+Open Source et sans publicité.
+
+Comment jouer ?
+Faites glisser le plateau de jeu pour déplacer toutes les tuiles à gauche, à droite, vers le haut ou vers le bas.
+Quand deux tuiles avec le même nombre se touchent, elles fusionnent en formant une tuile égale au double du nombre.
+Ainsi, 2+2 fusionnent en 4, 4+4 en 8 et ainsi de suite.
+Le but est de créer une tuile avec le plus grand nombre.
+Le numéro 2048 est une bonne première victoire…
+
+Fonctionnalités de "2048 Open Fun Game" qui ne sont pas présentes dans le jeu original :
+
+*Illimité et animation d'Undo et Redo.
+* Retries counter. When you make a move after Undo (no matter if it is the same move as before or another move),
+  number of Retries increases. The counter shows total number of retries done during the game
+  and allows comparing different results more fairly.
+* Sélectionnez le thème pour l'application : Par défaut (pour Android 9+), Sombre ou Clair.
+  Le thème sombre est activé par défaut lorsque l'option "Thème sombre" est activé dans les paramètres de l'appareil (pour Android 9+).
+* Different portrait and landscape screen layouts. Portrait layout is more or less classic for the 2048 game,
+  and landscape layout allows using screen space better and have larger board.
+* Activez le mode IA (intelligence artificielle) et laissez l'IA jouer pour vous.
+  Augmente ou diminue la vitesse de l'IA. Arrêtez-la et continuez à jouer par vous-même.
+  Choisissez l'une des IA, voyez comment elles jouent et comparez les.
+* Signets aux positions de jeu intéressantes. Revenez à un signet et jouez à nouveau à partir de cet endroit.
+* Nombre de mouvements et durée du jeu affichés. Le timer commence quand vous faites un mouvement.
+  Il s'arrête lorsque vous appuyez sur le bouton Annuler ou Pause.
+* Mode "Spectateur". Rejoue automatiquement la partie en avant et en arrière à n'importe quelle vitesse,
+  et s'arrête à n'importe quelle position.
+  Basculez en mode "Jouer" à partir de cet endroit et continuez à jouer, en remplaçant l'historique.
+* Recent games with all their moves, bookmarks and scores are stored in a history and can be watched.
+  Or you can play them again from any position / bookmark.
+* Le menu de jeu vous permet de supprimer la partie actuelle de l'historique, redémarrer une partie ("Réessayez")
+  or to open recent game from a list.
+* When you tap "Try again" button or open recent game, current game is automatically saved to the history,
+  pour que vous puissiez la revoir ou la continuer plus tard.
+* Partagez une partie en tant que fichier, pour qu'il puisse être chargé, regardé et même joué sur n'importe quel autre appareil.
+* L'application est multilingue. Si vous vous sentez l'âme d'un traducteur, merci d'ajouter de nouvelles langues sur https://crowdin.com/project/2048-open-fun-game
+
+Pour les appareils Android v.7.0+.

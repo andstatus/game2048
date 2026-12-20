@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Willekeurige zet</string>
+  <string name="ai_max_score_one">Max score één zet</string>
+  <string name="ai_max_empty_n">Max tegels weg</string>
+  <string name="ai_max_score_n">Max score N zetten</string>
+  <string name="ai_longest_random">Langst willekeurig spel</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">RECORD</string>
+  <string name="dark">Donker</string>
+  <string name="delete_game">Wis spel</string>
+  <string name="device_default">Systeemstandaard</string>
+  <string name="duration">Speeltijd</string>
+  <string name="game_actions">Spelacties</string>
+  <string name="game_over">Game over</string>
+  <string name="goto_bookmark">Bladwijzers</string>
+  <string name="help_title">Spelregels</string>
+  <string name="help">Swipe over het bord om alle tegels naar links, rechts, boven of onderen te schuiven. Als twee tegels met hetzelfde getal elkaar raken, schuiven en ze in elkaar tot één tegel met het verdubbelde getal, d.w.z. 2+2 wordt 4, 4+4 wordt 8 enzovoorts. Het doel is om één tegel te maken met een zo hoog mogelijk getal. Nummer 2048 is een mooie eerste overwinning…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Gewijzigd</string>
+  <string name="light">Licht</string>
+  <string name="load_game">Laad spel</string>
+  <string name="move">Zet</string>
+  <string name="move_upper">ZETTEN</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Notitie</string>
+  <string name="recent_games">Recente spellen</string>
+  <string name="retries">POGINGEN</string>
+  <string name="score">Score</string>
+  <string name="score_upper">SCORE</string>
+  <string name="select_ai_algorithm">Kies AI-algoritme</string>
+  <string name="select_theme">Kies thema</string>
+  <string name="share">Deel spel</string>
+  <string name="time">TIJD</string>
+  <string name="try_again">Nieuw spel</string>
+</resources>

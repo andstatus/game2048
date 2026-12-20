@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Mouvement aléatoire</string>
+  <string name="ai_max_score_one">Score maximum en un coup</string>
+  <string name="ai_max_empty_n">Maximum de blocs vides</string>
+  <string name="ai_max_score_n">Score maximum en N coups</string>
+  <string name="ai_longest_random">Partie aléatoire la plus longue</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">RECORD</string>
+  <string name="dark">Sombre</string>
+  <string name="delete_game">Supprimer la partie</string>
+  <string name="device_default">Par défaut</string>
+  <string name="duration">Durée</string>
+  <string name="game_actions">Actions</string>
+  <string name="game_over">Game Over</string>
+  <string name="goto_bookmark">Charger une sauvegarde</string>
+  <string name="help_title">Comment jouer ?</string>
+  <string name="help">Faites glisser le plateau de jeu pour déplacer toutes les tuiles à gauche, à droite, vers le haut ou vers le bas.
+Quand deux tuiles avec le même nombre se touchent, elles fusionnent en formant une tuile égale au double du nombre. Ainsi, 2+2 fusionnent en 4, 4+4 en 8 et ainsi de suite.
+Le but est de créer une tuile avec le plus grand nombre.
+Le numéro 2048 est une bonne première victoire…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Dernière modification</string>
+  <string name="light">Clair</string>
+  <string name="load_game">Charger une partie</string>
+  <string name="move">Déplacer</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Note</string>
+  <string name="score">Score</string>
+  <string name="score_upper">SCORE</string>
+  <string name="select_ai_algorithm">Choisir une IA</string>
+  <string name="select_theme">Sélectionner un thème</string>
+  <string name="share">Partager le jeu</string>
+  <string name="try_again">Réessayer</string>
+</resources>

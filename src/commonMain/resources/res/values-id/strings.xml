@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">pergerakan random</string>
+  <string name="ai_max_score_one">Nilai maks satu gerakan</string>
+  <string name="ai_max_empty_n">Blok kosong maksimal</string>
+  <string name="ai_max_score_n">Nilai maks gerakan N</string>
+  <string name="ai_longest_random">main acak terpanjang</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">TERBAIK</string>
+  <string name="dark">Gelap</string>
+  <string name="delete_game">Hapus permainan</string>
+  <string name="device_default">Perangkat menurut bawaan</string>
+  <string name="duration">Durasi</string>
+  <string name="game_actions">Permainan Mulai</string>
+  <string name="game_over">Permainan Berakhir</string>
+  <string name="goto_bookmark">Menuju ke bookmark</string>
+  <string name="help_title">Bagaimana cara bermain</string>
+  <string name="help">Geser board permainan untuk merubah semua pola kiri, kanan, atas, atau bawah.\nKetika dua pola dengan nomor yang sama bersentuhan. mereka akan menyartu menjadi pola dengan nomor ganda, cnth. 2+2 menyatu menjadi 4, 4+4 menyatu menjadi 8 dan seterusnya.\nTujuan akhirnya adalah membuat pola dengan nomor tertinggi.\nNomor 2048 adalah kemenangan pertama yang terbaik…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Perubahan terakhir</string>
+  <string name="light">Cerah</string>
+  <string name="load_game">Muat permainan</string>
+  <string name="move">Pindah</string>
+  <string name="milliseconds">md</string>
+  <string name="note">Catatan</string>
+  <string name="score">Nilai</string>
+  <string name="score_upper">NILAI</string>
+  <string name="select_ai_algorithm">Pilih algoritme AI</string>
+  <string name="select_theme">Pilih tema</string>
+  <string name="share">Bagikan permainan</string>
+  <string name="try_again">Coba kembali Kaka</string>
+</resources>

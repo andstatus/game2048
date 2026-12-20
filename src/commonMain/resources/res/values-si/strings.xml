@@ -1,8 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="ai_random">අහඹු චලනය</string>
+  <string name="ai_max_score_one">උපරිම ලකුණු එක් පියවරක්</string>
+  <string name="ai_max_empty_n">උපරිම හිස් කුට්ටි</string>
+  <string name="ai_max_score_n">උපරිම ලකුණු N චලනයන්</string>
+  <string name="ai_longest_random">දිගම අහඹු සෙල්ලම</string>
   <string name="app_name">2048 ඕපන් ෆන් ගේම්</string>
+  <string name="best">හොඳම</string>
   <string name="dark">අඳුරු</string>
+  <string name="delete_game">ක්රීඩාව මකන්න</string>
+  <string name="device_default">උපාංගය පෙරනිමිය</string>
+  <string name="duration">කාල සීමාව</string>
+  <string name="game_actions">ක්‍රීඩා ක්‍රියාමාර්ග</string>
+  <string name="game_over">වැඩේ ඉවරයි</string>
+  <string name="goto_bookmark">පොත් යොමුවට යන්න</string>
+  <string name="help_title">ක්‍රීඩා කරන්නේ කෙසේද</string>
+  <string name="help">සියලුම ටයිල් වමට, දකුණට, ඉහළට හෝ පහළට ගෙන යාමට ක්‍රීඩා පුවරුව ස්වයිප් කරන්න.
+එකම අංකයක් සහිත ටයිල් දෙකක් ස්පර්ශ වන විට, ඒවා ද්විත්ව අංකයක් සහිත එකකට ඒකාබද්ධ වේ, එනම් 2+2 4 ට ඒකාබද්ධ වේ, 4+4 8 ට ඒකාබද්ධ වේ.
+ඉලක්කය වන්නේ වැඩිම සංඛ්යාවක් සහිත ටයිල් එකක් නිර්මාණය කිරීමයි.
+අංකය 2048 හොඳ පළමු ජයග්‍රහණයකි…</string>
+  <string name="id">හැඳු.</string>
+  <string name="last_changed">අවසන් වරට වෙනස් කරන ලදී</string>
+  <string name="light">ආලෝකය</string>
+  <string name="load_game">ක්‍රීඩාව පූරණය</string>
+  <string name="move">චලනය කරන්න</string>
+  <string name="move_upper">චලනය කරන්න</string>
+  <string name="milliseconds">මෙනෙවිය</string>
   <string name="note">සටහන</string>
+  <string name="recent_games">මෑත ක්රීඩා</string>
+  <string name="retries">නැවත උත්සාහ කරයි</string>
   <string name="score">ලකුණු</string>
   <string name="score_upper">ලකුණු</string>
+  <string name="select_ai_algorithm">AI ඇල්ගොරිතම තෝරන්න</string>
+  <string name="select_theme">තේමාව තෝරන්න</string>
+  <string name="share">ක්‍රීඩාව බෙදාගන්න</string>
+  <string name="time">කාලය</string>
+  <string name="try_again">යලි උත්සාහ කරන්න</string>
 </resources>

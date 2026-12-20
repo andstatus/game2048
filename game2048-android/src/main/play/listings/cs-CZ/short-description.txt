@@ -1,0 +1,1 @@
+Hra 2048 s AI, přehráváním a historií. Otevřený kód, bez reklam.

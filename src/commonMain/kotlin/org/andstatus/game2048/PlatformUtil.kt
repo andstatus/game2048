@@ -12,6 +12,8 @@ expect val CoroutineContext.isDarkThemeOn: Boolean
 
 expect val defaultLanguage: String
 
+internal expect fun orderGameLabel(text: String): String
+
 expect fun Presenter.shareText(actionTitle: String, fileName: String, value: Sequence<String>)
 
 expect fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Sequence<String>) -> Unit)

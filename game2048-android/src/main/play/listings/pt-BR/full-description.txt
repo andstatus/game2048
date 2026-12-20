@@ -1,0 +1,39 @@
+"2048 Open Fun Game" é um jogo 2048 com IA, Favoritos, Replay Automático, Histórico e outros recursos divertidos,
+Código Aberto, sem anúncios.
+
+Como jogar.
+Deslize pelo tabuleiro para mover todas as peças para esquerda, direita, cima ou baixo.
+Quando duas peças de mesma numeração se tocam, elas se fundem numa peça só com o dobro do valor;
+por exemplo, 2+2 se fundem numa peça 4, 4+4 se fundem numa peça 8, e assim por diante.
+O objetivo é criar uma peça com o número mais alto.
+O número 2048 é uma boa primeira vitória…
+
+Recursos de "2048 Open Fun Game" que não estão presentes no jogo original:
+
+* Desfazer e Refazer ilimitados e animados.
+* Contador de novas tentativas. Quando você faz um movimento depois do Desfazer (não importa se é o mesmo movimento de antes ou outro movimento),
+  o número de Novas Tentativas aumenta. O contador mostra o número total de novas tentativas feitas durante o jogo
+  e permite comparar resultados diferentes de forma mais justa.
+* Selecionar tema para o aplicativo: Padrão do dispositivo (para Android 9+), Escuro ou Claro.
+  O tema escuro para Android 9 + é ativado por padrão quando o "Tema Escuro" estiver ativado nas configurações do dispositivo.
+* Diferentes layouts de tela nos modos retrato e paisagem. O layout em modo retrato é mais ou menos o clássico para o jogo 2048,
+  e o layout em modo paisagem permite usar melhor o espaço de tela e tem um tabuleiro maior.
+* Ative o modo IA (Inteligência Artificial) e deixe a IA jogar por você.
+  Aumente ou diminua a velocidade do jogador IA. Pare, e continue jogando você mesmo.
+  Escolha um dos vários algoritmos de IA, veja como eles jogam e compare-os.
+*Favorite as posições interessantes do jogo. Retorne a um favorito e jogue novamente a partir daquele ponto.
+* Mostrar o número de movimentos e a duração do jogo. O tempo começa quando você faz um movimento.
+  Ele para quando você clica em Desfazer ou no botão de Pausar.
+* Modo "Assistir". Repete automaticamente o jogo atual para frente e para trás em qualquer velocidade,
+  e para em qualquer posição.
+  Alterne para o modo "Jogar" a partir daquele ponto e continue jogando, substituindo o histórico.
+* Jogos recentes com todos os seus movimentos, favoritos e pontuações são armazenados num histórico e podem ser assistidos.
+  Ou você pode jogá-los novamente a partir de qualquer posição / favorito.
+* O menu do jogo permite que você exclua o jogo atual do histórico, para reiniciar um jogo ("Tentar novamente")
+  ou para abrir um jogo recente de uma lista.
+* Quando você clica no botão "Tentar novamente" ou abre um jogo recente, o jogo atual é salvo automaticamente no histórico
+  para que você possa revê-lo ou continuar a jogá-lo mais tarde.
+* Compartilhar um jogo como um arquivo, para que possa ser carregado, assistido e até mesmo jogado em qualquer dispositivo.
+* O aplicativo é multilíngue. Por favor, adicione novas traduções em https://crowdin.com/project/2048-open-fun-game
+
+Para dispositivos Android v.7.0+.

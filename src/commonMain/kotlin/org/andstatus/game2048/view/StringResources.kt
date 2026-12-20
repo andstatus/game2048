@@ -2,18 +2,21 @@ package org.andstatus.game2048.view
 
 import korlibs.io.file.std.resourcesVfs
 import korlibs.io.lang.FileNotFoundException
-import korlibs.io.lang.indexOfOrNull
 import korlibs.io.serialization.xml.Xml
 import org.andstatus.game2048.myLog
+import org.andstatus.game2048.orderGameLabel
 
 class StringResources private constructor(val lang: String, val strings: Map<String, String>,
                                           private val defaultStrings: Map<String, String>) {
 
     fun text(key: String): String = strings[key] ?: defaultStrings[key] ?: key
+    fun label(key: String): String = orderGameLabel(text(key))
     val hasNonDefaultStrings: Boolean get() = strings.isNotEmpty()
 
     companion object {
-        val existingLangCodes = listOf("", "ru", "si", "zh")
+        val existingLangCodes = listOf(
+            "", "cs", "de", "es", "fr", "gl", "he", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "si", "tr", "uk", "vi", "zh"
+        )
 
         suspend fun load(lang: String): StringResources {
             val pairLang = loadLang(lang)
@@ -25,13 +28,11 @@ class StringResources private constructor(val lang: String, val strings: Map<Str
         }
 
         private suspend fun loadLang(lang: String): Pair<String, Map<String, String>> {
-            val exact = loadLangFile(lang)
-            if (exact.isNotEmpty() || lang.isEmpty()) {
-                return lang to exact
+            for (resourceCode in resourceLanguageCodes(lang)) {
+                val strings = loadLangFile(resourceCode)
+                if (strings.isNotEmpty()) return resourceCode.replaceFirst("-r", "-") to strings
             }
-            return lang.indexOfOrNull('-')?.let {
-                lang.substring(0, it) to loadLangFile(lang.substring(0, it))
-            } ?: (lang to exact)
+            return lang to emptyMap()
         }
 
         private suspend fun loadLangFile(lang: String): Map<String, String> =
@@ -48,7 +49,20 @@ class StringResources private constructor(val lang: String, val strings: Map<Str
             }
             .let { Xml(it) }
             .allChildren
-            .mapNotNull { xml -> xml.attribute("name")?.let { it to xml.text } }
+            .mapNotNull { xml -> xml.attribute("name")?.let { it to xml.text.replace("\\n", "\n").replace("\\'", "'") } }
             .toMap()
     }
+}
+
+internal fun resourceLanguageCodes(lang: String): List<String> {
+    val parts = lang.split('-')
+    val language = when (val code = parts.first().lowercase()) {
+        "in" -> "id"
+        "iw" -> "he"
+        else -> code
+    }
+    val region = parts.drop(1)
+        .map { if (it.length == 3) it.removePrefix("r") else it }
+        .firstOrNull { it.length == 2 && it.all(Char::isLetter) }
+    return if (region == null) listOf(language) else listOf("$language-r${region.uppercase()}", language)
 }

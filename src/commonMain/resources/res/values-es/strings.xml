@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Mover al azar</string>
+  <string name="ai_max_score_one">Máx. puntaje en un novimiento</string>
+  <string name="ai_max_empty_n">Máx. bloques vacíos</string>
+  <string name="ai_max_score_n">Máx. puntaje N movimientos</string>
+  <string name="ai_longest_random">Juego aleatorio más largo</string>
+  <string name="app_name">2048 Abierto Juego Divertivo</string>
+  <string name="best">MEJOR</string>
+  <string name="dark">Oscuro</string>
+  <string name="delete_game">Borrar juego</string>
+  <string name="device_default">Dispositivo predeterminado</string>
+  <string name="duration">Duración</string>
+  <string name="game_actions">Acciones del juego</string>
+  <string name="game_over">Fin del Juego</string>
+  <string name="goto_bookmark">Ir a marcadores</string>
+  <string name="help_title">Cómo jugar</string>
+  <string name="help">Desliza el tablero para mover todas las fichas hacia los costados, arriba o abajo.
+Cuando dos fichas con el mismo número se tocan, se fusionan en un número doble, es decir, 2+2 se fusionan en 4, 4+4 se fusionan en 8 y así sucesivamente.
+El objetivo es crear una ficha con el número más alto.
+El número 2048 es una buena primera victoria…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Último cambio</string>
+  <string name="light">Claro</string>
+  <string name="load_game">Cargar juego</string>
+  <string name="move">Mover</string>
+  <string name="move_upper">MOVER</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Nota</string>
+  <string name="recent_games">Juegos recientes</string>
+  <string name="retries">REINTENTOS</string>
+  <string name="score">Puntaje</string>
+  <string name="score_upper">PUNTOS</string>
+  <string name="select_ai_algorithm">Seleccionar algoritmo IA</string>
+  <string name="select_theme">Seleccionar tema</string>
+  <string name="share">Compartir juego</string>
+  <string name="time">TIEMPO</string>
+  <string name="try_again">Reintentar</string>
+</resources>

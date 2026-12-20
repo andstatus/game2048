@@ -1,0 +1,1 @@
+2048 com IA, replay e histórico. Código aberto, sem anúncios.

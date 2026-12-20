@@ -34,7 +34,7 @@ class StatusBar(val viewData: ViewData): Container() {
             }
 
             posX += scoreButtonWidth / 2 + buttonMargin
-            text(stringResources.text("score_upper"), scoreLabelSize, gameColors.labelText, font,
+            text(stringResources.label("score_upper"), scoreLabelSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_CENTER
             ) {
                 positionX(posX + scoreButtonWidth / 2)
@@ -50,7 +50,7 @@ class StatusBar(val viewData: ViewData): Container() {
                 positionX(posX + scoreButtonWidth / 2)
                 positionY(barTop + textYPadding)
             }
-            text(stringResources.text("milliseconds"), scoreLabelSize, gameColors.labelText, font,
+            text(stringResources.label("milliseconds"), scoreLabelSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_LEFT
             ) {
                 positionX(posX + scoreButtonWidth * 3 / 4 + cellMargin)

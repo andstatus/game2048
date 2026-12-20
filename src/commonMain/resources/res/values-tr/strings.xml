@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Rastgele hamle</string>
+  <string name="ai_max_score_one">Bir hareketle maksimum puan</string>
+  <string name="ai_max_empty_n">Maksimum boş blok</string>
+  <string name="ai_max_score_n">N hareketle maksimum puan</string>
+  <string name="ai_longest_random">En uzun rastgele oyun</string>
+  <string name="app_name">2048 Açık Eğlence Oyunu</string>
+  <string name="best">En iyi</string>
+  <string name="dark">Koyu</string>
+  <string name="delete_game">Oyunu sil</string>
+  <string name="device_default">Cihaz varsayılanı</string>
+  <string name="duration">Süre</string>
+  <string name="game_actions">Oyun eylemleri</string>
+  <string name="game_over">Oyun Bitti</string>
+  <string name="goto_bookmark">Yer imlerine git</string>
+  <string name="help_title">Nasıl oynanır</string>
+  <string name="help">Tüm karoları sola, sağa, yukarı veya aşağı taşımak için oyun tahtasını kaydırın.
+Aynı sayıya sahip iki karo dokunduğunda, çift sayı ile birleşirler, yani 2 + 2 4\'e birleşir, 4 + 4 8\'e birleşir vb.
+Oyunun amacı en yüksek sayıya sahip karoyu oluşturmaktır.
+2048 sayısı iyi bir ilk zaferdir…</string>
+  <string name="id">Kimlik (ID)</string>
+  <string name="last_changed">Son değişiklik</string>
+  <string name="light">Açık</string>
+  <string name="load_game">Oyunu yükle</string>
+  <string name="move">Hamle</string>
+  <string name="move_upper">TAŞI</string>
+  <string name="milliseconds">ms(milisaniye)</string>
+  <string name="note">Not</string>
+  <string name="recent_games">Son oyunlar</string>
+  <string name="retries">DENEMELER</string>
+  <string name="score">Puan</string>
+  <string name="score_upper">PUAN</string>
+  <string name="select_ai_algorithm">Al algoritmasını seçin</string>
+  <string name="select_theme">Tema seçin</string>
+  <string name="share">Oyunu paylaş</string>
+  <string name="time">SÜRE</string>
+  <string name="try_again">Yeniden deneyin</string>
+</resources>

@@ -1,0 +1,1 @@
+2048 con IA, repetición e historial. Código aberto e sen publicidade.

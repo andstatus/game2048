@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="ai_random">随机移动</string>
+  <string name="ai_max_score_one">单步得分最高</string>
+  <string name="ai_max_empty_n">多步后空格最多</string>
+  <string name="ai_max_score_n">多步得分最高</string>
+  <string name="ai_longest_random">随机模拟步数最多</string>
   <string name="app_name">2048 开放趣味游戏</string>
   <string name="best">最高</string>
-  <string name="dark">深色主题</string>
+  <string name="dark">深色</string>
   <string name="delete_game">删除游戏记录</string>
   <string name="device_default">系统配色</string>
   <string name="duration">用时</string>
+  <string name="exit">退出游戏</string>
   <string name="game_actions">游戏操作</string>
   <string name="game_over">游戏结束</string>
   <string name="goto_bookmark">转到书签</string>
@@ -13,12 +19,20 @@
   <string name="help">在游戏区域上下左右滑动，移动所有的方块。当两个数字相同的方块碰撞时，它们会合并为一个数字为两倍的方块，也就是说，2+2 合并成 4，4+4 合并成 8，以此类推。游戏目标是合并出一个数字尽可能大的方块。合并出 2048 是胜利的第一步。</string>
   <string name="id">编号</string>
   <string name="last_changed">最后修改时间</string>
-  <string name="light">浅色主题</string>
+  <string name="light">浅色</string>
   <string name="load_game">载入游戏</string>
+  <string name="move">步数</string>
+  <string name="move_upper">步数</string>
+  <string name="milliseconds">毫秒</string>
   <string name="note">备注</string>
+  <string name="recent_games">最近游戏</string>
+  <string name="retries">重试次数</string>
   <string name="score">分数</string>
   <string name="score_upper">分数</string>
+  <string name="select_ai_algorithm">选择人工智能算法</string>
+  <string name="select_board_size">选择棋盘大小</string>
   <string name="select_theme">选择主题</string>
   <string name="share">分享游戏</string>
+  <string name="time">时间</string>
   <string name="try_again">再玩一局</string>
 </resources>

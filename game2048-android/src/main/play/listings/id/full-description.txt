@@ -1,0 +1,39 @@
+"2048 Open Fun Game" adalah permainan 2048 dengan AI, Lihat Kembali Otomatis, Riwayat dan fitur menyenangkan lainnya,<
+Sumber Terbuka, tanpa iklan.
+
+Bagaimana cara bermain.
+Geser papan permainan untuk memindahkan semua pola ke kiri, kanan, atas, dan bawah.
+Ketika dua pola dengan nomor yang sama bersentuhan, mereka akan disatukan menjadi satu dengan nomor ganda,
+cont. 2+2 bersatu menjadi 4, 4+4 bersatu menjadi 8, dan seterusnya.
+Tujuan akhirnya adalah membuat sebuah pola dengan nomor tertinggi.
+Nomor 2048 adalah kemenangan mantap pertama…
+
+Fitur dari "2048 Open Fun Game" yang tidak tersedia di dalam permainan asli:
+
+* Undo dan Redo dengan animasi dan tanpa batas.
+* Retries counter. When you make a move after Undo (no matter if it is the same move as before or another move),
+  number of Retries increases. The counter shows total number of retries done during the game
+  and allows comparing different results more fairly.
+* Pilih tema untuk aplikasi: Bawaan/default perangkat (untuk Android 9+), tema Gelap atau Cerah.
+  Tema Gelap untuk Android 9+ dihidupkan secara bawaan/default ketika pengaturan "Tema Gelap" sistem secara global dihidupkan pada pengaturan perangkat.
+* Different portrait and landscape screen layouts. Portrait layout is more or less classic for the 2048 game,
+  and landscape layout allows using screen space better and have larger board.
+* Hidupkan mode AI (Kecerdasan Artifisial) dan biarkan AI bermain untuk Anda.
+  Tingkatkan atau turunkan kecepatan pemain AI. Menghentikan permainan oleh Ai dan lanjutkan mainkan oleh Anda sendiri.
+  Pilih satu dari beberapa algoritma AI, lihat bagaimana mereka bermain dan bandingkan permainan mereka.
+* Bookmarks pada posisi permainan yang menarik. Kembali pada sebuah bookmark dan mainkan kembali dari tempat/posisi tersebut.
+* Pindahkan nomor dan durasi permainan yang ditampilkan. Waktu akan mulai ketika Anda membuat pergerakan.
+  Waktu akan berhenti ketika Anda mengetuk tombol Undo or Jeda.
+* Mode "Lihat". Replay secara otomatis permainan saat ini ke depan atau ke belakang pada kecepatan apa saja,
+  berhenti pada posisi apa saja.
+  Ganti ke mode "Mainkan" dari tempat itu dan lanjutkan permainan, menimpa riwayat yang sudah ada.
+* Recent games with all their moves, bookmarks and scores are stored in a history and can be watched.
+  Or you can play them again from any position / bookmark.
+* Menu permainan memperbolehkan Anda untuk menghapus permainan saat ini dari riwayat, untuk memulai ulang permainan ("Coba Kembali")
+  or to open recent game from a list.
+* When you tap "Try again" button or open recent game, current game is automatically saved to the history,
+  jadi Anda dapat meninjau atau melanjutkan permainan nanti.
+* Bagikan permainan sebagai berkas, jadi dapat dimuat, dilihat dan juga dapat dimainkan pada perangkat lain.
+* Aplikasi ini multi bahasa. Tambahkan terjemahan baru di https://crowdin.com/project/2048-open-fun-game
+
+Untuk perangkat Android v.7.0+.

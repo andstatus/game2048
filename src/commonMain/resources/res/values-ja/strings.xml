@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">ランダムに動く</string>
+  <string name="ai_max_score_one">1手あたりの最大得点数</string>
+  <string name="ai_max_empty_n">空いてるマスの最大数</string>
+  <string name="ai_max_score_n">N手あたりの最大得点数</string>
+  <string name="ai_longest_random">最長のランダムプレイ</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">BEST</string>
+  <string name="dark">ダークテーマ</string>
+  <string name="delete_game">プレイ中のゲームを削除</string>
+  <string name="device_default">デバイスのデフォルト</string>
+  <string name="duration">継続時間</string>
+  <string name="game_actions">Game actions</string>
+  <string name="game_over">Game Over</string>
+  <string name="goto_bookmark">ブックマークに移動</string>
+  <string name="help_title">遊び方</string>
+  <string name="help">ゲームボードをスワイプしてすべてのタイルを上下左右に動かします。
+同じ数字を持つ2つのタイルが重なると、それらは二重数字を持つ1つのタイルになります
+つまり、2と2を重ねると4に、4と4を重ねると8になります。
+このゲームの目標は、できるだけ高い数のタイルを作ることです。
+2048は最初の目標に最適な数です…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">最終変更日時</string>
+  <string name="light">ライトテーマ</string>
+  <string name="load_game">ゲームを読み込む</string>
+  <string name="move">Move</string>
+  <string name="move_upper">MOVE</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">メモ</string>
+  <string name="recent_games">最近のゲーム</string>
+  <string name="retries">RETRIES</string>
+  <string name="score">Score</string>
+  <string name="score_upper">SCORE</string>
+  <string name="select_ai_algorithm">AIアルゴリズムを選択</string>
+  <string name="select_theme">テーマを選択</string>
+  <string name="share">ゲームを共有</string>
+  <string name="time">TIME</string>
+  <string name="try_again">もう一度遊ぶ</string>
+</resources>

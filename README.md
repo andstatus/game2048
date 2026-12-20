@@ -163,6 +163,14 @@ Additional arguments:
 -Duser.language=ru                  | switch to Russian locale ("zh" - to Chinese Simplified)
 -Duser.screen.orientation=landscape | landscape screen orientation ("tall" - taller screen)
 
+## Game fonts
+
+All platforms use Clear Sans Regular for the translations covered by the shared font under `src/commonMain/resources/assets/fonts`. Clear Sans is distributed under Apache License 2.0.
+
+For translations that need another font, Android uses the device's system font fallback and passes the glyph outlines to KorGE. Other platforms display English for these locales.
+
+Add each new translation to `StringResources.existingLangCodes`. Before adding it to `bundledFontLanguages`, verify the bundled font covers its characters. Check the layout in the running game when adding a new script.
+
 # Running instructions from Korge template project
 The implementation uses the [KorGe template project](https://github.com/korlibs/korge-hello-world#readme).
 Below are the compiling and running instructions taken from the template.
@@ -226,16 +234,6 @@ Using gradle tasks on the terminal:
 Note that windows executables doesn't have icons bundled.
 You can use [ResourceHacker](http://www.angusj.com/resourcehacker/) to add an icon to the executable for the moment.
 Later this will be done automatically.
-
-### Cross-Compiling for Linux/Windows
-
-If you have docker installed, you can generate native executables for linux and windows
-using the cross-compiling gradle wrappers:
-
-```bash
-./gradlew_linux linkDebugExecutableLinuxX64   # Outputs to /build/web
-./gradlew_win   linkDebugExecutableMingwX64   # Outputs to /build/web
-```
 
 ### Generating MacOS `.app`
 

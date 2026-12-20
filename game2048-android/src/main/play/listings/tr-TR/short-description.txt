@@ -1,0 +1,1 @@
+Yapay zekâ, tekrar ve geçmiş içeren 2048. Açık kaynak, reklamsız.

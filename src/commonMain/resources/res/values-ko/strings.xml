@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">무작위 이동</string>
+  <string name="ai_max_score_one">1번 이동 시 점수 최대로</string>
+  <string name="ai_max_empty_n">빈 공간 최대로</string>
+  <string name="ai_max_score_n">N번 이동 시 점수 최대로</string>
+  <string name="ai_longest_random">최장 무작위 플레이</string>
+  <string name="app_name">2048 재미있는 오픈 게임</string>
+  <string name="best">최고</string>
+  <string name="dark">어둡게</string>
+  <string name="delete_game">게임 삭제</string>
+  <string name="device_default">기기 기본값</string>
+  <string name="duration">기간</string>
+  <string name="game_actions">게임 동작</string>
+  <string name="game_over">게임 오버</string>
+  <string name="goto_bookmark">북마크로 이동</string>
+  <string name="help_title">게임 방법</string>
+  <string name="help">게임 보드를 쓸어서 모든 타일을 상하좌우로 움직이세요.
+같은 숫자의 두 타일이 닿으면 숫자가 2배가 되며 한 타일로 합쳐집니다. 예를 들어 2+2는 4가 되고, 4+4는 8이 되는 식입니다.
+2048을 만들면 좋은 첫 승리를 거둘 수 있을 겁니다...</string>
+  <string name="id">ID</string>
+  <string name="last_changed">최근 이동</string>
+  <string name="light">밝게</string>
+  <string name="load_game">게임 불러오기</string>
+  <string name="move">이동</string>
+  <string name="move_upper">이동</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">알림</string>
+  <string name="recent_games">최근 게임</string>
+  <string name="retries">재시도</string>
+  <string name="score">점수</string>
+  <string name="score_upper">점수</string>
+  <string name="select_ai_algorithm">AI 알고리즘 선택</string>
+  <string name="select_theme">테마 선택</string>
+  <string name="share">게임 공유</string>
+  <string name="time">시간</string>
+  <string name="try_again">재시도</string>
+</resources>

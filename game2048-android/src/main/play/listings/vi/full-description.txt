@@ -1,0 +1,39 @@
+"Trò chơi 2048 mở vui vẻ" là một trò chơi 2048 có AI, Dấu trang, Tự động chơi lại, Lịch sử và các tính năng vui vẻ khác,
+Mã nguồn mở, không có quảng cáo.
+
+Cách chơi.
+Vuốt bảng chơi để di chuyển tất cả các ô sang trái, sang phải, lên trên, hoặc xuống dưới.
+Khi hai ô có cùng số chạm nhau, chúng hợp nhất thành một ô có số gấp đôi,
+vd: 2+2 hợp nhất thành 4, 4+4 hợp nhất thành 8 và cứ thế tiếp tục.
+Mục tiêu là tạo một ô có số cao nhất.
+Số 2048 là một chiến thắng đầu tốt…
+
+Các tính năng của "Trò chơi 2048 mở vui vẻ" không có trong trò chơi gốc:
+
+* Hoàn tác và Làm lại không giới hạn và có hoạt ảnh.
+* Retries counter. When you make a move after Undo (no matter if it is the same move as before or another move),
+  number of Retries increases. The counter shows total number of retries done during the game
+  and allows comparing different results more fairly.
+* Chọn chủ đề cho ứng dụng: Mặc định thiết bị (cho Android 9+), Tối hoặc Sáng.
+  Chủ đề tối cho Android 9+ được bật theo mặc định khi "Chủ đề tối" toàn hệ thống được bật trong cài đặt thiết bị.
+* Different portrait and landscape screen layouts. Portrait layout is more or less classic for the 2048 game,
+  and landscape layout allows using screen space better and have larger board.
+* Bật chế độ AI (Trí tuệ nhân tạo) và để AI chơi cho bạn.
+  Tăng hoặc giảm tốc độ người chơi AI. Dừng nó và tiếp tục tự bạn chơi.
+  Chọn một trong số một vài thuật toán của AI, xem chúng chơi như thế nào và so sánh chúng.
+* Dấu trang tại các vị trí chơi thú vị. Quay lại một dấu trang và chơi lại từ chỗ đó.
+* Số nước đi và thời gian chơi được hiện. Thời gian bắt đầu khi bạn đi một nước đi.
+  Nó dừng lại khi bạn nhấn nút Hoàn tác hoặc Tạm dừng.
+* Chế độ "Xem". Tự động chơi lại trò chơi hiện tại về phía trước hoặc sau tại bất kỳ tốc độ nào,
+  dừng tại bất kỳ vị trí nào.
+  Chuyển sang chế độ "Chơi" từ chỗ đó và tiếp tục chơi, ghi đè lên lịch sử.
+* Recent games with all their moves, bookmarks and scores are stored in a history and can be watched.
+  Or you can play them again from any position / bookmark.
+* Menu trò chơi cho phép bạn xoá trò chơi hiện tại khỏi lịch sử, để bắt đầu lại trò chơi ("Thử lại")
+  or to open recent game from a list.
+* When you tap "Try again" button or open recent game, current game is automatically saved to the history,
+  để bạn có thể xem xét hoặc tiếp tục chơi vào lúc sau.
+* Chia sẻ một trò chơi dưới dạng một tệp, để nó có thể được tải, xem và thậm chí là chơi trên bất kỳ thiết bị nào khác.
+* Ứng dụng này có nhiều ngôn ngữ. Vui lòng thêm các bản dịch mới tại https://crowdin.com/project/2048-open-fun-game
+
+Dành cho các thiết bị Android 7.0+.

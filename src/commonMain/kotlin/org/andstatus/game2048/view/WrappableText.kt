@@ -10,6 +10,7 @@ import korlibs.image.text.ITextRendererActions
 import korlibs.image.text.TextAlignment
 import korlibs.image.text.TextRenderer
 import korlibs.io.lang.WStringReader
+import korlibs.io.lang.keep
 import korlibs.io.resources.Resourceable
 import korlibs.korge.view.Container
 import korlibs.korge.view.Text
@@ -17,6 +18,7 @@ import korlibs.korge.view.ViewDslMarker
 import korlibs.korge.view.addTo
 import korlibs.math.geom.Rectangle
 import org.andstatus.game2048.myLog
+import org.andstatus.game2048.orderGameLabel
 
 /** Based on https://forum.korge.org/topic/40/text-wrapping/3 */
 enum class Gravity {
@@ -115,40 +117,31 @@ class WrappableTextRenderer(private val wrapWidth: Double, private val gravity: 
 
         for (line in lines) {
             myLog("Line ${line.calculateWidth(spaceWidth)}: $line")
-            // TODO: Figure out how to use "gravity" and if this is still needed...
-            var start: Double =
-                when (gravity) {
+            // Wrap in reading order, then reorder each line for the glyph renderer.
+            val visualLine = orderGameLabel(line.words.joinToString(" ") { it.text })
+            if (visualLine.isNotEmpty()) {
+                val remainingWidth = wrapWidth - line.calculateWidth(spaceWidth)
+                advance(when (gravity) {
                     Gravity.LEFT -> 0.0
-                    Gravity.CENTER -> (wrapWidth - line.calculateWidth(spaceWidth)) / 2
-                    Gravity.RIGHT -> wrapWidth - line.calculateWidth(spaceWidth)
+                    Gravity.CENTER -> remainingWidth / 2
+                    Gravity.RIGHT -> remainingWidth
+                })
+
+                val visualReader = WStringReader(visualLine)
+                while (visualReader.hasMore) {
+                    val codePoint = visualReader.peek().codePoint
+                    val nextCodePoint = visualReader.peek(1).codePoint
+                    val position = visualReader.position
+                    val glyph = visualReader.keep { getGlyphMetrics(visualReader, codePoint) }
+                    val width = glyph.xadvance + getKerning(codePoint, nextCodePoint)
+                    put(visualReader, codePoint)
+                    advance(width)
+                    if (visualReader.position <= position) visualReader.skip(1)
                 }
-
-            for (word in line.words) {
-                // No "x" anymore
-                //x = start
-
-                for (n in word.text.indices) {
-                    val c = word.text[n].code
-                    val c1 = word.text.getOrElse(n + 1) { '\u0000' }.code
-
-                    val g = getGlyphMetrics(reader, c)
-                    // No such method anymore:
-                    //transform.identity()
-
-                    val advance = g.xadvance + getKerning(c, c1)
-
-                    put(reader, c)
-                    advance(advance)
-                }
-                advance(spaceWidth)
-
-                start += word.width + spaceWidth
             }
 
             newLine(lineHeight, false)
         }
-
-        put(reader, 0)
     }
 
     private data class Line(

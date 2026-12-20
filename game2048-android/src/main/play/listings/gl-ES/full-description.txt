@@ -1,0 +1,39 @@
+"2048 Open Fun Game" é un xogo 2048 con IA, Marcadores, Auto repetición, Historial e outras características divertidas,
+Código Aberto, sen publicidade.
+
+Instruccións.
+Despraza as teselas no taboleiro arriba, abaixo, esquerda ou dereita.
+Cando se tocan dúas teselas co mesmo número fusionanse creando outra co valor dobre,
+ex. 2+2 fusionanse nun 4, 4+4 nun 8 e continúa así.
+O obxectivo é crear a tesela co maior valor posible.
+O número 2048 é un bo primeiro obxectivo…
+
+Características de "2048 Open Fun Game" que non están presentes no xogo orixinal:
+
+* Facer e Desfacer con animacións e sen límite.
+* Contador de reintentos. Cando fas un movemento tras Desfacer (non importa se é o memo movemento que o anterior ou un diferente),
+  o número de Reintentos aumenta. O contador mostra o número total de reintentos feitos durante a partida
+  e permite comparar os diferentes resultados dun xeito máis xusto.
+* Elexir o decorado da app: Por defecto no sistema (Android 9+), Escuro ou Claro.
+  O decorado escuro en Android 9+ está activado por defecto cando o Decorado escuro no Sistema está activado nos axustes.
+* Disposición diferente para pantalla en modo paixase e retrato. A disposición Retrato é a clásica do xogo 2048,
+  e a disposición Paisaxe permite utilizar mellor o espazo da pantalla e ter un taboleiro máis grande.
+* Activa o modo IA (Intelixencia Artificial) e deixa que a IA xogue por ti.
+  Aumenta ou diminúe a velocidade de xogo da IA. Detena e continúa ti a partida.
+  Elixe entre varior algoritmos de IA, mira como xogan e compáraos.
+* Garda as posicións da partirda interesantes. Volve a un marcador e xoga desde esa posición.
+* Mostra o número de movementos e duración da partida. O tempo comeza a contar cando fas un movemento.
+  Detense se premes en Desfacer ou botón Pausa.
+* Modo "Reloxo". Reproduce a partida actual adiante e atrás a calquera velocidade,
+  deténdose en calquera posición.
+  Cambia ao modo "Xogar" desde calquera posición e continúa a partida, sobrescribindo o historial.
+* As partidas recentes con tódolos seus movementos, marcadores e puntuación gárdanse no historial e poden volver a verse.
+  Ou tamén podes volver a xogalas desde calquera posición / marcador.
+* O menú do xogo permite que elimines a partida actual do historial, ou reiniciar a partida ("Inténtao outra vez")
+  ou abre unha partida recente da lista.
+* Cando premes en "Inténtao outra vez" ou abres unha partida recente, a partida actual gárdase automáticamente no historial,
+  podendo así revisala ou continuar a partida máis tarde.
+* Compartir a partida como un ficheiro, para poder cargala, revisala e incluso xogala noutro dispositivo.
+* App dispoñible en varios idiomas. Por favor, contribúe á tradución en https://crowdin.com/project/2048-open-fun-game
+
+Para dispositivos Android v.7.0+.

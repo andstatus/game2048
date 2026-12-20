@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Mossa casuale</string>
+  <string name="ai_max_score_one">Punteggio massimo una mossa</string>
+  <string name="ai_max_empty_n">Blocchi vuoti massimi</string>
+  <string name="ai_max_score_n">Punteggio massimo N mosse</string>
+  <string name="ai_longest_random">Giocata casuale più lunga</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">MIGLIORE</string>
+  <string name="dark">Scuro</string>
+  <string name="delete_game">Elimina partita</string>
+  <string name="device_default">Predefinito del dispositivo</string>
+  <string name="duration">Durata</string>
+  <string name="game_actions">Azioni di gioco</string>
+  <string name="game_over">Partita Terminata</string>
+  <string name="goto_bookmark">Vai a segnalibro</string>
+  <string name="help_title">Come giocare</string>
+  <string name="help">Scorri sulla tavola da gioco per muovere tutte le mattonelle a sinistra, a destra, in alto o in basso. 
+Quando due mattonelle con lo stesso numero si toccano, si combinano in una sola con un numero doppio, ad esempio 2+2 si combinano in 4, 4+4 si combinano in 8 e così via. 
+L\'obiettivo è creare una mattonella con il numero più alto possibile. 
+Il numero 2048 è una buona prima vittoria…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Ultima modifica</string>
+  <string name="light">Chiaro</string>
+  <string name="load_game">Carica una partita</string>
+  <string name="move">Mossa</string>
+  <string name="move_upper">MOSSA</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Nota</string>
+  <string name="recent_games">Giochi recenti</string>
+  <string name="retries">RIPROVE</string>
+  <string name="score">Punteggio</string>
+  <string name="score_upper">PUNTEGGIO</string>
+  <string name="select_ai_algorithm">Scegli l\'algoritmo dell\'IA</string>
+  <string name="select_theme">Scegli una tema</string>
+  <string name="share">Condividi il gioco</string>
+  <string name="time">TEMPO</string>
+  <string name="try_again">Riprova</string>
+</resources>

@@ -95,14 +95,14 @@ class BoardView(val viewData: ViewData) : Container() {
                 }
             }
             text(
-                stringResources.text("game_over"),
+                stringResources.label("game_over"),
                 defaultTextSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_CENTER
             ) {
                 position(boardWidth / 2, (boardWidth - textSize) / 2)
             }
             text(
-                stringResources.text("try_again"),
+                stringResources.label("try_again"),
                 defaultTextSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_CENTER
             ) {

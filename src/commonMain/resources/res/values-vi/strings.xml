@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Nước đi ngẫu nhiên</string>
+  <string name="ai_max_score_one">Điểm tối đa một nước đi</string>
+  <string name="ai_max_empty_n">Khối trống tối đa</string>
+  <string name="ai_max_score_n">Điểm tối đa N nước đi</string>
+  <string name="ai_longest_random">Nước đi ngẫu nhiên dài nhất</string>
+  <string name="app_name">Trò chơi 2048 mở vui vẻ</string>
+  <string name="best">TỐT NHẤT</string>
+  <string name="dark">Tối</string>
+  <string name="delete_game">Xóa trò chơi</string>
+  <string name="device_default">Mặc định thiết bị</string>
+  <string name="duration">Thời gian</string>
+  <string name="game_actions">Hành động trò chơi</string>
+  <string name="game_over">Trò chơi kết thúc</string>
+  <string name="goto_bookmark">Đi đến dấu trang</string>
+  <string name="help_title">Cách chơi</string>
+  <string name="help">Vuốt bảng chơi để di chuyển tất cả các ô sang trái, sang phải, lên trên, hoặc xuống dưới.
+Khi hai ô có cùng số chạm nhau, chúng hợp nhất thành một ô có số gấp đôi, vd: 2+2 hợp nhất thành 4, 4+4 hợp nhất thành 8 và cứ thế tiếp tục.
+Mục tiêu là tạo một ô có số cao nhất.
+Số 2048 là một chiến thắng đầu tốt…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Thay đổi lần cuối</string>
+  <string name="light">Sáng</string>
+  <string name="load_game">Tiếp tục trò chơi</string>
+  <string name="move">Di chuyển</string>
+  <string name="move_upper">NƯỚC ĐI</string>
+  <string name="milliseconds">mili giây</string>
+  <string name="note">Lưu ý</string>
+  <string name="recent_games">Màn chơi gần đây</string>
+  <string name="retries">LẦN THỬ LẠI</string>
+  <string name="score">Điểm</string>
+  <string name="score_upper">ĐIỂM</string>
+  <string name="select_ai_algorithm">Chọn thuật toán của AI</string>
+  <string name="select_theme">Chọn chủ đề</string>
+  <string name="share">Chia sẻ trò chơi</string>
+  <string name="time">THỜI GIAN</string>
+  <string name="try_again">Thử lại</string>
+</resources>

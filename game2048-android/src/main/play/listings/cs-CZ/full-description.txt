@@ -1,0 +1,39 @@
+"2048 Open Fun Game" je 2048 hra s AI, záložkami, Auto Replay, History a dalšími zábavnými funkcemi,
+Otevřený software, bez reklam.
+
+Jak hrát.
+Posunutím herního panelu přesunete všechny dlaždice doleva, doprava, nahoru nebo dolů.
+Když se dva čtverce se stejným číslem dotknou, spojí se do jednoho s dvojitým číslem,
+tj. 2+2 se sloučí do 4, 4+4 se sloučí do 8 a tak dále.
+Cílem je vytvořit dlaždici s nejvyšším číslem.
+Číslo 2048 je dobrá první výhra…
+
+Funkce „2048 Open Fun Game“, které v původní hře nejsou:
+
+* Neomezené a animované zpět a znovu.
+* Počítadlo opakování. Když provedeš posun po vrácení zpět (bez ohledu na to, zda se jedná o stejný pohyb jako před nebo jiný pohyb),
+  zvyšuje se počet opakování. Počítadlo zobrazuje celkový počet opakování provedených během hry
+  a umožňuje spravedlivější srovnání různých výsledků.
+* Vyberte téma pro aplikaci: Výchozí zařízení (pro Android 9+), Tmavé nebo Světlé.
+  Tmavý motiv pro Android 9+ je ve výchozím nastavení zapnutý, když je v nastavení zařízení zapnutý "Tmavý motiv" v celém systému.
+* Různé rozložení obrazovky na výšku a na šířku. Rozložení na výšku je pro hru 2048 víceméně klasické,
+  a rozložení na šířku umožňuje lépe používat prostor obrazovky a mít větší desku.
+* Zapněte režim AI (Artificial Intelligence) a nechte AI hrát za vás.
+  Zvyšte nebo snižte rychlost hráče AI. Přestaňte a pokračujte v hraní sami.
+  Vyberte si jeden z několika algoritmů AI, podívejte se, jak hrají, a porovnejte je.
+* Záložky na zajímavých herních pozicích. Vraťte se na záložku a hrajte znovu z tohoto místa.
+* Zobrazeno číslo a trvání hry. Čas začíná okamžikem, kdy provedeš tah.
+  Zastaví, když klepnete na tlačítko Zpět nebo pozastavit.
+* Režim "Sledování". Automaticky přehrát aktuální hru vpřed a zpět za libovolnou rychlostí,
+  zastaví se v jakékoli poloze.
+  Přepněte do režimu "Hrát" z tohoto místa a pokračujte v přehrávání, přepsání historie.
+* Nedávné hry se všemi jejich tahy, záložkami a skóre jsou uloženy v historii a lze je sledovat.
+  Nebo je můžete přehrát znovu z libovolné pozice / záložky.
+* Nabídka hry vám umožňuje odstranit aktuální hru z historie, restartovat hru („Zkuste to znovu“)
+  nebo otevřít poslední hru ze seznamu.
+* Když klepnete na tlačítko "Zkusit znovu" nebo otevřete nedávnou hru, aktuální hra je automaticky uložena do historie,
+  takže si jej můžete později prohlédnout nebo pokračovat v přehrávání.
+* Sdílejte hru jako soubor, aby ji bylo možné načíst, sledovat a dokonce hrát na jakémkoli jiném zařízení.
+* Aplikace je vícejazyčná. Prosím přidejte nové překlady na https://crowdin.com/project/2048-open-fun-game
+
+Pro Android v.7.0+ zařízení.

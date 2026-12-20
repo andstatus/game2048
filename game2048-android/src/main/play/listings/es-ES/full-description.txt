@@ -1,0 +1,39 @@
+"2048 Abierto Juego Divertido" es un juego de 2048 con IA, marcadores, repetición automática, historial y otras divertidas características,
+De código abierto, sin publicidad.
+
+Cómo jugar.
+Desliza el tablero de juego para mover todas las fichas hacia la izquierda, la derecha, arriba o abajo.
+Cuando dos fichas con el mismo número se tocan, se fusionan en una con un número doble,
+como 2+2 se fusiona a 4, 4+4 a 8 y sucesivamente.
+La meta es crear una ficha con el número más alto.
+El objetivo inicial es 2048…
+
+Características de "2048 Abierto Juego Divertido" que no están presentes en el juego original:
+
+* Deshace y rehace animadamente sin límites.
+* Contador de reintentos. Cuando haces un movimiento después de deshacer (no importa si es el mismo movimiento que el anterior u otro movimiento),
+  número de reintentos aumenta. El contador muestra el número total de reintentos hechos durante el juego
+  y permite comparar diferentes resultados de forma más justa.
+* Selecciona el tema para la app: Predeterminado (para Android 9+), Oscuro y Claro.
+  El tema oscuro para Android 9+ está activado por defecto cuando el "tema oscuro" del sistema está activado en la configuración del dispositivo.
+La pantalla tiene distinta composición en orientación vertical y horizontal. La orientación vertical es más o menos igual al juego 2048
+  y la orientación horizontal permite utilizar mejor el espacio de pantalla.
+* Activa el modo IA (Inteligencia Artificial) y deja que la IA juegue para ti.
+  Aumenta o disminuye la velocidad del jugador IA. Deténgalo y siga jugando por su cuenta.
+  Elija uno de los varios algoritmos de IA, vea cómo juegan y comparan.
+* Marcadores en las posiciones interesantes del juego. Vuelve a un marcador y rejuega desde ese lugar.
+* Cambia el número y duración del juego mostrado. El tiempo comienza cuando usted se mueve.
+  Se detiene cuando pulsa el botón Deshacer o Pausar.
+* Modo "Vista". Repite automáticamente la partida actual hacia adelante y atrás a cualquier velocidad,
+  detenlo en cualquier posición.
+  Cambia al modo "Reproducir" desde ese lugar y continúa jugando, sobrescribiendo el historial.
+Las partidas recientes se ordenan y se pueden ver en el historial con todos sus movimientos, marcadores y puntuaciones.
+  Puede volver a jugarlas desde cualquier posición o marcador.
+* El menú del juego permite eliminar el juego actual del historial, para reiniciar un juego ("Reintentar")
+  o abrirlas desde una lista.
+Al pulsar el botón de "Inténtalo de nuevo" o abrir la partida reciente, la partida actual se guarda automáticamente en el historial,
+  para que pueda revisar o continuar jugando más tarde.
+* Comparte un juego como un archivo, para que pueda ser cargado, visto e incluso jugado en cualquier otro dispositivo.
+* La aplicación es multilingüe. Por favor, añade nuevas traducciones en https://crowdin.com/project/2048-open-fun-game
+
+Para dispositivos con Android v.7.0+.

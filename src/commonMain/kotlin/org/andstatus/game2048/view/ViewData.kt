@@ -29,7 +29,6 @@ import kotlinx.coroutines.launch
 import org.andstatus.game2048.MyContext
 import org.andstatus.game2048.defaultLanguage
 import org.andstatus.game2048.gameIsLoading
-import org.andstatus.game2048.loadFont
 import org.andstatus.game2048.model.History
 import org.andstatus.game2048.model.Square
 import org.andstatus.game2048.myLog
@@ -47,8 +46,11 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
     val quick = ViewDataQuick(stage)
     val splashDefault = stage.splashScreen(quick, ColorThemeEnum.deviceDefault(stage))
     waitForGameLoading()
-    val strings = async { StringResources.load(defaultLanguage) }
-    val font = async { loadFont(strings.await()) }
+    val strings = async { StringResources.load(gameTextLanguage(defaultLanguage)) }
+    val font = async {
+        val localized = strings.await()
+        loadGameFont(if (localized.hasNonDefaultStrings) localized.lang else "")
+    }
     val myContext = myMeasured("Loading settings") { MyContext.load(stage) }
     val history: Deferred<History> = async {
         History.load(myContext).also {

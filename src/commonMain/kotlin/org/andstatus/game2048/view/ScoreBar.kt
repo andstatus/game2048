@@ -7,7 +7,6 @@ import korlibs.korge.view.Text
 import korlibs.korge.view.addTo
 import korlibs.korge.view.align.centerXOn
 import korlibs.korge.view.position
-import korlibs.korge.view.positionX
 import korlibs.korge.view.positionY
 import korlibs.korge.view.roundRect
 import korlibs.korge.view.text
@@ -35,16 +34,19 @@ class ScoreBar(val viewData: ViewData): Container() {
             val scoreLabelSize = buttonSize * 0.53f
             val scoreTextSize = buttonSize * 0.66f
 
+            fun scoreLabel(key: String, x: Float, y: Float) {
+                val label = stringResources.label(key)
+                val size = font.fitTextSize(label, scoreLabelSize, (scoreButtonWidth - 2 * cellMargin).toDouble())
+                text(label, size, gameColors.buttonLabelText, font, TextAlignment.MIDDLE_CENTER) {
+                    position(x + scoreButtonWidth / 2, y + textYLabelPadding)
+                }
+            }
+
             var posX = statusBarLeft
             val bgScore = roundRect(Size(scoreButtonWidth, buttonSize), RectCorners(buttonRadius), fill = gameColors.buttonBackground) {
                 position(posX, buttonYs[barTopInd + 1])
             }
-            text(stringResources.text("score_upper"), scoreLabelSize, gameColors.buttonLabelText, font,
-                TextAlignment.MIDDLE_CENTER
-            ) {
-                positionX(bgScore.pos.x + scoreButtonWidth / 2)
-                positionY(buttonYs[barTopInd + 1] + textYLabelPadding)
-            }
+            scoreLabel("score_upper", posX, buttonYs[barTopInd + 1])
             score = text("", scoreTextSize, gameColors.buttonText, font, TextAlignment.MIDDLE_CENTER) {
                 centerXOn(bgScore)
                 positionY(buttonYs[barTopInd + 1] + scoreLabelSize + textYPadding)
@@ -53,12 +55,7 @@ class ScoreBar(val viewData: ViewData): Container() {
             val bgRetries = roundRect(Size(scoreButtonWidth, buttonSize), RectCorners(buttonRadius), fill = gameColors.buttonBackground) {
                 position(posX, buttonYs[barTopInd + 2])
             }
-            text(stringResources.text("retries"), scoreLabelSize, gameColors.buttonLabelText, font,
-                TextAlignment.MIDDLE_CENTER
-            ) {
-                positionX(bgRetries.pos.x + scoreButtonWidth / 2)
-                positionY(buttonYs[barTopInd + 2] + textYLabelPadding)
-            }
+            scoreLabel("retries", posX, buttonYs[barTopInd + 2])
             retries = text("", scoreTextSize, gameColors.buttonText, font, TextAlignment.MIDDLE_CENTER) {
                 centerXOn(bgRetries)
                 positionY(buttonYs[barTopInd + 2] + scoreLabelSize + textYPadding)
@@ -68,12 +65,7 @@ class ScoreBar(val viewData: ViewData): Container() {
             val bgBest = roundRect(Size(scoreButtonWidth, buttonSize), RectCorners(buttonRadius), fill = gameColors.buttonBackground) {
                 position(posX, buttonYs[barTopInd + 1])
             }
-            text(stringResources.text("best"), scoreLabelSize, gameColors.buttonLabelText, font,
-                TextAlignment.MIDDLE_CENTER
-            ) {
-                positionX(bgBest.pos.x + scoreButtonWidth / 2)
-                positionY(buttonYs[barTopInd + 1] + textYLabelPadding)
-            }
+            scoreLabel("best", posX, buttonYs[barTopInd + 1])
             bestScore = text("", scoreTextSize, gameColors.buttonText, font, TextAlignment.MIDDLE_CENTER) {
                 centerXOn(bgBest)
                 positionY(buttonYs[barTopInd + 1] + scoreLabelSize + textYPadding)
@@ -86,12 +78,7 @@ class ScoreBar(val viewData: ViewData): Container() {
                     presenter.onMoveButtonClick()
                 }
             }
-            text(stringResources.text("move_upper"), scoreLabelSize, gameColors.buttonLabelText, font,
-                TextAlignment.MIDDLE_CENTER
-            ) {
-                positionX(bgMove.pos.x + scoreButtonWidth / 2)
-                positionY(buttonYs[barTopInd + 1] + textYLabelPadding)
-            }
+            scoreLabel("move_upper", posX, buttonYs[barTopInd + 1])
             moveNumber = text("", scoreTextSize, gameColors.buttonText, font, TextAlignment.MIDDLE_CENTER) {
                 centerXOn(bgMove)
                 positionY(buttonYs[barTopInd + 1] + scoreLabelSize + textYPadding)
@@ -100,12 +87,7 @@ class ScoreBar(val viewData: ViewData): Container() {
             val bgTime = roundRect(Size(scoreButtonWidth, buttonSize), RectCorners(buttonRadius), fill = gameColors.buttonBackground) {
                 position(posX, buttonYs[barTopInd + 2])
             }
-            text(stringResources.text("time"), scoreLabelSize, gameColors.buttonLabelText, font,
-                TextAlignment.MIDDLE_CENTER
-            ) {
-                positionX(bgTime.pos.x + scoreButtonWidth / 2)
-                positionY(buttonYs[barTopInd + 2] + textYLabelPadding)
-            }
+            scoreLabel("time", posX, buttonYs[barTopInd + 2])
             gameTime = text("00:00:00", scoreLabelSize, gameColors.buttonText, font, TextAlignment.MIDDLE_CENTER) {
                 centerXOn(bgTime)
                 positionY(buttonYs[barTopInd + 2] + scoreLabelSize + textYPadding)

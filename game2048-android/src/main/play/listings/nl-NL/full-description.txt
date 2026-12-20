@@ -1,0 +1,39 @@
+"2048 Open Fun Game" is 2048 spel met AI, bladwijzers, Auto Replay, Geschiedenis en andere leuke functies,
+Open Source, geen advertenties.
+
+Spelregels.
+Swipe over het bord om alle tegels naar links, rechts, boven of onderen te schuiven.
+Als twee tegels met hetzelfde getal elkaar raken, schuiven en ze in elkaar tot één tegel met het verdubbelde getal,
+d.w.z. 2+2 wordt 4, 4+4 wordt 8 enzovoorts.
+Het doel is om één tegel te maken met een zo hoog mogelijk getal.
+Nummer 2048 is een mooie eerste overwinning…
+
+Functies van "2048 Open Fun Game" die niet aanwezig zijn in het originele spel:
+
+* Onbeperkt en met animatie ongedaan maken en herhalen.
+* Teller nieuwe pogingen. Wanneer je na ongedaan maken een zet doet (maakt het niet uit of het dezelfde zet is als de vorige of een andere zet),
+  wordt de teller verhoogd. De teller laat het aantal nieuwe pogingen zien gedurende het spel
+  en zo kun je verschillende resultaten beter vergelijken.
+* Selecteer een thema voor de app: systeemstandaard (voor Android 9+), donker of licht.
+  Het donkere thema voor Android 9+ is standaard ingeschakeld wanneer "Donker" in de apparaatinstellingen is geselecteerd.
+* Verschillende schermindelingen voor staand en liggend. De staande schermindeling is min of meer de klassieke indeling voor 2048,
+  en de liggende indeling gebruikt de ruimte beter en heeft een groter spelbord.
+* Schakel AI (Kunstmatige Intelligentie) in en laat de AI voor je spelen.
+  Verhoog of verlaag de AI-speelsnelheid. Stop hem en speel zelf verder.
+  Kies één van de verschillende AI-algoritmes, bekijk hoe ze spelen en vergelijk ze.
+* Bladwijzers op interessante spelposities. Ga terug naar een bladwijzer en speel opnieuw vanaf die positie.
+* Weergave van aantal zetten en speeltijd. De speeltijd start wanneer je een zet maakt.
+  Deze stopt wanneer je op de Terug- of de Pauzeknop tikt.
+* "Kijk"-modus. Automatisch het huidige spel vooruit en achteruit spelen op elke snelheid,
+  op elke positie stoppen.
+  Ga van die positie naar de "Afspelen"-modus en speel zelf verder, waarmee je de geschiedenis overschrijft.
+* De laatste spellen met ale zetten, bladwijzers en scores worden opgeslagen in de geschiedenis en kun je bekijken.
+  Of je kunt ze opnieuw spelen vanaf elke positie / bladwijzer.
+* Vanuit het spelmenu kun je het huidige spel uit de geschiedenis verwijderen, een nieuw spel starten ("Nieuw spel")
+  of een recent spel uit de lijst openen.
+* Als je op de "Nieuw spel"-knop klikt of een recent spel opent, wordt het huidige spel automatisch opgeslagen in de geschiedenis,
+  zodat je deze later kunt bekijken of verder spelen.
+* Deel een spel als een bestand, zodat je het op een ander apparaat kunt laden, bekijken en zelfs spelen.
+* De app is meertalig. Voeg nieuwe vertalingen toe op https://crowdin.com/project/2048-open-fun-game
+
+Voor Android v.7.0+ apparaten.

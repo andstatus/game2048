@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Movimento aleatório</string>
+  <string name="ai_max_score_one">Pontuação máxima em um movimento</string>
+  <string name="ai_max_empty_n">Máximo de blocos vazios</string>
+  <string name="ai_max_score_n">Pontuação máxima N movimentos</string>
+  <string name="ai_longest_random">Jogo aleatório mais longo</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">MELHOR</string>
+  <string name="dark">Escuro</string>
+  <string name="delete_game">Excluir jogo</string>
+  <string name="device_default">Padrão do dispositivo</string>
+  <string name="duration">Duração</string>
+  <string name="game_actions">Ações do jogo</string>
+  <string name="game_over">Fim de Jogo</string>
+  <string name="goto_bookmark">Ir para favoritos</string>
+  <string name="help_title">Como jogar</string>
+  <string name="help">Deslize pelo tabuleiro para mover todas as peças para esquerda, direita, cima ou baixo.
+Quando duas peças de mesma numeração se tocam, elas se fundem numa peça só com o dobro do valor; por exemplo, 2+2 se fundem numa peça 4, 4+4 se fundem numa peça 8, e assim por diante.
+O objetivo é criar uma peça com o número mais alto.
+O número 2048 é uma boa primeira vitória…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Última modificação</string>
+  <string name="light">Claro</string>
+  <string name="load_game">Carregar jogo</string>
+  <string name="move">Movimento</string>
+  <string name="move_upper">MOVIMENTO</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Nota</string>
+  <string name="recent_games">Jogos recentes</string>
+  <string name="retries">NOVAS TENTATIVAS</string>
+  <string name="score">Pontuação</string>
+  <string name="score_upper">PONTUAÇÃO</string>
+  <string name="select_ai_algorithm">Selecionar algoritmo de IA</string>
+  <string name="select_theme">Selecionar tema</string>
+  <string name="share">Compartilhar jogo</string>
+  <string name="time">TEMPO</string>
+  <string name="try_again">Tentar novamente</string>
+</resources>

@@ -1,0 +1,1 @@
+T. chơi 2048 có AI, Chơi lại, Lịch sử và các t. năng khác, Mã nguồn mở, ko q.cáo

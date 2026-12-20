@@ -1,4 +1,4 @@
-"2048 Open Fun Game" to 2048 z zakładkami, automatycznym wznawianiem gry, Historią i innymi zabawnymi funkcjami,
+"2048 Open Fun Game" to 2048 gry z AI, Zakładkami, Auto Replay, Historią i inne zabawne funkcje,
 Open Source, brak reklam.
 
 Jak grać.
@@ -11,18 +11,26 @@ Liczba 2048 to pierwsza dobra wygrana…
 Funkcje "2048 Open Fun Game", które nie są obecne w oryginalnej grze:
 
 * Nieograniczone i animowane cofanie i ponawianie ruchów.
+* Licznik ponownych prób. Kiedy wykonujesz ruch po cofnięciu (bez względu na to, czy jest to ten sam ruch czy nie),
+  rośnie liczba ponownych prób. Licznik pokazuje całkowitą liczbę powtórzeń wykonanych podczas gry
+  i pozwala na bardziej sprawiedliwe porównywanie różnych wyników.
 * Wybierz motyw dla aplikacji: Domyślny motyw systemu (dla Androida 9+), Ciemny lub Jasny.
   Ciemny motyw dla Androida 9+ jest domyślnie włączony, gdy "Ciemny motyw" jest włączony w ustawieniach urządzenia.
+* Różne układy ekranu pionowego i poziomego. Układ pionowy jest mniej więcej klasyczny dla gry w 2048,
+  ale układ poziomy pozwala lepiej wykorzystać przestrzeń na ekranie i mieć większą tablicę.
+* Włącz tryb AI (sztuczna inteligencja) i pozwól AI grać dla Ciebie.
+  Zwiększ lub zmniejsz prędkość odtwarzacza AI. Zatrzymaj to i kontynuuj granie samemu.
+  Wybierz jeden z kilku algorytmów AI, zobacz jak grają i porównują je.
 * Zakładki w interesujących momentach gry. Wróć do zakładki i graj ponownie z tego miejsca.
 * Pokaż numer i czas trwania gry. Czas zaczyna się po wykonaniu ruchu.
   Zatrzymuje się po naciśnięciu przycisku Cofnij lub Wstrzymaj.
 * Tryb "Obserwatora". Automatyczne odtwarzanie bieżącej gry do przodu i do tyłu z dowolną prędkością,
   zatrzymywanie w dowolnym momencie.
   Przełącz się na tryb "Gracz" z tego miejsca i kontynuuj odtwarzanie, nadpisywanie historii.
-* Najnowsze gry ze wszystkimi swoimi ruchami, zakładkami i wynikami są przechowywane w historii i mogą być oglądane.
-  Lub możesz zagrać w nie ponownie.
+* Ostatnie gry ze wszystkimi swoimi ruchami, zakładkami i wynikami są przechowywane w historii i mogą być przeglądane.
+  Lub możesz zagrać ponownie z każdej pozycji / zakładki.
 * Menu gry pozwala na usunięcie bieżącej gry z historii, aby zrestartować grę ("Spróbuj ponownie")
-  lub przywrócić istniejącą grę z listy.
+  lub otworzyć istniejącą grę z listy.
 * Po naciśnięciu przycisku "Spróbuj ponownie" lub przywróceniu istniejącej gry, obecna gra jest automatycznie zapisywana w historii,
   więc możesz przejrzeć lub kontynuować grę później.
 * Udostępnij grę jako plik, aby można było ją załadować, obejrzeć, a nawet grać w nią na każdym innym urządzeniu.

@@ -1,13 +1,8 @@
 package org.andstatus.game2048
 
-import korlibs.image.font.BitmapFont
-import korlibs.image.font.readBitmapFont
-import korlibs.io.file.std.resourcesVfs
-import korlibs.io.lang.parseInt
 import korlibs.korge.view.Stage
 import kotlinx.atomicfu.AtomicRef
 import org.andstatus.game2048.model.PliesPageData
-import org.andstatus.game2048.view.StringResources
 
 class MyContext(stage: Stage) {
     val storage: MyStorage = MyStorage.load(stage)
@@ -34,13 +29,4 @@ class MyContext(stage: Stage) {
 
     val currentGameId: Int?
         get() = storage.getIntOrNull(keyCurrentGameId)
-}
-
-suspend fun loadFont(strings: StringResources): BitmapFont = myMeasured("Font loaded") {
-    val fontFolder = when (strings.lang) {
-        "zh" -> "noto_sans_sc"
-        "si" -> "abhaya_libre"
-        else -> "clear_sans"
-    }
-    resourcesVfs["assets/fonts/$fontFolder/font.fnt"].readBitmapFont()
 }

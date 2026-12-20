@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">מהלך אקראי</string>
+  <string name="ai_max_score_one">ניקוד מקסימלי מהלך אחד</string>
+  <string name="ai_max_empty_n">מקסימום בלוקים ריקים</string>
+  <string name="ai_max_score_n">ניקוד מקסימלי בכמה מהלכים</string>
+  <string name="ai_longest_random">מקסימום משחק אקראי</string>
+  <string name="app_name">2048 משחק מהנה פתוח</string>
+  <string name="best">שיא</string>
+  <string name="dark">כהה</string>
+  <string name="delete_game">מחיקת המשחק</string>
+  <string name="device_default">ברירת המחדל של המכשיר</string>
+  <string name="duration">משך</string>
+  <string name="exit">יציאה מהאפליקציה</string>
+  <string name="game_actions">פעולות במשחק</string>
+  <string name="game_over">המשחק נגמר</string>
+  <string name="goto_bookmark">מעבר לסימנייה</string>
+  <string name="help_title">איך משחקים?</string>
+  <string name="help">החליקו על לוח המשחק כדי להזיז את כל האריחים שמאלה, ימינה, למעלה או למטה.\nכששני אריחים עם אותו מספר נוגעים זה בזה, הם מתמזגים לאריח אחד עם מספר כפול. לדוגמה, שני אריחים של 2 יוצרים אריח של 4, ושני אריחים של 4 יוצרים אריח של 8.\nהמטרה היא ליצור אריח עם המספר הגבוה ביותר.\nהגעה לאריח 2048 היא ניצחון ראשון יפה.</string>
+  <string name="id">מזהה</string>
+  <string name="last_changed">שינוי אחרון</string>
+  <string name="light">בהיר</string>
+  <string name="load_game">טעינת משחק</string>
+  <string name="move">מהלך</string>
+  <string name="move_upper">מהלך</string>
+  <string name="milliseconds">מ״ש</string>
+  <string name="note">הערה</string>
+  <string name="recent_games">משחקים אחרונים</string>
+  <string name="retries">ניסיונות</string>
+  <string name="score">ניקוד</string>
+  <string name="score_upper">ניקוד</string>
+  <string name="select_ai_algorithm">בחירת אלגוריתם</string>
+  <string name="select_board_size">בחירת גודל הלוח</string>
+  <string name="select_theme">בחירת ערכת נושא</string>
+  <string name="share">שיתוף המשחק</string>
+  <string name="time">זמן</string>
+  <string name="try_again">ניסיון נוסף</string>
+</resources>

@@ -67,10 +67,10 @@ fun ViewData.showBookmarks(game: GameRecord) = myWindow("goto_bookmark") {
         var index = 0
         oneRow(
             index++,
-            stringResources.text("score"),
-            stringResources.text("move"),
-            stringResources.text("last_changed"),
-            stringResources.text("duration")
+            stringResources.label("score"),
+            stringResources.label("move"),
+            stringResources.label("last_changed"),
+            stringResources.label("duration")
         )
         if (game.shortRecord.bookmarks.none { it.plyNumber == game.shortRecord.finalPosition.plyNumber }) {
             onePositionRow(index++, game.shortRecord.finalPosition)

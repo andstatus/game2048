@@ -13,6 +13,8 @@ actual val CoroutineContext.isDarkThemeOn: Boolean
 actual val defaultLanguage: String
     get() = TODO("Not yet implemented")
 
+internal actual fun orderGameLabel(text: String): String = text
+
 actual fun Presenter.shareText(
     actionTitle: String,
     fileName: String,

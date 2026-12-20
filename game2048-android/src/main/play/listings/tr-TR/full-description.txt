@@ -1,0 +1,39 @@
+"2048 Açık Eğlence Oyunu" (2048 Open Fun Game) Yapay zeka, Yer imleri, Otomatik tekrar oynatma, Geçmiş ve diğer eğlenceli özelliklere sahiptir
+Açık Kaynak, reklamsız.
+
+Nasıl oynanır.
+Tüm karoları sola, sağa, yukarı veya aşağı taşımak için oyun tahtasını kaydırın.
+Aynı sayıya sahip iki karo dokunduğunda, çift sayı ile birleşirler,
+yani 2 + 2 4'e birleşir, 4 + 4 8'e birleşir vb.
+Oyunun amacı en yüksek sayıya sahip karoyu oluşturmaktır.
+2048 sayısı iyi bir ilk zaferdir…
+
+Orjinal oyunda bulunmayan "2048 Açık Eğlence Oyunu" özellikleri:
+
+* Sınırsız ve animasyonlu geri alma ve yenileme hareketleri.
+* Tekrar deneme sayacı. Undo'dam sonra bir hareket yaptığınızda (Önceki hareket ile aynı olup olmaması farketmeksizin),
+  Tekrar Deneme sayısı artar. Sayaç oyunda yapılan toplam tekrar denemeyi gösterir
+  ve farklı sonuçları daha adil kıyaslamaya yarar.
+* Uygulama için tema seçin: Cihaz varsayılanı (Android 9+ için) Koyu ve Açık tema.
+  Android 9+ için Koyu Tema, cihazınızın ayarlarında "Koyu Tema" etkinleştirildiğinde varsayılan olarak etkinleştirilir.
+*Farklı portre veya manzara ekran planları. Portrait layout is more or less classic for the 2048 game,
+  ve manzara düzeni ekran alanını daha iyi kullanmaya ve daha büyük bir tahta alanına sahip olmaya imkan sağlar.
+AI (Yapay Zeka) modunu açın ve AI'nın sizin için oynamasına izin verin.
+  AI oyuncu hızını artırın veya azaltın. Durdurun ve kendiniz oynamaya devam edin.
+  Birkaç AI algoritması arasından seçim yapın, nasıl oynadıklarını görün ve karşılaştırın.
+* İlginç oyun pozisyonlarında yer imleri. Bir yer işaretine dönün ve o yerden tekrar oynatın.
+* Hamle sayısı ve oyun süresi gösterilir. Bir hamle yaptığınızda zaman başlar.
+  Geri al veya duraklat düğmesine dokunduğunuzda zamanlama durur.
+* "İzleme" modu. Mevcut oyunu otomatik olarak herhangi bir hızda ileri ve geri oynayın,
+  herhangi bir pozisyonda durun.
+  "Oyun" moduna geçin ve seçilen konumdan geçmişin üzerine yazarak oynamaya devam edin.
+* Yakın zamanda oynalınan oyunlar, bütün hareketleri, yer imleri ve skorları ile bir geçmişe kaydedilir ve izlenebilir.
+  Veya herhangi bir pozisyon / yer iminden tekrar oynanabilir.
+* Oyun menüsü, bir oyunu yeniden başlatmak için mevcut oyunu geçmişten silmenize olanak tanır. ("Tekrar deneyin")
+   veya bir listeden son oynanan oyunu açmak için.
+* ''Tekrar dene'' butonuna bastığınızda veya son oynanan oyunu açtığınızda, mevcut oyun otomatik olarak geçmişinize kaydedilir.
+  böylece daha sonra inceleyebilir veya oynamaya devam edebilirsiniz.
+* Bir oyunu dosya olarak paylaşın, böylece başka herhangi bir cihazda yüklenebilir, izlenebilir ve hatta oynanabilir.
+* Bu uygulama çokdilli'dir. Lütfen "https://crowdin.com/project/2048-open-fun-game" adresinde yeni çeviriler ekleyin
+
+Android v.7.0 + cihazlar için.

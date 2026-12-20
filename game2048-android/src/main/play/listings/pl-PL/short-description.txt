@@ -1,1 +1,1 @@
-2048 z automatycznym wzowieniem gry, historią i innymi przydatnymi funkcjami
+Gra 2048 z AI, powtórkami i historią. Otwarty kod, bez reklam.

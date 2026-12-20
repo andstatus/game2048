@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="ai_random">Losowy ruch</string>
+  <string name="ai_max_score_one">Maksymalny wynik o jeden ruch</string>
+  <string name="ai_max_empty_n">Maksymalna liczba pustych bloków</string>
+  <string name="ai_max_score_n">Maksymalna liczba ruchów N</string>
+  <string name="ai_longest_random">Najdłuższa losowa gra</string>
   <string name="app_name">2048 Otwarta Gra</string>
   <string name="best">NAJLEPSZE</string>
   <string name="dark">Ciemny</string>
@@ -18,10 +23,17 @@ Liczba 2048 to pierwsza dobra wygrana…</string>
   <string name="last_changed">Ostatnio zmienione</string>
   <string name="light">Jasny</string>
   <string name="load_game">Załaduj grę</string>
+  <string name="move">Przesuń</string>
+  <string name="move_upper">RUCHY</string>
+  <string name="milliseconds">ms</string>
   <string name="note">Uwaga</string>
+  <string name="recent_games">Ostatnie rozgrywki</string>
+  <string name="retries">PRÓBY</string>
   <string name="score">Wynik</string>
   <string name="score_upper">WYNIK</string>
+  <string name="select_ai_algorithm">Wybierz algorytm AI</string>
   <string name="select_theme">Wybierz motyw</string>
   <string name="share">Udostępnij grę</string>
+  <string name="time">CZAS</string>
   <string name="try_again">Spróbuj ponownie</string>
 </resources>

@@ -31,8 +31,8 @@ korge {
     id = "org.andstatus.game2048"
     name = "2048 Open Fun Game"
 
-    icon = file("src/commonMain/resources/res/drawable/app_icon.png")
-    banner = file("src/commonMain/resources/res/drawable/app_icon.png")
+    icon = file("src/commonMain/resources/res/drawable-nodpi/app_icon.png")
+    banner = file("src/commonMain/resources/res/drawable-nodpi/app_icon.png")
     jvmMainClassName = "org.andstatus.game2048.MainKt"
 
     androidMinSdk = 24

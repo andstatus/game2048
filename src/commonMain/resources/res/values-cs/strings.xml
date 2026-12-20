@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Náhodný tah</string>
+  <string name="ai_max_score_one">Maximální skóre jedním tahem</string>
+  <string name="ai_max_empty_n">Maximální počet prázdných bloků</string>
+  <string name="ai_max_score_n">Maximální skóre N tahů</string>
+  <string name="ai_longest_random">Nejdelší náhodná hra</string>
+  <string name="app_name">2048 Hra s otevřenou zábavou</string>
+  <string name="best">NEJLEPŠÍ</string>
+  <string name="dark">Tmavý</string>
+  <string name="delete_game">Odstranit hru</string>
+  <string name="device_default">Výchozí nastavení</string>
+  <string name="duration">Doba trvání</string>
+  <string name="game_actions">Akce hry</string>
+  <string name="game_over">Konec hry</string>
+  <string name="goto_bookmark">Přejít na záložku</string>
+  <string name="help_title">Jak hrát</string>
+  <string name="help">Přejeďte prstem na herní desku přesunout všechny dlaždice doleva, doprava nebo dolů.
+Když se dva čtverce se stejným číslem dotýkají, sloučí se do jednoho s dvojím číslem, t.j. 2+2 se sloučí do 4, 4+4 se sloučí do 8 a tak dále.
+Cílem je vytvořit dlaždici s nejvyšším číslem.
+Číslo 2048 je první výhra…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Poslední změna</string>
+  <string name="light">Světlý</string>
+  <string name="load_game">Načíst hru</string>
+  <string name="move">Tah</string>
+  <string name="move_upper">PŘESUNOUT</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Poznámka</string>
+  <string name="recent_games">Nedávné hry</string>
+  <string name="retries">Zopakování</string>
+  <string name="score">Skóre</string>
+  <string name="score_upper">SKÓRE</string>
+  <string name="select_ai_algorithm">Vyberte algoritmus AI</string>
+  <string name="select_theme">Vyberte motiv</string>
+  <string name="share">Sdílet hru</string>
+  <string name="time">ČAS</string>
+  <string name="try_again">Zkusit znovu</string>
+</resources>

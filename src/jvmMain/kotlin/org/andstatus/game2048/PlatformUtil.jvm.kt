@@ -22,7 +22,9 @@ actual val CoroutineContext.gameWindowSize: SizeInt
 
 actual val CoroutineContext.isDarkThemeOn: Boolean get() = System.getProperty("user.color.theme") == "dark"
 
-actual val defaultLanguage: String get() = java.util.Locale.getDefault().language
+actual val defaultLanguage: String get() = java.util.Locale.getDefault().toLanguageTag()
+
+internal actual fun orderGameLabel(text: String): String = text
 
 actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Sequence<String>) {
     for (attempt in (0..100)) {

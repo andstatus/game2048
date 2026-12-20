@@ -1,0 +1,39 @@
+"2048 Open Fun Game" è un gioco con IA, segnalibri, auto replay, storia, e altre funzionalità divertenti,
+Open Source, senza annunci.
+
+Come giocare.
+Scorri il campo di gioco per spostare tutte le tessere a sinistra, a destra, in su o in giù.
+Quando due tessere con lo stesso numero si toccano, si fondono in un una con un numero doppio,
+es. 2+2 si fondono in 4, 4+4 si fondono in 8 e così via.
+Lo scopo è creare una tessera con il numero più alto.
+Il numero 2048 è una buona prima vittoria…
+
+Funzionalità di "2048 Open Fun Game" che non sono presenti nel gioco originale:
+
+* Annulla e Ripristina illimitati e animati.
+* Contatore dei tentativi. Quando fai una mossa dopo un'operazione di Annulla (indipendentemente dal fatto che sia la stessa mossa di prima o una mossa diversa),
+  il numero di tentativi aumenta. Il contatore mostra il numero totale di tentativi effettuati durante il gioco
+  e permette di confrontare i risultati in modo più equo.
+* Seleziona il tema per l'app: Predefinito del dispositivo (per Android 9+), Scuro o Chiaro.
+  Il tema scuro per Android 9+ è attivato di default quando il "Tema scuro" di sistema è attivato nelle impostazioni del dispositivo.
+* Layout schermo diverso in modalità ritratto e orizzontale. Il layout in modalità ritratto è più o meno il classico per il gioco 2048,
+  mentre il layout in modalità paesaggio permette di utilizzare meglio lo spazio dello schermo e avere una tavola più grande.
+* Attiva la modalità IA (Intelligenza Artificiale) e lascia che l'IA giochi per te.
+  Aumenta o diminuisci la velocità del giocatore IA. Fermalo e continua a giocare da solo.
+  Scegli uno dei vari algoritmi IA, guarda come giocano e confrontali.
+* Segnalibri nelle posizioni interessanti del gioco. Ritorna a un segnalibro e rigiocare da quel posto.
+* Muovi numero e durata del gioco mostrati. Il tempo inizia quando fai una mossa.
+  Si ferma quando tocchi il pulsante Annulla o Pausa.
+* Modalità "Guarda". Riproduci automaticamente la partita in avanti e indietro a qualsiasi velocità,
+  fermarsi in qualsiasi posizione.
+  Passa alla modalità "Gioca" da quella posizione e continuare a giocare, sovrascrivendo la cronologia.
+* Giochi recenti con tutte le loro mosse, segnalibri e punteggi sono memorizzati in una cronologia e possono essere guardati.
+  O puoi giocarli di nuovo da qualsiasi posizione / segnalibro.
+* Il menù di gioco ti permette di eliminare la partita corrente dalla cronologia, o di ricominciare una partita ("Riprova")
+  o per aprire un gioco recente da un elenco.
+* Quando tocchi il pulsante 'Riprova' o apri una partita recente, la partita corrente viene automaticamente salvata nella cronologia,
+  così puoi rivederla o continuare a giocarci in seguito.
+* Condividi un gioco come file, in modo che possa essere caricato, guardato e persino giocato su qualsiasi altro dispositivo.
+* L'applicazione è multilingue. Per favore, aggiungi nuove traduzioni su https://crowdin.com/project/2048-open-fun-game
+
+Per i dispositivi Android v.7.0+.

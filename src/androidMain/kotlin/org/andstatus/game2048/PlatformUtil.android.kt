@@ -3,6 +3,7 @@ package org.andstatus.game2048
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.icu.lang.UCharacter
 import android.util.DisplayMetrics
 import android.view.WindowManager
 import korlibs.io.android.AndroidCoroutineContext
@@ -17,6 +18,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStreamWriter
 import java.nio.charset.StandardCharsets
+import java.text.Bidi
 import kotlin.coroutines.CoroutineContext
 
 private const val platformSourceFolder = "androidMain"
@@ -44,7 +46,34 @@ actual val CoroutineContext.isDarkThemeOn: Boolean
         return currentNightMode == Configuration.UI_MODE_NIGHT_YES
     } ?: false
 
-actual val defaultLanguage: String get() = java.util.Locale.getDefault().language
+actual val defaultLanguage: String get() = java.util.Locale.getDefault().toLanguageTag()
+
+internal actual fun orderGameLabel(text: String): String {
+    if (!Bidi.requiresBidi(text.toCharArray(), 0, text.length)) return text
+
+    // KorGE consumes glyphs in visual order. Keep the logical string for native UI and sharing.
+    val bidi = Bidi(text, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT)
+    val levels = ByteArray(bidi.runCount) { bidi.getRunLevel(it).toByte() }
+    val runs = Array(bidi.runCount) { it }
+    Bidi.reorderVisually(levels, 0, runs, 0, runs.size)
+
+    return buildString(text.length) {
+        for (run in runs) {
+            val start = bidi.getRunStart(run)
+            val limit = bidi.getRunLimit(run)
+            if (levels[run].toInt() and 1 == 0) {
+                append(text, start, limit)
+            } else {
+                var index = limit
+                while (index > start) {
+                    val codePoint = text.codePointBefore(index)
+                    appendCodePoint(UCharacter.getMirror(codePoint))
+                    index -= Character.charCount(codePoint)
+                }
+            }
+        }
+    }
+}
 
 actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Sequence<String>) {
     myLog("$platformSourceFolder, shareText '$fileName'")

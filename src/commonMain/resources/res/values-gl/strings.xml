@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_random">Movemento ao chou</string>
+  <string name="ai_max_score_one">Máx. puntuación nun movemento</string>
+  <string name="ai_max_empty_n">Máx. bloques baleiros</string>
+  <string name="ai_max_score_n">Máx. puntuación en N movementos</string>
+  <string name="ai_longest_random">A xogada ao chou máis longa</string>
+  <string name="app_name">2048 Open Fun Game</string>
+  <string name="best">O MELLOR</string>
+  <string name="dark">Escuro</string>
+  <string name="delete_game">Borrar xogo</string>
+  <string name="device_default">Por defecto no dispositivo</string>
+  <string name="duration">Duración</string>
+  <string name="game_actions">Accións do xogo</string>
+  <string name="game_over">Rematou</string>
+  <string name="goto_bookmark">Ir a marcador</string>
+  <string name="help_title">Instruccións</string>
+  <string name="help">Despraza no taboleiro para mover as teselas esquerda, dereita, arriba e abaixo.
+Cando dúas teselas co mesmo número se tocan fusionanse nunha só dobrando o seu valor, ex. 2+2 crear o 4, 4+4 fusionanse nun 8, e así todo.
+O obxectivo é un xuntando teselas e conseguir o maior número posible.
+O número 2048 xa sería un bo resultado…</string>
+  <string name="id">ID</string>
+  <string name="last_changed">Último cambio</string>
+  <string name="light">Claro</string>
+  <string name="load_game">Cargar xogo</string>
+  <string name="move">Mover</string>
+  <string name="move_upper">MOVER</string>
+  <string name="milliseconds">ms</string>
+  <string name="note">Nota</string>
+  <string name="recent_games">Partidas recentes</string>
+  <string name="retries">REINTENTOS</string>
+  <string name="score">Marcador</string>
+  <string name="score_upper">MARCADOR</string>
+  <string name="select_ai_algorithm">Elixe un algoritmo IA</string>
+  <string name="select_theme">Elixe decorado</string>
+  <string name="share">Compartir partida</string>
+  <string name="time">TEMPO</string>
+  <string name="try_again">Téntao de novo</string>
+</resources>
