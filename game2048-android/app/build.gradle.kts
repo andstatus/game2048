@@ -12,6 +12,10 @@ android {
         }
     }
 
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     defaultConfig {
         applicationId = "org.andstatus.game2048"
         minSdk = 24
