@@ -9,8 +9,10 @@ import org.andstatus.game2048.model.GameModeEnum
 
 internal suspend fun Presenter.showAiTip() {
     val result = aiPlayer.calcNextPly(model.gamePosition)
-    if (model.gamePosition === result.initialPosition && gameMode.aiEnabled &&
-        gameMode.modeEnum == GameModeEnum.PLAY && !result.isEmpty()
+    if (model.gamePosition === result.initialPosition &&
+        gameMode.aiEnabled &&
+        gameMode.modeEnum == GameModeEnum.PLAY &&
+        !result.isEmpty()
     ) {
         view.mainView.showStatusBar(result)
     }
@@ -32,7 +34,8 @@ internal suspend fun Presenter.aiPlayLoop() {
         }
         delay(gameMode.delayMs.toLong() - stopWatch.elapsed.millisecondsLong)
         currentCoroutineContext().ensureActive()
-        if (!isPresenting.value && model.gamePosition === result.initialPosition &&
+        if (!isPresenting.value &&
+            model.gamePosition === result.initialPosition &&
             gameMode.modeEnum == GameModeEnum.AI_PLAY
         ) {
             userMove(result.plyEnum)

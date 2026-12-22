@@ -23,7 +23,8 @@ class GameClock(initialSeconds: Int = 0) {
     fun start() {
         do {
             val counter = counterRef.value
-            if (!counter.started && counterRef.compareAndSetFixed(
+            if (!counter.started &&
+                counterRef.compareAndSetFixed(
                     counter,
                     Counter(true, DateTimeTz.nowLocal(), counter.initialSeconds)
                 )

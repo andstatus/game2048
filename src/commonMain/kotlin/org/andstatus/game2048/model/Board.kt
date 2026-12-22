@@ -19,15 +19,15 @@ class Board(settings: Settings, val boardSize: BoardSizeEnum) {
             val square = array[ind]
             square.ind = ind
 
-            square.nextToIterate[0] = square._nextToIterate(Direction.LEFT)
-            square.nextToIterate[1] = square._nextToIterate(Direction.RIGHT)
-            square.nextToIterate[2] = square._nextToIterate(Direction.UP)
-            square.nextToIterate[3] = square._nextToIterate(Direction.DOWN)
+            square.nextToIterate[0] = square.nextSquareToIterate(Direction.LEFT)
+            square.nextToIterate[1] = square.nextSquareToIterate(Direction.RIGHT)
+            square.nextToIterate[2] = square.nextSquareToIterate(Direction.UP)
+            square.nextToIterate[3] = square.nextSquareToIterate(Direction.DOWN)
 
-            square.nextInDirections[0] = square._nextInThe(Direction.LEFT)
-            square.nextInDirections[1] = square._nextInThe(Direction.RIGHT)
-            square.nextInDirections[2] = square._nextInThe(Direction.UP)
-            square.nextInDirections[3] = square._nextInThe(Direction.DOWN)
+            square.nextInDirections[0] = square.nextSquareInDirection(Direction.LEFT)
+            square.nextInDirections[1] = square.nextSquareInDirection(Direction.RIGHT)
+            square.nextInDirections[2] = square.nextSquareInDirection(Direction.UP)
+            square.nextInDirections[3] = square.nextSquareInDirection(Direction.DOWN)
         }
     }
 
@@ -36,7 +36,7 @@ class Board(settings: Settings, val boardSize: BoardSizeEnum) {
         Direction.RIGHT, Direction.DOWN -> toSquare(0, 0)
     }
 
-    private fun Square._nextToIterate(direction: Direction): Square? =
+    private fun Square.nextSquareToIterate(direction: Direction): Square? =
         when (direction) {
             Direction.LEFT -> when {
                 x > 0 -> toSquare(x - 1, y)
@@ -63,7 +63,7 @@ class Board(settings: Settings, val boardSize: BoardSizeEnum) {
             }
         }
 
-    private fun Square._nextInThe(direction: Direction): Square? =
+    private fun Square.nextSquareInDirection(direction: Direction): Square? =
         when (direction) {
             Direction.LEFT -> if (x > 0) toSquare(x - 1, y) else null
             Direction.RIGHT -> if (x < width - 1) toSquare(x + 1, y) else null

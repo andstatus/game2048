@@ -59,8 +59,11 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
     }
     val gameColors = async { ColorTheme.load(stage, myContext) }
 
-    val splashThemed = if (myContext.settings.colorThemeEnum == ColorThemeEnum.deviceDefault(stage))
-        splashDefault else stage.splashScreen(quick, myContext.settings.colorThemeEnum)
+    val splashThemed = if (myContext.settings.colorThemeEnum == ColorThemeEnum.deviceDefault(stage)) {
+        splashDefault
+    } else {
+        stage.splashScreen(quick, myContext.settings.colorThemeEnum)
+    }
     stage.solidRect(
         stage.views.virtualWidth, stage.views.virtualHeight,
         color = gameColors.await().stageBackground
@@ -71,9 +74,11 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
         splashDefault.removeFromParent()
     }
 
-    if (!Platform.isAndroid) launch {
-        // We set window title in Android via AndroidManifest.xml
-        stage.gameWindow.title = strings.await().text("app_name")
+    if (!Platform.isAndroid) {
+        launch {
+            // We set window title in Android via AndroidManifest.xml
+            stage.gameWindow.title = strings.await().text("app_name")
+        }
     }
     val historyLoaded: History = history.await().also { history1 ->
         if (history1.currentGame.shortRecord.board.boardSize != myContext.settings.boardSize) {
@@ -90,13 +95,15 @@ suspend fun viewData(stage: Stage): ViewData = coroutineScope {
 
         splashThemed.removeFromParent()
         view.closeables.add(stage.gameWindow.onEvent(PauseEvent) { view.presenter.onPauseEvent() })
-        view.closeables.add(stage.views.onEvent(DestroyEvent) {
-            try {
-                view.presenter.onWindowDestroy()
-            } finally {
-                view.close()
+        view.closeables.add(
+            stage.views.onEvent(DestroyEvent) {
+                try {
+                    view.presenter.onWindowDestroy()
+                } finally {
+                    view.close()
+                }
             }
-        })
+        )
         view.presenter.onAppEntry()
         myLog("GameView${view.id} initialized")
         view
@@ -114,9 +121,11 @@ suspend fun waitForGameLoading() {
     while (gameIsLoading.value && stopWatch.elapsed.minutes < 5) {
         delay(100.milliseconds)
     }
-    if (gameIsLoading.value) myLog("Timeout waiting for game loading")
-    else myLog("Game loading finished")
-
+    if (gameIsLoading.value) {
+        myLog("Timeout waiting for game loading")
+    } else {
+        myLog("Game loading finished")
+    }
 }
 
 class ViewData(
@@ -133,7 +142,8 @@ class ViewData(
     val boardSize: BoardSizeEnum get() = myContext.settings.boardSize
     val cellSize: Float = (
         (if (isPortrait) gameViewWidth else gameViewWidth / 2) -
-            cellMargin * (boardSize.width + 1) - 2 * buttonMargin) / boardSize.width
+            cellMargin * (boardSize.width + 1) - 2 * buttonMargin
+    ) / boardSize.width
     val boardWidth: Float = cellSize * boardSize.width + cellMargin * (boardSize.width + 1)
 
     var presenter: Presenter by Delegates.notNull()

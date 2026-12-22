@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets
 import java.text.Bidi
 import kotlin.coroutines.CoroutineContext
 
-private const val platformSourceFolder = "androidMain"
+private const val PLATFORM_SOURCE_FOLDER = "androidMain"
 
 actual val CoroutineContext.gameWindowSize: SizeInt
     get() =
@@ -76,7 +76,7 @@ internal actual fun orderGameLabel(text: String): String {
 }
 
 actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Sequence<String>) {
-    myLog("$platformSourceFolder, shareText '$fileName'")
+    myLog("$PLATFORM_SOURCE_FOLDER, shareText '$fileName'")
     view.gameStage.mainActivity?.let { context ->
         val file = File(context.cacheDir, fileName)
         try {
@@ -111,7 +111,7 @@ actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Seq
 }
 
 actual fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Sequence<String>) -> Unit) {
-    myLog("$platformSourceFolder, loadJsonGameRecord")
+    myLog("$PLATFORM_SOURCE_FOLDER, loadJsonGameRecord")
     val activity = mainActivity
     if (activity != null) activity.openJsonGameRecord(sharedJsonHandler) else sharedJsonHandler(emptySequence())
 }

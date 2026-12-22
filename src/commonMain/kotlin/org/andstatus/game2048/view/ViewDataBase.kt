@@ -2,9 +2,9 @@ package org.andstatus.game2048.view
 
 import korlibs.korge.view.Stage
 import kotlinx.atomicfu.atomic
+import org.andstatus.game2048.DEFAULT_PORTRAIT_TEXT_SIZE
 import org.andstatus.game2048.defaultPortraitGameWindowSize
 import org.andstatus.game2048.defaultPortraitRatio
-import org.andstatus.game2048.defaultPortraitTextSize
 import org.andstatus.game2048.gameWindowSize
 import org.andstatus.game2048.myLog
 
@@ -72,8 +72,11 @@ class ViewDataQuick(override val gameStage: Stage) : ViewDataBase {
                 gameViewTop = (gameStage.views.virtualHeight - gameViewHeight) / 2
                 gameScale = gameViewWidth.toFloat() / defaultPortraitGameWindowSize.width
             }
-            defaultTextSize = if (gameViewHeight == defaultPortraitGameWindowSize.height) defaultPortraitTextSize
-            else defaultPortraitTextSize * gameViewHeight / defaultPortraitGameWindowSize.height
+            defaultTextSize = if (gameViewHeight == defaultPortraitGameWindowSize.height) {
+                DEFAULT_PORTRAIT_TEXT_SIZE
+            } else {
+                DEFAULT_PORTRAIT_TEXT_SIZE * gameViewHeight / defaultPortraitGameWindowSize.height
+            }
         } else {
             val windowRatio = gameStage.views.virtualHeight.toFloat() / gameStage.views.virtualWidth
             if (windowRatio >= defaultPortraitRatio) {
@@ -90,8 +93,11 @@ class ViewDataQuick(override val gameStage: Stage) : ViewDataBase {
                 gameScale = gameViewWidth.toFloat() / defaultPortraitGameWindowSize.height
             }
 
-            defaultTextSize = if (gameViewWidth == defaultPortraitGameWindowSize.height) defaultPortraitTextSize
-            else defaultPortraitTextSize * gameViewWidth / defaultPortraitGameWindowSize.height
+            defaultTextSize = if (gameViewWidth == defaultPortraitGameWindowSize.height) {
+                DEFAULT_PORTRAIT_TEXT_SIZE
+            } else {
+                DEFAULT_PORTRAIT_TEXT_SIZE * gameViewWidth / defaultPortraitGameWindowSize.height
+            }
         }
 
         buttonMargin = 27 * gameScale
@@ -109,8 +115,10 @@ class ViewDataQuick(override val gameStage: Stage) : ViewDataBase {
         statusBarLeft = gameViewLeft + buttonMargin
 
         buttonXs = (0..if (isPortrait) 4 else 9).fold(emptyList()) { acc, i ->
-            acc + (statusBarLeft + i * (buttonSize + buttonMargin) +
-                if (!isPortrait && (i > 4)) buttonMargin else 0.0f)
+            acc + (
+                statusBarLeft + i * (buttonSize + buttonMargin) +
+                    if (!isPortrait && (i > 4)) buttonMargin else 0.0f
+            )
         }
         buttonYs = (0..if (isPortrait) 9 else 4).fold(emptyList()) { acc, i ->
             acc + (gameViewTop + buttonMargin + i * (buttonSize + buttonMargin))

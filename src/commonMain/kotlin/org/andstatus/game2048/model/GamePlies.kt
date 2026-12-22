@@ -6,8 +6,8 @@ import org.andstatus.game2048.MyContext
 import org.andstatus.game2048.initAtomicReference
 import org.andstatus.game2048.myLog
 
-private const val keyPliesHead = "pliesHead"
-private const val keyPlayersMoves = "playersMoves"
+private const val KEY_PLIES_HEAD = "pliesHead"
+private const val KEY_PLAYERS_MOVES = "playersMoves"
 
 /** @author yvolk@yurivolkov.com */
 class GamePlies(private val shortRecord: ShortRecord, private val reader: SequenceLineReader) {
@@ -52,7 +52,7 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
 
     fun getOrNull(num: Int): Ply? {
         val page = pages.firstOrNull { num >= it.firstPlyNumber && num < it.nextPageFirstPlyNumber } ?: return null
-        return page.load().getOrNull(num - page.firstPlyNumber)  // Numbers start with plyNumber
+        return page.load().getOrNull(num - page.firstPlyNumber) // Numbers start with plyNumber
     }
 
     operator fun plus(ply: Ply): GamePlies {
@@ -71,7 +71,9 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
         else -> pages.fold(this) { acc, it ->
             if (n >= it.firstPlyNumber && n < it.nextPageFirstPlyNumber) {
                 GamePlies(shortRecord, pages.take(it.pageNumber - 1) + it.take(n - it.firstPlyNumber))
-            } else acc
+            } else {
+                acc
+            }
         }
     }.also { newGamePlies ->
         deletePagesStartingWith(shortRecord.myContext, shortRecord.id, newGamePlies.pages.size + 1)
@@ -94,7 +96,9 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
             if (pageNumber < pages.size) {
                 pageNumber += 1
                 pages[pageNumber - 1].toJson()
-            } else null
+            } else {
+                null
+            }
         }
     }
 
@@ -120,7 +124,7 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
                         fromSharedJson(shortRecord, SequenceLineReader(sequenceOf(pliesInHeader)))
                     }
                 ?: GamePlies(shortRecord, emptyList())
-            ).load()
+        ).load()
 
         fun fromPlies(shortRecord: ShortRecord, plies: List<Ply>): GamePlies {
             var pages: List<PliesPage> = emptyList()
@@ -167,11 +171,13 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
 
         fun fromSharedJson(shortRecord: ShortRecord, reader: SequenceLineReader): GamePlies {
             val aMap: Map<String, Any> = reader.parseJsonMap()
-            return if (aMap.containsKey(keyPlayersMoves)) {
+            return if (aMap.containsKey(KEY_PLAYERS_MOVES)) {
                 // TODO: For compatibility with previous versions
-                (aMap[keyPlayersMoves]?.parseJsonArray()
-                    ?.mapNotNull { Ply.fromJson(shortRecord.board, it) }
-                    ?: emptyList())
+                (
+                    aMap[KEY_PLAYERS_MOVES]?.parseJsonArray()
+                        ?.mapNotNull { Ply.fromJson(shortRecord.board, it) }
+                        ?: emptyList()
+                )
                     .let { fromPlies(shortRecord, it) }
             } else {
                 GamePlies(shortRecord, reader)
@@ -195,7 +201,6 @@ class GamePlies(private val shortRecord: ShortRecord, private val reader: Sequen
             }
         }
 
-        private fun keyHead(id: Int) = keyPliesHead + id
-
+        private fun keyHead(id: Int) = KEY_PLIES_HEAD + id
     }
 }

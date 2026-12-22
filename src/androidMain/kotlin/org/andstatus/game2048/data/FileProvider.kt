@@ -34,16 +34,18 @@ class FileProvider : ContentProvider() {
     }
 
     private fun uriToCachedFilename(uri: Uri): String? = when (uri.pathSegments[0]) {
-            CACHED_FILE_PATH -> uri.pathSegments[1]
-            else -> throw FileNotFoundException("Unknown URI $uri")
+        CACHED_FILE_PATH -> uri.pathSegments[1]
+        else -> throw FileNotFoundException("Unknown URI $uri")
     }
 
     override fun onCreate(): Boolean {
         return false
     }
 
-    override fun query(uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?,
-                       sortOrder: String?): Cursor? {
+    override fun query(
+        uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?,
+        sortOrder: String?
+    ): Cursor? {
         return null
     }
 

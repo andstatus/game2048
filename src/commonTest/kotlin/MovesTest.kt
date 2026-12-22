@@ -74,7 +74,8 @@ class MovesTest : ViewsForTesting(log = true) {
         }
         val position3 = presenter.model.gamePosition.copy()
         assertEquals(
-            position1.pieces.asList(), position3.pieces.asList(), "Board after undo\n" +
+            position1.pieces.asList(), position3.pieces.asList(),
+            "Board after undo\n" +
                 "Previous :" + position2.pieces.asList()
         )
         val piecesOnBoardViews3 = this.presentedPieces()
@@ -86,7 +87,8 @@ class MovesTest : ViewsForTesting(log = true) {
         }
         val position4 = presenter.model.gamePosition.copy()
         assertEquals(
-            position2.pieces.asList(), position4.pieces.asList(), "Board after redo\n" +
+            position2.pieces.asList(), position4.pieces.asList(),
+            "Board after redo\n" +
                 "Previous :" + position3.pieces.asList()
         )
         val piecesOnBoardViews4 = this.presentedPieces()

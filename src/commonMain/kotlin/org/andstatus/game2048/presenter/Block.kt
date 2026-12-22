@@ -35,5 +35,4 @@ class Block(val piece: Piece, val viewData: ViewData, blockSize: Float = viewDat
             position(square)
         }
     }
-
 }

@@ -8,6 +8,6 @@ enum class GameModeEnum(val id: String) {
     AI_PLAY("ai_play");
 
     companion object {
-        fun fromId(value: String): GameModeEnum = values().firstOrNull { it.id == value} ?: PLAY
+        fun fromId(value: String): GameModeEnum = values().firstOrNull { it.id == value } ?: PLAY
     }
 }

@@ -31,8 +31,8 @@ enum class Piece(val value: Int, val text: String) {
     }
 
     companion object {
-        fun fromId(value: Int): Piece? = Piece.entries.find { it.id == value}
+        fun fromId(value: Int): Piece? = Piece.entries.find { it.id == value }
     }
 }
 
-fun Int.toPiece(): Piece? = Piece.entries.find { it.id == this}
+fun Int.toPiece(): Piece? = Piece.entries.find { it.id == this }

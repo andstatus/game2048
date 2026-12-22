@@ -22,7 +22,9 @@ import org.andstatus.game2048.orderGameLabel
 
 /** Based on https://forum.korge.org/topic/40/text-wrapping/3 */
 enum class Gravity {
-    LEFT, CENTER, RIGHT
+    LEFT,
+    CENTER,
+    RIGHT
 }
 
 inline fun Container.wrappableText(
@@ -121,11 +123,13 @@ class WrappableTextRenderer(private val wrapWidth: Double, private val gravity: 
             val visualLine = orderGameLabel(line.words.joinToString(" ") { it.text })
             if (visualLine.isNotEmpty()) {
                 val remainingWidth = wrapWidth - line.calculateWidth(spaceWidth)
-                advance(when (gravity) {
-                    Gravity.LEFT -> 0.0
-                    Gravity.CENTER -> remainingWidth / 2
-                    Gravity.RIGHT -> remainingWidth
-                })
+                advance(
+                    when (gravity) {
+                        Gravity.LEFT -> 0.0
+                        Gravity.CENTER -> remainingWidth / 2
+                        Gravity.RIGHT -> remainingWidth
+                    }
+                )
 
                 val visualReader = WStringReader(visualLine)
                 while (visualReader.hasMore) {

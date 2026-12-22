@@ -87,5 +87,4 @@ class SequenceLineReaderTest {
         reader.unRead()
         assertEquals(Json.parse(plies1), reader.readNext(Json::parse).getOrNull())
     }
-
 }

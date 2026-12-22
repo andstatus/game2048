@@ -31,5 +31,4 @@ class ParseGameRecordTest : ViewsForTesting(log = true) {
         )
         assertEquals(11, history.currentGame.gamePlies.size, "Plies stored in: ${history.currentGame}")
     }
-
 }

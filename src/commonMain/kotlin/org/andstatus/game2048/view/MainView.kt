@@ -11,7 +11,8 @@ class MainView private constructor(
     val appBar: AppBar,
     val scoreBar: ScoreBar,
     val boardView: BoardView,
-    val statusBar: StatusBar) : Container() {
+    val statusBar: StatusBar
+) : Container() {
 
     fun show(appBarButtonsToShow: List<AppBarButtonsEnum>, playSpeed: Int) {
         if (appBar.viewData.closed) return

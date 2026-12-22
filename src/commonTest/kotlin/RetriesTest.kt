@@ -32,8 +32,9 @@ class RetriesTest : ViewsForTesting(log = true) {
         }
         presenter.model.history.currentGame.gamePlies.get(presenter.model.history.redoPlyPointer).let { redoPly ->
             assertEquals(
-                1, redoPly.retries, "redoPly: " +
-                        "$redoPly, " + currentGameString()
+                1, redoPly.retries,
+                "redoPly: " +
+                    "$redoPly, " + currentGameString()
             )
         }
         assertEquals(0, presenter.model.gamePosition.retries, currentGameString())
@@ -48,7 +49,6 @@ class RetriesTest : ViewsForTesting(log = true) {
         }
         assertEquals(0, presenter.model.gamePosition.retries, currentGameString())
         // TODO: Time is different.
-        //assertEquals(positionAfterUndos.toString(), presenter.model.gamePosition.toString(), currentGameString())
+        // assertEquals(positionAfterUndos.toString(), presenter.model.gamePosition.toString(), currentGameString())
     }
-
 }

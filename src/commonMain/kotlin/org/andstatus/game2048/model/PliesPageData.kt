@@ -7,7 +7,7 @@ import kotlinx.atomicfu.locks.synchronized
 import org.andstatus.game2048.MyContext
 import org.andstatus.game2048.myLog
 
-private const val keyPlies = "plies"
+private const val KEY_PLIES = "plies"
 
 class PliesPageData(private val myContext: MyContext) {
     private val lock = SynchronizedObject()
@@ -80,13 +80,13 @@ class PliesPageData(private val myContext: MyContext) {
     private fun cache(key: Pair<Int, Int>, plies: List<Ply>) {
         pages.remove(key)
         pages[key] = plies
-        if (pages.size > maxPagesStored) pages.remove(pages.keys.first())
+        if (pages.size > MAX_PAGES_STORED) pages.remove(pages.keys.first())
     }
 
     companion object {
-        private const val maxPagesStored = 5
+        private const val MAX_PAGES_STORED = 5
 
-        private fun storageKey(gameId: Int, pageNumber: Int): String = "$keyPlies${gameId}.$pageNumber"
+        private fun storageKey(gameId: Int, pageNumber: Int): String = "$KEY_PLIES$gameId.$pageNumber"
 
         fun toJson(plies: List<Ply>): String = StringBuilder().also { stringBuilder ->
             plies.forEach { ply ->

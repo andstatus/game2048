@@ -1,19 +1,19 @@
 package org.andstatus.game2048.view
 
+import korlibs.image.text.TextAlignment
 import korlibs.korge.view.Container
 import korlibs.korge.view.Text
 import korlibs.korge.view.addTo
 import korlibs.korge.view.positionX
 import korlibs.korge.view.positionY
 import korlibs.korge.view.text
-import korlibs.image.text.TextAlignment
 import org.andstatus.game2048.ai.AiResult
 
 fun ViewData.setupStatusBar(): StatusBar {
     return StatusBar(this)
 }
 
-class StatusBar(val viewData: ViewData): Container() {
+class StatusBar(val viewData: ViewData) : Container() {
     val moveSuggested: Text
     var scoreProjected: Text
     val timeTaken: Text
@@ -34,7 +34,8 @@ class StatusBar(val viewData: ViewData): Container() {
             }
 
             posX += scoreButtonWidth / 2 + buttonMargin
-            text(stringResources.label("score_upper"), scoreLabelSize, gameColors.labelText, font,
+            text(
+                stringResources.label("score_upper"), scoreLabelSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_CENTER
             ) {
                 positionX(posX + scoreButtonWidth / 2)
@@ -50,7 +51,8 @@ class StatusBar(val viewData: ViewData): Container() {
                 positionX(posX + scoreButtonWidth / 2)
                 positionY(barTop + textYPadding)
             }
-            text(stringResources.label("milliseconds"), scoreLabelSize, gameColors.labelText, font,
+            text(
+                stringResources.label("milliseconds"), scoreLabelSize, gameColors.labelText, font,
                 TextAlignment.MIDDLE_LEFT
             ) {
                 positionX(posX + scoreButtonWidth * 3 / 4 + cellMargin)
@@ -60,7 +62,6 @@ class StatusBar(val viewData: ViewData): Container() {
                 positionX(posX + scoreButtonWidth * 3 / 4)
                 positionY(barTop + scoreLabelSize + textYPadding)
             }
-
         }
     }
 
@@ -76,7 +77,7 @@ class StatusBar(val viewData: ViewData): Container() {
             moveSuggested.text = plyEnum.symbol
 
             scoreProjected.text = "+$moreScore" +
-                    if (moreScoreMax > moreScore) "..$moreScoreMax" else ""
+                if (moreScoreMax > moreScore) "..$moreScoreMax" else ""
 
             timeTaken.text = takenMillis.toString()
             positionProjected.text = "+$moreMoves" + (if (moreMovesMax > moreMoves) "..$moreMovesMax " else " ") + (note ?: "")

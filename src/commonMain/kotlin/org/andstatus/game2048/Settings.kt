@@ -7,16 +7,16 @@ import org.andstatus.game2048.view.BoardSizeEnum
 import org.andstatus.game2048.view.BoardSizeEnum.Companion.BOARD_SIZE_DEFAULT
 import org.andstatus.game2048.view.ColorThemeEnum
 
-const val keyFullscreen = "fullscreen"
-const val keyCurrentGameId = "current"
-const val stubGameId = 61
-private const val keyAllowResultingTileToMerge = "allowResultingTileToMerge"
-private const val keyAllowUsersMoveWithoutBlockMoves = "allowUsersMoveWithoutBlockMoves"
-private const val keyAllowUndo = "allowUndo"
-private const val keyBoardSize = "boardSize"
-private const val keyColorTheme = "colorTheme"
-private const val keyAiAlgorithm = "aiAlgorithm"
-private const val keyAnimationSpeed = "animationSpeed"
+const val KEY_FULLSCREEN = "fullscreen"
+const val KEY_CURRENT_GAME_ID = "current"
+const val STUB_GAME_ID = 61
+private const val KEY_ALLOW_RESULTING_TILE_TO_MERGE = "allowResultingTileToMerge"
+private const val KEY_ALLOW_USERS_MOVE_WITHOUT_BLOCK_MOVES = "allowUsersMoveWithoutBlockMoves"
+private const val KEY_ALLOW_UNDO = "allowUndo"
+private const val KEY_BOARD_SIZE = "boardSize"
+private const val KEY_COLOR_THEME = "colorTheme"
+private const val KEY_AI_ALGORITHM = "aiAlgorithm"
+private const val KEY_ANIMATION_SPEED = "animationSpeed"
 
 /** Game options / tweaks. Default values are for the original game,
 see https://en.wikipedia.org/wiki/2048_(video_game)
@@ -34,29 +34,29 @@ data class Settings(
     val animationSpeed: AnimationSpeed,
 ) {
     val defaultBoard get() = Board(this, this.boardSize)
-    val gameIdsRange = 1 until stubGameId
+    val gameIdsRange = 1 until STUB_GAME_ID
     val maxOlderGames = 30
 
     fun save(storage: MyStorage) {
-        storage[keyAllowResultingTileToMerge] = allowResultingTileToMerge
-        storage[keyAllowUsersMoveWithoutBlockMoves] = allowUsersMoveWithoutBlockMoves
-        storage[keyAllowUndo] = allowUndo
-        storage[keyBoardSize] = boardSize.width
-        storage[keyAnimationSpeed] = animationSpeed.save()
-        storage[keyColorTheme] = colorThemeEnum.labelKey
-        storage[keyAiAlgorithm] = aiAlgorithm.id
+        storage[KEY_ALLOW_RESULTING_TILE_TO_MERGE] = allowResultingTileToMerge
+        storage[KEY_ALLOW_USERS_MOVE_WITHOUT_BLOCK_MOVES] = allowUsersMoveWithoutBlockMoves
+        storage[KEY_ALLOW_UNDO] = allowUndo
+        storage[KEY_BOARD_SIZE] = boardSize.width
+        storage[KEY_ANIMATION_SPEED] = animationSpeed.save()
+        storage[KEY_COLOR_THEME] = colorThemeEnum.labelKey
+        storage[KEY_AI_ALGORITHM] = aiAlgorithm.id
     }
 
     companion object {
         fun load(storage: MyStorage): Settings {
             return Settings(
-                allowResultingTileToMerge = storage.getBoolean(keyAllowResultingTileToMerge, false),
-                allowUsersMoveWithoutBlockMoves = storage.getBoolean(keyAllowUsersMoveWithoutBlockMoves, false),
-                allowUndo = storage.getBoolean(keyAllowUndo, true),
-                boardSize = BoardSizeEnum.fromIntWidth(storage.getInt(keyBoardSize, BOARD_SIZE_DEFAULT.width)),
-                colorThemeEnum = ColorThemeEnum.load(storage.getOrNull(keyColorTheme)),
-                aiAlgorithm = AiAlgorithm.load(storage.getOrNull(keyAiAlgorithm)),
-                animationSpeed = AnimationSpeed.load(storage.getIntOrNull(keyAnimationSpeed)),
+                allowResultingTileToMerge = storage.getBoolean(KEY_ALLOW_RESULTING_TILE_TO_MERGE, false),
+                allowUsersMoveWithoutBlockMoves = storage.getBoolean(KEY_ALLOW_USERS_MOVE_WITHOUT_BLOCK_MOVES, false),
+                allowUndo = storage.getBoolean(KEY_ALLOW_UNDO, true),
+                boardSize = BoardSizeEnum.fromIntWidth(storage.getInt(KEY_BOARD_SIZE, BOARD_SIZE_DEFAULT.width)),
+                colorThemeEnum = ColorThemeEnum.load(storage.getOrNull(KEY_COLOR_THEME)),
+                aiAlgorithm = AiAlgorithm.load(storage.getOrNull(KEY_AI_ALGORITHM)),
+                animationSpeed = AnimationSpeed.load(storage.getIntOrNull(KEY_ANIMATION_SPEED)),
             )
         }
     }

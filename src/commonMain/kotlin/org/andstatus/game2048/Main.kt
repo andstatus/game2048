@@ -16,7 +16,7 @@ val defaultDesktopGameWindowSize
         defaultPortraitGameWindowSize.width / 2,
         defaultPortraitGameWindowSize.height / 2
     )
-const val defaultPortraitTextSize = 64.0f
+const val DEFAULT_PORTRAIT_TEXT_SIZE = 64.0f
 
 suspend fun main() {
     val windowSize: SizeInt = coroutineContext.gameWindowSize

@@ -35,8 +35,8 @@ class KorGeTest : ViewsForTesting() {
 
                 testWasExecuted.value = true
             }
-            waitFor("korgeTest started execution") { -> testStartedExecution.value }
-            waitFor("korgeTest was executed") { -> testWasExecuted.value }
+            waitFor("korgeTest started execution") { testStartedExecution.value }
+            waitFor("korgeTest was executed") { testWasExecuted.value }
         }
     }
 }

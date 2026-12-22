@@ -15,10 +15,11 @@ class AiResult(
 
     constructor(
         plyEnum: PlyEnum, referencePosition: GamePosition, maxPosition: GamePosition,
-        note: String?, initialPosition: GamePosition):
-            this(plyEnum, referencePosition, maxPosition, note, initialPosition, 0)
+        note: String?, initialPosition: GamePosition
+    ) :
+        this(plyEnum, referencePosition, maxPosition, note, initialPosition, 0)
 
-    constructor(plyAndPosition: PlyAndPosition): this(
+    constructor(plyAndPosition: PlyAndPosition) : this(
         plyAndPosition.ply.plyEnum,
         plyAndPosition.position,
         plyAndPosition.position,
@@ -46,7 +47,7 @@ class AiResult(
 
     override fun toString(): String {
         return "AiResult ${initialPosition.moveNumber}, $plyEnum," +
-                " score +$moreScore-$moreScoreMax, " +
-                " $takenMillis ms, moves +$moreMoves-$moreMovesMax, $note"
+            " score +$moreScore-$moreScoreMax, " +
+            " $takenMillis ms, moves +$moreMoves-$moreMovesMax, $note"
     }
 }

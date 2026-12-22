@@ -88,10 +88,12 @@ class Model(val history: History) {
         return composerPly(game.shortRecord.finalPosition, true)
     }
 
-    fun randomComputerMove() = (nextComputerPlacedPeace.value?.let {
-        nextComputerPlacedPeace.value = null
-        gamePosition.computerPly(it)
-    } ?: gamePosition.randomComputerPly()).update()
+    fun randomComputerMove() = (
+        nextComputerPlacedPeace.value?.let {
+            nextComputerPlacedPeace.value = null
+            gamePosition.computerPly(it)
+        } ?: gamePosition.randomComputerPly()
+    ).update()
 
     fun computerMove(placedPiece: PlacedPiece) = gamePosition.computerPly(placedPiece).update()
 
@@ -111,5 +113,4 @@ class Model(val history: History) {
     }
 
     fun noMoreMoves() = gamePosition.noMoreMoves()
-
 }

@@ -77,7 +77,7 @@ class PersistenceTest : ViewsForTesting(log = true) {
 
         val gameRecord = newGameRecord(
             myContext,
-            GamePosition(board, plyNumber = nPlies),  // Final board is incorrect here - it is empty.
+            GamePosition(board, plyNumber = nPlies), // Final board is incorrect here - it is empty.
             presenter.model.history.idForNewGame(),
             emptyList(),
             plies
@@ -101,8 +101,10 @@ class PersistenceTest : ViewsForTesting(log = true) {
         val gameRecordOpened = presenter.model.history.currentGame
         myLog("Opened game 2, n=$nPlies: $gameRecordOpened")
         assertEquals(
-            longString1, gameRecordOpened.toLongString()
-                .replace("id:${gameRecordOpened.id} ", "id:$id1 "), message
+            longString1,
+            gameRecordOpened.toLongString()
+                .replace("id:${gameRecordOpened.id} ", "id:$id1 "),
+            message
         )
     }
 }

@@ -22,9 +22,11 @@ class RestartTest : ViewsForTesting(log = true) {
             presenter.onTryAgainClick()
         }
         assertEquals(1, presenter.boardViews.blocks.size, "Should be one block ${modelAndViews()}")
-        assertEquals(1,
-            presenter.model.history.currentGame.gamePlies.lastPage.firstPlyNumber, modelAndViews())
-        assertEquals( 1, presenter.model.gamePosition.pieces.count { it != null }, modelAndViews())
+        assertEquals(
+            1,
+            presenter.model.history.currentGame.gamePlies.lastPage.firstPlyNumber, modelAndViews()
+        )
+        assertEquals(1, presenter.model.gamePosition.pieces.count { it != null }, modelAndViews())
         assertEquals(1, presenter.model.history.currentGame.gamePlies.size, currentGameString())
 
         waitForNextPresented {

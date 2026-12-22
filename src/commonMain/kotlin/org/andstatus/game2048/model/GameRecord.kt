@@ -35,12 +35,13 @@ class GameRecord(val shortRecord: ShortRecord, val gamePlies: GamePlies) {
     override fun toString(): String = "$shortRecord, " + gamePlies.toShortString()
 
     fun replayedAtPosition(position: GamePosition): GameRecord =
-        if (position.plyNumber >= shortRecord.finalPosition.plyNumber)
+        if (position.plyNumber >= shortRecord.finalPosition.plyNumber) {
             this
-        else
+        } else {
             shortRecord.replayedAtPosition(position).let {
                 GameRecord(it, gamePlies.take(position.plyNumber - 1))
             }
+        }
 
     companion object {
         fun newEmpty(myContext: MyContext, id: Int) = ShortRecord(
@@ -68,5 +69,4 @@ class GameRecord(val shortRecord: ShortRecord, val gamePlies: GamePlies) {
             return ShortRecord.delete(myContext, id)
         }
     }
-
 }

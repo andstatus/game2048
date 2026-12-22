@@ -234,7 +234,6 @@ class Presenter(val view: ViewData, history: History) {
                 }
             }
         }
-
     }
 
     fun onBookmarkClick() = afterStop {
@@ -404,10 +403,12 @@ class Presenter(val view: ViewData, history: History) {
     }
 
     private fun loadPlies() = model.history.currentGame.apply {
-        if (!isReady) view.korgeCoroutineScope.launch {
-            delayWhilePresenting()
-            withContext(Dispatchers.Default) { load() }
-            if (model.history.currentGame === this@apply) showMainView()
+        if (!isReady) {
+            view.korgeCoroutineScope.launch {
+                delayWhilePresenting()
+                withContext(Dispatchers.Default) { load() }
+                if (model.history.currentGame === this@apply) showMainView()
+            }
         }
     }
 

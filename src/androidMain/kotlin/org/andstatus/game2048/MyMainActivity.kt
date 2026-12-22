@@ -8,10 +8,11 @@ import android.view.WindowManager
 import korlibs.render.GameWindowCreationConfig
 import korlibs.render.KorgwActivity
 
+private const val REQUEST_CODE_OPEN_JSON_GAME = 1
+
 /** It's inconvenient to customize KorGe-generated [MainActivity],
  * so we replace it with our own "main activity" */
 class MyMainActivity : KorgwActivity(config = GameWindowCreationConfig(msaa = 1, fullscreen = null)) {
-    private val REQUEST_CODE_OPEN_JSON_GAME = 1
     private var gameRecordConsumer: ((Sequence<String>) -> Unit)? = null
     private var orientation: Int = Configuration.ORIENTATION_UNDEFINED
     private var paused: Boolean = false
@@ -21,7 +22,7 @@ class MyMainActivity : KorgwActivity(config = GameWindowCreationConfig(msaa = 1,
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         gameWindow.fullscreen = getSharedPreferences("KorgeNativeStorage", Context.MODE_PRIVATE)
-            .getString(keyFullscreen, "true").toBoolean()
+            .getString(KEY_FULLSCREEN, "true").toBoolean()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -77,5 +78,4 @@ class MyMainActivity : KorgwActivity(config = GameWindowCreationConfig(msaa = 1,
         val uri = if (resultCode == RESULT_OK) data?.data else null
         consumer?.invoke(uri?.let { DocumentSequence(this, it) } ?: emptySequence())
     }
-
 }

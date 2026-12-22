@@ -6,21 +6,21 @@ import kotlinx.atomicfu.AtomicInt
 import kotlinx.atomicfu.AtomicRef
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.coroutineScope
+import org.andstatus.game2048.KEY_CURRENT_GAME_ID
 import org.andstatus.game2048.MyContext
-import org.andstatus.game2048.keyCurrentGameId
+import org.andstatus.game2048.STUB_GAME_ID
 import org.andstatus.game2048.model.GameRecord.Companion.makeGameRecord
 import org.andstatus.game2048.myLog
 import org.andstatus.game2048.myMeasuredIt
-import org.andstatus.game2048.stubGameId
 import kotlin.math.max
 
-const val keyGameMode = "gameMode"
+const val KEY_GAME_MODE = "gameMode"
 
 /** @author yvolk@yurivolkov.com */
 class History(
     val myContext: MyContext
 ) {
-    private val stubGame: GameRecord = GameRecord.newEmpty(myContext, stubGameId).load()
+    private val stubGame: GameRecord = GameRecord.newEmpty(myContext, STUB_GAME_ID).load()
     private val recentGamesRef: AtomicRef<List<ShortRecord>> = atomic(emptyList())
     val recentGames get() = recentGamesRef.value
     private val currentGameRef: AtomicRef<GameRecord> = atomic(stubGame)
@@ -31,10 +31,11 @@ class History(
     val bestScore: Int get() = max(currentGame.score, bestScoreStoredRef.value)
 
     // 2. This game, see for the inspiration https://en.wikipedia.org/wiki/Portable_Game_Notation
+
     /** 0 means that the pointer is turned off */
     var redoPlyPointer: Int = 0
     val gameMode: GameMode = GameMode().apply {
-        modeEnum = GameModeEnum.fromId(myContext.storage.getOrNull(keyGameMode) ?: "").let {
+        modeEnum = GameModeEnum.fromId(myContext.storage.getOrNull(KEY_GAME_MODE) ?: "").let {
             when (it) {
                 GameModeEnum.AI_PLAY, GameModeEnum.PLAY -> GameModeEnum.PLAY
                 else -> GameModeEnum.WATCH
@@ -73,8 +74,11 @@ class History(
 
     fun openGame(id: Int): GameRecord? =
         currentGame.let {
-            if (it.id == id) return it
-            else null
+            if (it.id == id) {
+                return it
+            } else {
+                null
+            }
         }
             ?: GameRecord.fromId(myContext, id)
                 ?.also { openGameRecord(it, id) }
@@ -88,7 +92,7 @@ class History(
                 game.id = id
             }
             currentGameRef.value = game
-            myContext.storage[keyCurrentGameId] = game.id
+            myContext.storage[KEY_CURRENT_GAME_ID] = game.id
             bestScoreStoredRef.value = myContext.storage.getInt(game.boardSize.keyBest, 0)
             saveBestScore(game)
             gameMode.modeEnum =
@@ -100,14 +104,14 @@ class History(
         }
 
     fun saveCurrent() {
-        myContext.storage[keyGameMode] = gameMode.modeEnum.id
+        myContext.storage[KEY_GAME_MODE] = gameMode.modeEnum.id
         val game = currentGame
         if (!game.canBeSaved) return
 
         myMeasuredIt("Game saved") {
             saveBestScore(game)
             game.save()
-            myContext.storage[keyCurrentGameId] = game.id
+            myContext.storage[KEY_CURRENT_GAME_ID] = game.id
             game
         }
         loadRecentGames()
@@ -139,7 +143,9 @@ class History(
             recentGames.size >= myContext.settings.gameIdsRange.last -> recentGames.minByOrNull { it.finalPosition.score }?.id
             else -> null
         }
-    } else null
+    } else {
+        null
+    }
 
     private fun unusedGameId() = myContext.settings.gameIdsRange.filterNot { it == currentGame.id }
         .find { id -> recentGames.none { it.id == id } }
@@ -212,7 +218,8 @@ class History(
                 ShortRecord(
                     myContext, board, note, id, start, finalPosition,
                     bookmarks.filter { it.plyNumber != gamePosition.plyNumber } +
-                        gamePosition.copy()),
+                        gamePosition.copy()
+                ),
                 game.gamePlies
             )
         }
@@ -222,8 +229,9 @@ class History(
         currentGameRef.value = with(game.shortRecord) {
             GameRecord(
                 ShortRecord(
-                    myContext, board, note, id, start, finalPosition, bookmarks
-                        .filterNot { it.plyNumber == gamePosition.plyNumber }),
+                    myContext, board, note, id, start, finalPosition,
+                    bookmarks.filterNot { it.plyNumber == gamePosition.plyNumber }
+                ),
                 game.gamePlies
             )
         }
@@ -259,7 +267,10 @@ class History(
     }
 
     fun gotoBookmark(position: GamePosition) = currentGame.let { game ->
-        redoPlyPointer = if (position.plyNumber >= game.shortRecord.finalPosition.plyNumber) 0
-        else position.plyNumber + 1
+        redoPlyPointer = if (position.plyNumber >= game.shortRecord.finalPosition.plyNumber) {
+            0
+        } else {
+            position.plyNumber + 1
+        }
     }
 }

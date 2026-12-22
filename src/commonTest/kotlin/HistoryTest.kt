@@ -29,5 +29,4 @@ class HistoryTest : ViewsForTesting(log = true) {
         assertTrue(presenter.canUndo(), modelAndViews() + "\n" + currentGameString())
         assertFalse(presenter.canRedo(), modelAndViews() + "\n" + currentGameString())
     }
-
 }

@@ -114,5 +114,4 @@ class BoardView(val viewData: ViewData) : Container() {
             }
         }
     }
-
 }

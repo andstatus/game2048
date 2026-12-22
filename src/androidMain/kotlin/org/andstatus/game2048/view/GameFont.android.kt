@@ -20,8 +20,11 @@ private const val REFERENCE_SIZE = 64.0
 private const val OUTLINE_SAMPLE_SPACING = 4f
 
 internal actual suspend fun platformGameFont(language: String): VectorFont =
-    if (usesBundledGameFont(language)) loadBundledGameFont()
-    else myMeasured("Android system game font loaded") { AndroidGameFont(language) }
+    if (usesBundledGameFont(language)) {
+        loadBundledGameFont()
+    } else {
+        myMeasured("Android system game font loaded") { AndroidGameFont(language) }
+    }
 
 private class AndroidGameFont(language: String) : VectorFont, Extra by Extra.Mixin() {
     override val name = "Android sans-serif"

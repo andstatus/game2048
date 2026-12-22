@@ -1,5 +1,6 @@
 package org.andstatus.game2048.view
 
+import korlibs.image.text.TextAlignment
 import korlibs.korge.annotations.KorgeExperimental
 import korlibs.korge.ui.uiScrollable
 import korlibs.korge.view.Container
@@ -7,7 +8,6 @@ import korlibs.korge.view.container
 import korlibs.korge.view.position
 import korlibs.korge.view.roundRect
 import korlibs.korge.view.text
-import korlibs.image.text.TextAlignment
 import korlibs.math.geom.RectCorners
 import korlibs.math.geom.Size
 import org.andstatus.game2048.model.GamePosition
@@ -21,14 +21,17 @@ fun ViewData.showBookmarks(game: GameRecord) = myWindow("goto_bookmark") {
     val textWidth = winWidth * 2
     val textSize = defaultTextSize
 
-    fun Container.rowText(value: String, xPosition: Float) = text(value, textSize,
+    fun Container.rowText(value: String, xPosition: Float) = text(
+        value, textSize,
         gameColors.buttonText, font, TextAlignment.MIDDLE_LEFT
     ) {
         position(xPosition, itemHeight / 2)
     }
 
-    fun Container.oneRow(index: Int, score: String, moveNumber: String, lastChanged: String, duration: String,
-                         action: () -> Unit = {}) {
+    fun Container.oneRow(
+        index: Int, score: String, moveNumber: String, lastChanged: String, duration: String,
+        action: () -> Unit = {}
+    ) {
         container {
             roundRect(Size(textWidth, itemHeight), RectCorners(buttonRadius), fill = gameColors.buttonBackground)
             var xPos = cellMargin

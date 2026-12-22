@@ -23,6 +23,7 @@ private val Views.gameStorage by Extra.PropertyThis<Views, MyStorage> { MyStorag
 
 class MyStorage(views: Views) {
     private val native = NativeStorage(views)
+
     // Desktop NativeStorage rewrites its properties file on each change.
     private val desktopWrites = if (Platform.isJvm && !Platform.isAndroid) DesktopWrites(views, native) else null
 

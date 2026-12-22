@@ -9,6 +9,7 @@ class GameMode() {
     private data class GameModeData(val modeEnum: GameModeEnum, val speed: Int, val aiEnabled: Boolean)
 
     val maxSpeed = 6
+
     // Needed until the fix of https://github.com/korlibs/korge-next/issues/166
     private val data = initAtomicReference(initialData())
 
@@ -21,19 +22,19 @@ class GameMode() {
     val absSpeed get() = abs(data.value.speed)
 
     val autoPlaying get() = modeEnum == GameModeEnum.BACKWARDS ||
-            modeEnum == GameModeEnum.FORWARD ||
-            modeEnum == GameModeEnum.AI_PLAY
+        modeEnum == GameModeEnum.FORWARD ||
+        modeEnum == GameModeEnum.AI_PLAY
 
     val isPlaying get() = modeEnum == GameModeEnum.PLAY ||
         modeEnum == GameModeEnum.AI_PLAY
 
-    var modeEnum : GameModeEnum
+    var modeEnum: GameModeEnum
         get() = data.value.modeEnum
         set(value) {
             val old = data.value
             data.value = GameModeData(
                 value,
-                when(value) {
+                when (value) {
                     GameModeEnum.BACKWARDS -> -1
                     GameModeEnum.FORWARD -> 1
                     GameModeEnum.AI_PLAY -> 1
@@ -82,8 +83,8 @@ class GameMode() {
         }
     }
 
-    val delayMs get() = when(absSpeed){
-        in Int.MIN_VALUE .. 1 -> 500
+    val delayMs get() = when (absSpeed) {
+        in Int.MIN_VALUE..1 -> 500
         1 -> 250
         2 -> 125
         3 -> 64
@@ -92,8 +93,8 @@ class GameMode() {
         else -> 1
     }
 
-    val moveMs get() = when(absSpeed){
-        in Int.MIN_VALUE .. 1 -> 150
+    val moveMs get() = when (absSpeed) {
+        in Int.MIN_VALUE..1 -> 150
         1 -> 75
         2 -> 37
         3 -> 18
@@ -102,8 +103,8 @@ class GameMode() {
         else -> 1
     }
 
-    val resultingBlockMs get() = when(absSpeed){
-        in Int.MIN_VALUE .. 1 -> 100
+    val resultingBlockMs get() = when (absSpeed) {
+        in Int.MIN_VALUE..1 -> 100
         1 -> 50
         2 -> 28
         3 -> 15

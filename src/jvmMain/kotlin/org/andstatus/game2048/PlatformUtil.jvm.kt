@@ -10,7 +10,7 @@ import java.io.File
 import java.io.OutputStreamWriter
 import kotlin.coroutines.CoroutineContext
 
-private const val platformSourceFolder = "jvmMain"
+private const val PLATFORM_SOURCE_FOLDER = "jvmMain"
 
 actual val CoroutineContext.gameWindowSize: SizeInt
     get() =
@@ -60,8 +60,10 @@ fun saveToFile(file: File, value: Sequence<String>) {
 actual fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Sequence<String>) -> Unit) {
     val fileName = if (isTestRun.value) {
         "./src/commonTest/resources/sharedGames/game1.json"
-    } else findSharedGameToLoad()
-    Console.log("$platformSourceFolder, loadJsonGameRecord from file: $fileName")
+    } else {
+        findSharedGameToLoad()
+    }
+    Console.log("$PLATFORM_SOURCE_FOLDER, loadJsonGameRecord from file: $fileName")
     sharedJsonHandler(if (fileName.isNullOrBlank()) emptySequence() else FileSequence(fileName))
 }
 

@@ -1,12 +1,12 @@
 package org.andstatus.game2048.model
 
-private const val keyPlayerEnum = "player"
-private const val keyPlayerEnumV1 = "playerEnum"
-private const val keyPlyEnum = "ply"
-private const val keyPlyEnumV1 = "moveEnum"
-private const val keySeconds = "seconds"
-private const val keyMoves = "moves"
-private const val keyRetries = "retries"
+private const val KEY_PLAYER_ENUM = "player"
+private const val KEY_PLAYER_ENUM_V1 = "playerEnum"
+private const val KEY_PLY_ENUM = "ply"
+private const val KEY_PLY_ENUM_V1 = "moveEnum"
+private const val KEY_SECONDS = "seconds"
+private const val KEY_MOVES = "moves"
+private const val KEY_RETRIES = "retries"
 
 /** @author yvolk@yurivolkov.com
  * on Ply term see https://en.wikipedia.org/wiki/Ply_(game_theory)
@@ -20,55 +20,59 @@ data class Ply(
 ) {
 
     fun toMap(): Map<String, Any> = mapOf(
-        keySeconds to seconds,
-        keyMoves to pieceMoves.map { it.toMap() }
+        KEY_SECONDS to seconds,
+        KEY_MOVES to pieceMoves.map { it.toMap() }
     )
-        .let { if (player == PlayerEnum.COMPUTER) it else it + (keyPlayerEnum to player.id) }
-        .let { if (plyEnum == PlyEnum.PLACE) it else it + (keyPlyEnum to plyEnum.id) }
-        .let { if (retries == 0) it else it + (keyRetries to retries) }
+        .let { if (player == PlayerEnum.COMPUTER) it else it + (KEY_PLAYER_ENUM to player.id) }
+        .let { if (plyEnum == PlyEnum.PLACE) it else it + (KEY_PLY_ENUM to plyEnum.id) }
+        .let { if (retries == 0) it else it + (KEY_RETRIES to retries) }
 
     fun isEmpty() = plyEnum.isEmpty()
     fun isNotEmpty() = !isEmpty()
 
     fun points(): Int = pieceMoves.map { it.points() }.sum()
 
-    fun isValid(board: Board): Boolean = this.isNotEmpty() && (this.pieceMoves.isNotEmpty() ||
-            (player == PlayerEnum.USER && board.allowUsersMoveWithoutBlockMoves))
+    fun isValid(board: Board): Boolean = this.isNotEmpty() &&
+        (
+            this.pieceMoves.isNotEmpty() ||
+                (player == PlayerEnum.USER && board.allowUsersMoveWithoutBlockMoves)
+        )
 
-    companion object{
+    companion object {
         val emptyPly = Ply(PlayerEnum.COMPOSER, PlyEnum.EMPTY, 0, 0, emptyList())
 
         fun composerPly(position: GamePosition) =
-                Ply(
-                    PlayerEnum.COMPOSER,
-                    PlyEnum.LOAD,
-                    position.gameClock.playedSeconds,
-                    0,
-                    listOf(PieceMoveLoad(position))
-                )
+            Ply(
+                PlayerEnum.COMPOSER,
+                PlyEnum.LOAD,
+                position.gameClock.playedSeconds,
+                0,
+                listOf(PieceMoveLoad(position))
+            )
 
         fun computerPly(placedPiece: PlacedPiece, seconds: Int) =
-                Ply(PlayerEnum.COMPUTER, PlyEnum.PLACE, seconds, 0, listOf(PieceMovePlace(placedPiece)))
+            Ply(PlayerEnum.COMPUTER, PlyEnum.PLACE, seconds, 0, listOf(PieceMovePlace(placedPiece)))
 
         fun userPly(plyEnum: PlyEnum, seconds: Int, retries: Int, pieceMoves: List<PieceMove>) =
-                Ply(PlayerEnum.USER, plyEnum, seconds, retries, pieceMoves)
+            Ply(PlayerEnum.USER, plyEnum, seconds, retries, pieceMoves)
 
         fun delay(delayMs: Int = 500) =
-                Ply(PlayerEnum.COMPOSER, PlyEnum.DELAY, 0, 0, listOf(PieceMoveDelay(delayMs)))
+            Ply(PlayerEnum.COMPOSER, PlyEnum.DELAY, 0, 0, listOf(PieceMoveDelay(delayMs)))
 
         fun fromJson(board: Board, json: Any): Ply? {
             val aMap: Map<String, Any> = json.parseJsonMap()
-            val player = (aMap[keyPlayerEnum] ?: aMap[keyPlayerEnumV1])?.let { PlayerEnum.fromId(it.toString()) }
+            val player = (aMap[KEY_PLAYER_ENUM] ?: aMap[KEY_PLAYER_ENUM_V1])?.let { PlayerEnum.fromId(it.toString()) }
                 ?: PlayerEnum.COMPUTER
-            val plyEnum = (aMap[keyPlyEnum] ?: aMap[keyPlyEnumV1])?.let { PlyEnum.fromId(it.toString()) }
+            val plyEnum = (aMap[KEY_PLY_ENUM] ?: aMap[KEY_PLY_ENUM_V1])?.let { PlyEnum.fromId(it.toString()) }
                 ?: PlyEnum.PLACE
-            val seconds: Int = aMap[keySeconds] as Int? ?: 0
-            val retries: Int = aMap[keyRetries] as Int? ?: 0
-            val pieceMoves: List<PieceMove>? = aMap[keyMoves]?.parseJsonArray()?.mapNotNull { PieceMove.fromJson(board, it) }
-            return if (pieceMoves != null)
+            val seconds: Int = aMap[KEY_SECONDS] as Int? ?: 0
+            val retries: Int = aMap[KEY_RETRIES] as Int? ?: 0
+            val pieceMoves: List<PieceMove>? = aMap[KEY_MOVES]?.parseJsonArray()?.mapNotNull { PieceMove.fromJson(board, it) }
+            return if (pieceMoves != null) {
                 Ply(player, plyEnum, seconds, retries, pieceMoves)
-            else
+            } else {
                 null
+            }
         }
     }
 }

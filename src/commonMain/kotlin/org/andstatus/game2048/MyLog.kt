@@ -9,7 +9,7 @@ val isTestRun = atomic(false)
 val gameStopWatch = Stopwatch().start()
 val gameIsLoading = atomic(false)
 
-fun myLogInTest(messageSupplier: () -> String): Unit {
+fun myLogInTest(messageSupplier: () -> String) {
     if (isTestRun.value) myLog(messageSupplier())
 }
 

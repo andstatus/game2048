@@ -18,7 +18,7 @@ fun ViewData.setupScoreBar(): ScoreBar {
     return ScoreBar(this)
 }
 
-class ScoreBar(val viewData: ViewData): Container() {
+class ScoreBar(val viewData: ViewData) : Container() {
     val gameTime: Text
     val moveNumber: Text
     var score: Text

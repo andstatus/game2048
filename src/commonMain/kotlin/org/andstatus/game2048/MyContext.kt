@@ -13,7 +13,7 @@ class MyContext(stage: Stage) {
 
     val pliesPageData = PliesPageData(this)
 
-    fun update(updater: (Settings) -> Settings): Unit {
+    fun update(updater: (Settings) -> Settings) {
         settingsRef.update(updater).also {
             it.save(storage)
         }
@@ -28,5 +28,5 @@ class MyContext(stage: Stage) {
     }
 
     val currentGameId: Int?
-        get() = storage.getIntOrNull(keyCurrentGameId)
+        get() = storage.getIntOrNull(KEY_CURRENT_GAME_ID)
 }

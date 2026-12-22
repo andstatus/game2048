@@ -2,12 +2,12 @@ import korlibs.graphics.AG
 import korlibs.graphics.log.AGDummy
 import korlibs.korge.tests.ViewsForTesting
 import kotlinx.coroutines.withTimeout
+import org.andstatus.game2048.KEY_CURRENT_GAME_ID
 import org.andstatus.game2048.ai.AiAlgorithm
 import org.andstatus.game2048.ai.AiPlayer
-import org.andstatus.game2048.keyCurrentGameId
 import org.andstatus.game2048.model.GameModeEnum
-import org.andstatus.game2048.model.GameRecord
 import org.andstatus.game2048.model.GamePosition
+import org.andstatus.game2048.model.GameRecord
 import org.andstatus.game2048.model.Piece
 import org.andstatus.game2048.view.BoardSizeEnum
 import org.andstatus.game2048.view.MainView
@@ -19,7 +19,6 @@ import kotlin.test.assertTrue
 
 class AiPlayerTest : ViewsForTesting() {
     override fun createAg(): AG = AGDummy()
-
 
     @Test
     fun aiModesAfterChangingBoardSize() = myViewsTest(this) {
@@ -71,9 +70,9 @@ class AiPlayerTest : ViewsForTesting() {
             replacement.close()
             testGames.forEach { GameRecord.delete(replacement.myContext, it) }
             if (originalGameId == null) {
-                myContext.storage.remove(keyCurrentGameId)
+                myContext.storage.remove(KEY_CURRENT_GAME_ID)
             } else {
-                myContext.storage[keyCurrentGameId] = originalGameId
+                myContext.storage[KEY_CURRENT_GAME_ID] = originalGameId
             }
             myContext.update { it.copy(boardSize = originalSettings.boardSize, aiAlgorithm = originalSettings.aiAlgorithm) }
         }
@@ -92,7 +91,8 @@ class AiPlayerTest : ViewsForTesting() {
         val aiPlayer = AiPlayer(myContext)
         val aiResult = aiPlayer.calcNextPly(position1)
         assertTrue(
-            aiResult.maxPosition.score > 100, aiResult.toString() +
+            aiResult.maxPosition.score > 100,
+            aiResult.toString() +
                 ", maxPosition: " + aiResult.maxPosition.toString()
         )
 

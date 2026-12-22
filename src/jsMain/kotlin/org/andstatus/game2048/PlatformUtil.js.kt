@@ -3,13 +3,13 @@ package org.andstatus.game2048
 import korlibs.korge.view.Stage
 import korlibs.logger.Console
 import korlibs.math.geom.SizeInt
-import kotlinx.browser.window
 import kotlinx.atomicfu.AtomicRef
 import kotlinx.atomicfu.atomic
+import kotlinx.browser.window
 import org.andstatus.game2048.presenter.Presenter
 import kotlin.coroutines.CoroutineContext
 
-private const val platformSourceFolder = "jsMain"
+private const val PLATFORM_SOURCE_FOLDER = "jsMain"
 
 actual val CoroutineContext.gameWindowSize: SizeInt get() = defaultDesktopGameWindowSize
 
@@ -23,7 +23,7 @@ actual fun Presenter.shareText(actionTitle: String, fileName: String, value: Seq
     shareTextCommon(actionTitle, fileName, value)
 
 actual fun Stage.loadJsonGameRecord(myContext: MyContext, sharedJsonHandler: (Sequence<String>) -> Unit) {
-    Console.log("$platformSourceFolder, loadJsonGameRecord")
+    Console.log("$PLATFORM_SOURCE_FOLDER, loadJsonGameRecord")
     sharedJsonHandler(emptySequence())
 }
 

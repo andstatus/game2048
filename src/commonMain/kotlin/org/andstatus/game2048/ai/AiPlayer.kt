@@ -1,9 +1,9 @@
 package org.andstatus.game2048.ai
 
+import korlibs.platform.Platform
 import korlibs.time.Stopwatch
 import korlibs.time.millisecondsInt
 import korlibs.time.seconds
-import korlibs.platform.Platform
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
@@ -19,7 +19,7 @@ import org.andstatus.game2048.model.PlyEnum.Companion.UserPlies
 import org.andstatus.game2048.myLog
 import kotlin.random.Random
 
-private const val positionsPerMove = 256
+private const val POSITIONS_PER_MOVE = 256
 
 /** @author yvolk@yurivolkov.com */
 class AiPlayer(val myContext: MyContext) {
@@ -41,11 +41,11 @@ class AiPlayer(val myContext: MyContext) {
             if (previousBest == null || position.score > previousBest.score) bestPosition = position
 
             // Give every candidate the same chance of remaining in the sample.
-            if (positions.size < positionsPerMove) {
+            if (positions.size < POSITIONS_PER_MOVE) {
                 positions.add(position)
             } else {
                 val index = Random.nextInt(count)
-                if (index < positionsPerMove) positions[index] = position
+                if (index < POSITIONS_PER_MOVE) positions[index] = position
             }
         }
 
@@ -97,8 +97,12 @@ class AiPlayer(val myContext: MyContext) {
     ): AiResult {
         var frontier = UserPlies.mapNotNull { direction ->
             val move = position.userPly(direction)
-            if (move.ply.isEmpty()) null else SearchResults(direction).apply {
-                add(move.position.afterRandomTile())
+            if (move.ply.isEmpty()) {
+                null
+            } else {
+                SearchResults(direction).apply {
+                    add(move.position.afterRandomTile())
+                }
             }
         }
         var depth = 1

@@ -39,7 +39,6 @@ fun ViewData.selectAiAlgorithm(myContext: MyContext) = myWindow("select_ai_algor
         }
     }
 
-
     suspend fun showOptions(handler: (AiAlgorithm) -> Unit) {
         val oldButtons = buttons
         buttons = listOf(

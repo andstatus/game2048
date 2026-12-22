@@ -61,7 +61,6 @@ class BoardViews(val viewData: ViewData, blocksIn: List<PlacedBlock> = emptyList
                 modify({ blocks1 -> blocks1.filter { it.block != block } }, true)
             }?.block
 
-
     private fun modify(action: (List<PlacedBlock>) -> List<PlacedBlock>, removeFromParent: Boolean) {
         do {
             val blocks1 = blocks

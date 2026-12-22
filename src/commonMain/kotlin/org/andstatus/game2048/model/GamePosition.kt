@@ -11,13 +11,13 @@ import org.andstatus.game2048.view.BoardSizeEnum
 import org.andstatus.game2048.view.BoardSizeEnum.Companion.fromIntSizeOrNull
 import kotlin.random.Random
 
-private const val keyPlyNumber = "plyNumber"
-private const val keyPlyNumberV1 = "moveNumber"
-private const val keyPieces = "pieces"
-private const val keyScore = "score"
-private const val keyDateTime = "time"
-private const val keyPlayedSeconds = "playedSeconds"
-private const val keyRetries = "retries"
+private const val KEY_PLY_NUMBER = "plyNumber"
+private const val KEY_PLY_NUMBER_V1 = "moveNumber"
+private const val KEY_PIECES = "pieces"
+private const val KEY_SCORE = "score"
+private const val KEY_DATE_TIME = "time"
+private const val KEY_PLAYED_SECONDS = "playedSeconds"
+private const val KEY_RETRIES = "retries"
 
 private val SUMMARY_FORMAT = DateFormat("yyyy-MM-dd HH:mm")
 
@@ -82,44 +82,48 @@ class GamePosition(
 
     fun userPly(plyEnum: PlyEnum, prevAttempt: Ply? = null): PlyAndPosition = if (!UserPlies.contains(plyEnum)) {
         board.emptyPosition
-    } else with(forNextPly()) {
-        val pieceMoves = mutableListOf<PieceMove>()
-        val direction = plyEnum.reverseDirection()
-        var square: Square? = board.firstSquareToIterate(direction)
-        while (square != null) {
-            val found = nextPlacedPieceInThe(square, direction)
-            if (found == null) {
-                square = square.nextToIterate(direction)
-            } else {
-                set(found.square, null)
-                val next = nextPlacedPieceInThe(found.square, direction)
-                if (next != null && found.piece == next.piece) { // merge equal blocks
-                    val merged = found.piece.next()
-                    set(square, merged)
-                    set(next.square, null)
-                    pieceMoves += PieceMoveMerge(found, next, PlacedPiece(merged, square)).also {
-                        score += it.points()
-                    }
-                    if (!board.allowResultingTileToMerge) {
-                        square = square.nextToIterate(direction)
-                    }
+    } else {
+        with(forNextPly()) {
+            val pieceMoves = mutableListOf<PieceMove>()
+            val direction = plyEnum.reverseDirection()
+            var square: Square? = board.firstSquareToIterate(direction)
+            while (square != null) {
+                val found = nextPlacedPieceInThe(square, direction)
+                if (found == null) {
+                    square = square.nextToIterate(direction)
                 } else {
-                    if (found.square != square) {
-                        pieceMoves += PieceMoveOne(found, square).also {
+                    set(found.square, null)
+                    val next = nextPlacedPieceInThe(found.square, direction)
+                    if (next != null && found.piece == next.piece) { // merge equal blocks
+                        val merged = found.piece.next()
+                        set(square, merged)
+                        set(next.square, null)
+                        pieceMoves += PieceMoveMerge(found, next, PlacedPiece(merged, square)).also {
                             score += it.points()
                         }
+                        if (!board.allowResultingTileToMerge) {
+                            square = square.nextToIterate(direction)
+                        }
+                    } else {
+                        if (found.square != square) {
+                            pieceMoves += PieceMoveOne(found, square).also {
+                                score += it.points()
+                            }
+                        }
+                        set(square, found.piece)
+                        square = square.nextToIterate(direction)
                     }
-                    set(square, found.piece)
-                    square = square.nextToIterate(direction)
                 }
             }
+            val plyRetries = if (prevAttempt == null) 0 else prevAttempt.retries + 1
+            val ply = Ply.userPly(plyEnum, gameClock.playedSeconds, plyRetries, pieceMoves)
+            retries += ply.retries
+            if (ply.isValid(board)) {
+                PlyAndPosition(ply, this)
+            } else {
+                board.emptyPosition
+            }
         }
-        val plyRetries = if (prevAttempt == null) 0 else prevAttempt.retries + 1
-        val ply = Ply.userPly(plyEnum, gameClock.playedSeconds, plyRetries, pieceMoves)
-        retries += ply.retries
-        if (ply.isValid(board)) {
-            PlyAndPosition(ply, this)
-        } else board.emptyPosition
     }
 
     /** Starting from the square, search for a block in the direction */
@@ -252,13 +256,13 @@ class GamePosition(
     }
 
     fun toMap(): Map<String, Any> = mapOf(
-        keyPlyNumber to plyNumber,
-        keyPieces to pieces.map { it?.id ?: 0 },
-        keyScore to score,
-        keyDateTime to startingDateTime.format(DateFormat.FORMAT1),
-        keyPlayedSeconds to gameClock.playedSeconds
+        KEY_PLY_NUMBER to plyNumber,
+        KEY_PIECES to pieces.map { it?.id ?: 0 },
+        KEY_SCORE to score,
+        KEY_DATE_TIME to startingDateTime.format(DateFormat.FORMAT1),
+        KEY_PLAYED_SECONDS to gameClock.playedSeconds
     ).let {
-        if (retries == 0) it else it + (keyRetries to retries)
+        if (retries == 0) it else it + (KEY_RETRIES to retries)
     }
 
     override fun toString(): String = "$plyNumber. pieces:" + pieces.mapIndexed { ind, piece ->
@@ -269,18 +273,18 @@ class GamePosition(
 
         fun fromJson(boardIn: Board? = null, json: Any, myContext: MyContext? = null): GamePosition? {
             val aMap: Map<String, Any> = json.parseJsonMap()
-            val pieces: Array<Piece?> = aMap[keyPieces]?.parseJsonArray()
+            val pieces: Array<Piece?> = aMap[KEY_PIECES]?.parseJsonArray()
                 ?.map { Piece.fromId(it as Int) }?.toTypedArray()
                 ?: return null
             val boardSize: BoardSizeEnum = fromIntSizeOrNull(pieces.size) ?: return null
             val board = boardIn?.also { if (it.boardSize != boardSize) return null }
                 ?: myContext?.let { Board(myContext.settings, boardSize) }
                 ?: throw IllegalArgumentException("No Board or Settings provided")
-            val score: Int = aMap[keyScore] as Int? ?: return null
-            val dateTime: DateTimeTz = aMap[keyDateTime]?.let { DateTime.parse(it as String) } ?: return null
-            val playedSeconds: Int = aMap[keyPlayedSeconds] as Int? ?: 0
-            val retries: Int = aMap[keyRetries] as Int? ?: 0
-            val plyNumber: Int = aMap[keyPlyNumber] as Int? ?: aMap[keyPlyNumberV1] as Int? ?: 0
+            val score: Int = aMap[KEY_SCORE] as Int? ?: return null
+            val dateTime: DateTimeTz = aMap[KEY_DATE_TIME]?.let { DateTime.parse(it as String) } ?: return null
+            val playedSeconds: Int = aMap[KEY_PLAYED_SECONDS] as Int? ?: 0
+            val retries: Int = aMap[KEY_RETRIES] as Int? ?: 0
+            val plyNumber: Int = aMap[KEY_PLY_NUMBER] as Int? ?: aMap[KEY_PLY_NUMBER_V1] as Int? ?: 0
             return GamePosition(
                 board,
                 pieces,

@@ -23,7 +23,6 @@ fun ViewData.selectTheme(myContext: MyContext) = myWindow("select_theme") {
             addTo(window)
         }
 
-
     suspend fun showOptions(handler: (ColorThemeEnum) -> Unit) {
         val oldButtons = buttons
         buttons = listOf(

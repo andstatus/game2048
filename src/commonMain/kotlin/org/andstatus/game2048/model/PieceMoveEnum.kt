@@ -8,6 +8,6 @@ enum class PieceMoveEnum(val id: String) {
     DELAY("delay");
 
     companion object {
-        fun fromId(value: String): PieceMoveEnum? = values().firstOrNull { it.id == value}
+        fun fromId(value: String): PieceMoveEnum? = values().firstOrNull { it.id == value }
     }
 }

@@ -1,8 +1,9 @@
 import korlibs.korge.gradle.korge
-import java.util.*
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.korge)
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
 project.afterEvaluate {
@@ -17,15 +18,17 @@ project.afterEvaluate {
     }
 }
 
-gradle.taskGraph.whenReady(closureOf<TaskExecutionGraph> {
-    println("Found ${allTasks.size} tasks in task graph: $this")
-    allTasks.forEach { task ->
-        println(task)
-        task.dependsOn.forEach { dep ->
-            println("  - $dep")
+gradle.taskGraph.whenReady(
+    closureOf<TaskExecutionGraph> {
+        println("Found ${allTasks.size} tasks in task graph: $this")
+        allTasks.forEach { task ->
+            println(task)
+            task.dependsOn.forEach { dep ->
+                println("  - $dep")
+            }
         }
     }
-})
+)
 
 korge {
     id = "org.andstatus.game2048"
@@ -61,27 +64,27 @@ korge {
         <provider android:name="org.andstatus.game2048.data.FileProvider"
             android:authorities="org.andstatus.game2048.data.FileProvider"
             android:exported="true" />
-		<activity android:name=".MyMainActivity"
-			android:banner="@drawable/app_banner"
-			android:icon="@drawable/app_icon"
-			android:label="2048 Open Fun Game"
-			android:logo="@drawable/app_icon"
-			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-			android:screenOrientation="sensor"
-			android:exported="true"
-		>
-			<intent-filter>
-				<action android:name="android.intent.action.MAIN"/>
-				<category android:name="android.intent.category.LAUNCHER"/>
-			</intent-filter>
-		</activity>
-        <!-- comment out auto-generated activity   
+        <activity android:name=".MyMainActivity"
+            android:banner="@drawable/app_banner"
+            android:icon="@drawable/app_icon"
+            android:label="2048 Open Fun Game"
+            android:logo="@drawable/app_icon"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:screenOrientation="sensor"
+            android:exported="true"
+        >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- comment out auto-generated activity
         """.trimIndent()
     )
     androidManifestChunk(
         """
-        -->    
-	</application>
+        -->
+    </application>
         """.trimIndent()
     )
 
@@ -90,8 +93,8 @@ korge {
     targetAndroid()
 }
 
-//try {
+// try {
 //    tasks.named("lintVitalReportRelease").dependsOn("jvmProcessResources")
-//} catch (e: Exception) {
+// } catch (e: Exception) {
 //    // Ignored
-//}
+// }

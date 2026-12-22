@@ -63,7 +63,6 @@ class AppBar private constructor(val viewData: ViewData, private val appBarButto
 
     companion object {
         suspend fun ViewData.setupAppBar(): AppBar {
-
             suspend fun AppBarButtonsEnum.button(handler: () -> Unit): EButton =
                 EButton(this, this@setupAppBar.barButton(this.icon, handler))
 

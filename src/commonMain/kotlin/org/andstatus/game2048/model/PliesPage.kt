@@ -2,9 +2,9 @@ package org.andstatus.game2048.model
 
 import kotlinx.atomicfu.atomic
 
-private const val keyPageNumber = "page"
-private const val keyFirstPlyNumber = "first"
-private const val keyCount = "count"
+private const val KEY_PAGE_NUMBER = "page"
+private const val KEY_FIRST_PLY_NUMBER = "first"
+private const val KEY_COUNT = "count"
 
 class PliesPage(
     val shortRecord: ShortRecord,
@@ -45,9 +45,9 @@ class PliesPage(
     }
 
     fun toHeaderMap(): Map<String, Any> = mapOf(
-        keyPageNumber to pageNumber,
-        keyFirstPlyNumber to firstPlyNumber,
-        keyCount to count
+        KEY_PAGE_NUMBER to pageNumber,
+        KEY_FIRST_PLY_NUMBER to firstPlyNumber,
+        KEY_COUNT to count
     )
 
     fun toJson(): String = PliesPageData.toJson(load())
@@ -65,9 +65,9 @@ class PliesPage(
 
         fun fromId(shortRecord: ShortRecord, pageNumberIn: Int, jsonHeader: Any): PliesPage =
             jsonHeader.parseJsonMap().let {
-                val pageNumber: Int = it[keyPageNumber] as Int? ?: 0
-                val plyNumber: Int = it[keyFirstPlyNumber] as Int? ?: 0
-                val count: Int = it[keyCount] as Int? ?: 0
+                val pageNumber: Int = it[KEY_PAGE_NUMBER] as Int? ?: 0
+                val plyNumber: Int = it[KEY_FIRST_PLY_NUMBER] as Int? ?: 0
+                val count: Int = it[KEY_COUNT] as Int? ?: 0
                 if (pageNumber != pageNumberIn) throw IllegalArgumentException("Wrong page number stored: $pageNumber at $pageNumberIn position")
                 PliesPage(shortRecord, pageNumber, plyNumber, count, null)
             }

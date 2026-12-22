@@ -1,16 +1,17 @@
 package org.andstatus.game2048.model
 
-class PlyAndPosition(val ply:Ply, val position: GamePosition) {
+class PlyAndPosition(val ply: Ply, val position: GamePosition) {
 
     fun copy(plyNew: Ply = ply.copy()): PlyAndPosition = PlyAndPosition(
         plyNew,
-        with (position) {
+        with(position) {
             GamePosition(board, pieces.copyOf(), score, startingDateTime, gameClock.copy(), retries, plyNumber)
         }
     )
 
     override fun equals(other: Any?): Boolean {
-        return other is PlyAndPosition && ply.plyEnum == other.ply.plyEnum &&
+        return other is PlyAndPosition &&
+            ply.plyEnum == other.ply.plyEnum &&
             position.plyNumber == other.position.plyNumber
     }
 

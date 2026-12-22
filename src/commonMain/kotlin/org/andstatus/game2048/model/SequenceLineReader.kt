@@ -37,7 +37,8 @@ class SequenceLineReader(private val sequence: Sequence<String>) : AutoCloseable
             Result.failure(
                 Exception(
                     "parseNext failed while parsing '$toParse' pos ${strReader.pos}," +
-                        "\nprevious parsed: '$previousRead'", t
+                        "\nprevious parsed: '$previousRead'",
+                    t
                 )
             )
         }

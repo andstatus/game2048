@@ -1,38 +1,38 @@
 package org.andstatus.game2048.model
 
-private const val keyPieceMoveEnum = "move"
-private const val keyPieceMoveEnumV1 = "moveName"
-private const val keyFirst = "first"
-private const val keySecond = "second"
-private const val keyMerged = "merged"
-private const val keyDestination = "destination"
-private const val keyPosition = "board"
+private const val KEY_PIECE_MOVE_ENUM = "move"
+private const val KEY_PIECE_MOVE_ENUM_V1 = "moveName"
+private const val KEY_FIRST = "first"
+private const val KEY_SECOND = "second"
+private const val KEY_MERGED = "merged"
+private const val KEY_DESTINATION = "destination"
+private const val KEY_POSITION = "board"
 
 sealed class PieceMove(val pieceMoveEnum: PieceMoveEnum) {
     open fun points() = 0
 
     fun toMap(): Map<String, Any> = when (this) {
         is PieceMoveOne -> mapOf(
-            keyPieceMoveEnum to pieceMoveEnum.id,
-            keyFirst to first.toMap(),
-            keyDestination to destination.toMap()
+            KEY_PIECE_MOVE_ENUM to pieceMoveEnum.id,
+            KEY_FIRST to first.toMap(),
+            KEY_DESTINATION to destination.toMap()
         )
 
         is PieceMoveMerge -> mapOf(
-            keyPieceMoveEnum to pieceMoveEnum.id,
-            keyFirst to first.toMap(),
-            keySecond to second.toMap(),
-            keyMerged to merged.toMap()
+            KEY_PIECE_MOVE_ENUM to pieceMoveEnum.id,
+            KEY_FIRST to first.toMap(),
+            KEY_SECOND to second.toMap(),
+            KEY_MERGED to merged.toMap()
         )
 
         is PieceMovePlace -> mapOf(
-            keyPieceMoveEnum to pieceMoveEnum.id,
-            keyFirst to first.toMap()
+            KEY_PIECE_MOVE_ENUM to pieceMoveEnum.id,
+            KEY_FIRST to first.toMap()
         )
 
         is PieceMoveLoad -> mapOf(
-            keyPieceMoveEnum to pieceMoveEnum.id,
-            keyPosition to position.toMap()
+            KEY_PIECE_MOVE_ENUM to pieceMoveEnum.id,
+            KEY_POSITION to position.toMap()
         )
 
         is PieceMoveDelay -> emptyMap()
@@ -42,41 +42,45 @@ sealed class PieceMove(val pieceMoveEnum: PieceMoveEnum) {
         fun fromJson(board: Board, json: Any): PieceMove? {
             val aMap: Map<String, Any> = json.parseJsonMap()
             val moveEnum =
-                (aMap[keyPieceMoveEnum] ?: aMap[keyPieceMoveEnumV1])?.let { PieceMoveEnum.fromId(it as String) }
+                (aMap[KEY_PIECE_MOVE_ENUM] ?: aMap[KEY_PIECE_MOVE_ENUM_V1])?.let { PieceMoveEnum.fromId(it as String) }
             return when (moveEnum) {
                 PieceMoveEnum.ONE -> {
-                    val first = aMap[keyFirst]?.let { PlacedPiece.fromJson(board, it) }
-                    val destination = aMap[keyDestination]?.let { Square.fromJson(board, it) }
-                    return if (first != null && destination != null)
+                    val first = aMap[KEY_FIRST]?.let { PlacedPiece.fromJson(board, it) }
+                    val destination = aMap[KEY_DESTINATION]?.let { Square.fromJson(board, it) }
+                    return if (first != null && destination != null) {
                         PieceMoveOne(first, destination)
-                    else
-                        null;
+                    } else {
+                        null
+                    }
                 }
 
                 PieceMoveEnum.MERGE -> {
-                    val first = aMap[keyFirst]?.let { PlacedPiece.fromJson(board, it) }
-                    val second = aMap[keySecond]?.let { PlacedPiece.fromJson(board, it) }
-                    val merged = aMap[keyMerged]?.let { PlacedPiece.fromJson(board, it) }
-                    return if (first != null && second != null && merged != null)
+                    val first = aMap[KEY_FIRST]?.let { PlacedPiece.fromJson(board, it) }
+                    val second = aMap[KEY_SECOND]?.let { PlacedPiece.fromJson(board, it) }
+                    val merged = aMap[KEY_MERGED]?.let { PlacedPiece.fromJson(board, it) }
+                    return if (first != null && second != null && merged != null) {
                         PieceMoveMerge(first, second, merged)
-                    else
-                        null;
+                    } else {
+                        null
+                    }
                 }
 
                 PieceMoveEnum.PLACE -> {
-                    val first = aMap[keyFirst]?.let { PlacedPiece.fromJson(board, it) }
-                    return if (first != null)
+                    val first = aMap[KEY_FIRST]?.let { PlacedPiece.fromJson(board, it) }
+                    return if (first != null) {
                         PieceMovePlace(first)
-                    else
-                        null;
+                    } else {
+                        null
+                    }
                 }
 
                 PieceMoveEnum.LOAD -> {
-                    val position = aMap[keyPosition]?.let { GamePosition.fromJson(board, it) }
-                    return if (position != null)
+                    val position = aMap[KEY_POSITION]?.let { GamePosition.fromJson(board, it) }
+                    return if (position != null) {
                         PieceMoveLoad(position)
-                    else
-                        null;
+                    } else {
+                        null
+                    }
                 }
 
                 PieceMoveEnum.DELAY -> null

@@ -70,7 +70,7 @@ fun ViewsForTesting.viewsTest2(
     block: suspend Stage.() -> Unit
 ): AsyncEntryPointResult = suspendTest(timeout = timeout, cond = cond) {
     viewsLog.init()
-    //suspendTest(timeout = timeout, cond = { !OS.isAndroid && !OS.isJs && !OS.isNative }) {
+    // suspendTest(timeout = timeout, cond = { !OS.isAndroid && !OS.isJs && !OS.isNative }) {
     KorgeRunner.prepareViewsBase(
         views,
         gameWindow,
@@ -102,7 +102,7 @@ fun ViewsForTesting.viewsTest2(
     withTimeoutNullable(timeout ?: TimeSpan.NIL) {
         while (!completed) {
             delay(15)
-            delayFrame() //simulateFrame() is private
+            delayFrame() // simulateFrame() is private
             dispatcher.executePending(availableTime = 1.seconds)
         }
         if (completedException != null) throw completedException
@@ -117,13 +117,17 @@ fun ViewData.modelAndViews() =
     "Model:     " + presenter.model.gamePosition.pieces.mapIndexed { ind, piece ->
         ind.toString() + ":" + (piece?.text ?: "-")
     } +
-        (if (presenter.model.history.currentGame.shortRecord.bookmarks.isNotEmpty())
-            "  bookmarks: " + presenter.model.history.currentGame.shortRecord.bookmarks.size
-        else "") +
+        (
+            if (presenter.model.history.currentGame.shortRecord.bookmarks.isNotEmpty()) {
+                "  bookmarks: " + presenter.model.history.currentGame.shortRecord.bookmarks.size
+            } else {
+                ""
+            }
+        ) +
         "\n" +
         "BoardViews:" + presenter.boardViews.blocksOnBoard.mapIndexed { ind, list ->
-        ind.toString() + ":" + (if (list.isEmpty()) "-" else list.joinToString(transform = { it.piece.text }))
-    }
+            ind.toString() + ":" + (if (list.isEmpty()) "-" else list.joinToString(transform = { it.piece.text }))
+        }
 
 fun ViewData.currentGameString(): String = "CurrentGame " + presenter.model.history.currentGame.toLongString()
 
@@ -136,7 +140,9 @@ suspend fun ViewData.waitForNextPresented(action: suspend () -> Any? = { null })
     action()
     waitFor("Next presented after $counter1") {
         counter1 < presenter.presentedCounter.value &&
-            presenter.mainViewShown.value && !presenter.isPresenting.value && !gameIsLoading.value
+            presenter.mainViewShown.value &&
+            !presenter.isPresenting.value &&
+            !gameIsLoading.value
     }
 }
 

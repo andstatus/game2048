@@ -7,7 +7,7 @@ import korlibs.time.seconds
 import kotlinx.atomicfu.AtomicRef
 import org.andstatus.game2048.presenter.Presenter
 
-private const val platformSourceFolder = "jvmMain"
+private const val PLATFORM_SOURCE_FOLDER = "jvmMain"
 
 inline fun <T> Iterable<T>.meanBy(selector: (T) -> Int): Int {
     var sum = 0L
@@ -34,12 +34,12 @@ fun <T> AtomicRef<T>.update(updater: (T) -> T): T {
 }
 
 fun Presenter.shareTextCommon(actionTitle: String, fileName: String, value: Sequence<String>) {
-    Console.log("---- $platformSourceFolder, shareText '$fileName' start")
+    Console.log("---- $PLATFORM_SOURCE_FOLDER, shareText '$fileName' start")
     Console.log("Title: $actionTitle")
     value.forEach { line ->
         Console.log(line)
     }
-    Console.log("---- $platformSourceFolder, shareText '$fileName' end")
+    Console.log("---- $PLATFORM_SOURCE_FOLDER, shareText '$fileName' end")
     asyncShowMainView()
 }
 
