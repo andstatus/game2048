@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Длинная случайная игра</string>
   <string name="app_name">2048 Открытая Забавная Игра</string>
   <string name="best">ЛУЧШИЙ</string>
+  <string name="board_size">Размер</string>
   <string name="dark">Тёмная</string>
   <string name="delete_game">Удалить игру</string>
   <string name="device_default">По умолчанию</string>

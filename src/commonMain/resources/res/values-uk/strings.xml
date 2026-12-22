@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Найдовша випадкова гра</string>
   <string name="app_name">2048 Open Fun Game</string>
   <string name="best">РЕКОРД</string>
+  <string name="board_size">Розмір</string>
   <string name="dark">Темна</string>
   <string name="delete_game">Видалити гру</string>
   <string name="device_default">За замовчуванням</string>

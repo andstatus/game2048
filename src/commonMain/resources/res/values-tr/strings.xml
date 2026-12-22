@@ -7,6 +7,7 @@
   <string name="ai_longest_random">En uzun rastgele oyun</string>
   <string name="app_name">2048 Açık Eğlence Oyunu</string>
   <string name="best">En iyi</string>
+  <string name="board_size">Boyut</string>
   <string name="dark">Koyu</string>
   <string name="delete_game">Oyunu sil</string>
   <string name="device_default">Cihaz varsayılanı</string>

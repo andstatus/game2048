@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Nejdelší náhodná hra</string>
   <string name="app_name">2048 Hra s otevřenou zábavou</string>
   <string name="best">NEJLEPŠÍ</string>
+  <string name="board_size">Velikost</string>
   <string name="dark">Tmavý</string>
   <string name="delete_game">Odstranit hru</string>
   <string name="device_default">Výchozí nastavení</string>

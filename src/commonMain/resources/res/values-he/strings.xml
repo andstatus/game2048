@@ -7,6 +7,7 @@
   <string name="ai_longest_random">מקסימום משחק אקראי</string>
   <string name="app_name">2048 משחק מהנה פתוח</string>
   <string name="best">שיא</string>
+  <string name="board_size">גודל</string>
   <string name="dark">כהה</string>
   <string name="delete_game">מחיקת המשחק</string>
   <string name="device_default">ברירת המחדל של המכשיר</string>

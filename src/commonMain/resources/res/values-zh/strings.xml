@@ -7,6 +7,7 @@
   <string name="ai_longest_random">随机模拟步数最多</string>
   <string name="app_name">2048 开放趣味游戏</string>
   <string name="best">最高</string>
+  <string name="board_size">大小</string>
   <string name="dark">深色</string>
   <string name="delete_game">删除游戏记录</string>
   <string name="device_default">系统配色</string>

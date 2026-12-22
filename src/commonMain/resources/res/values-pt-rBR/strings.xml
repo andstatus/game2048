@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Jogo aleatório mais longo</string>
   <string name="app_name">2048 Open Fun Game</string>
   <string name="best">MELHOR</string>
+  <string name="board_size">Tamanho</string>
   <string name="dark">Escuro</string>
   <string name="delete_game">Excluir jogo</string>
   <string name="device_default">Padrão do dispositivo</string>

@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Juego aleatorio más largo</string>
   <string name="app_name">2048 Abierto Juego Divertivo</string>
   <string name="best">MEJOR</string>
+  <string name="board_size">Tamaño</string>
   <string name="dark">Oscuro</string>
   <string name="delete_game">Borrar juego</string>
   <string name="device_default">Dispositivo predeterminado</string>

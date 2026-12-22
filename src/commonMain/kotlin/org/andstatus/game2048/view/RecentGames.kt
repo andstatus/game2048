@@ -1,5 +1,6 @@
 package org.andstatus.game2048.view
 
+import korlibs.image.font.getTextBounds
 import korlibs.image.text.TextAlignment
 import korlibs.korge.annotations.KorgeExperimental
 import korlibs.korge.ui.uiScrollable
@@ -15,35 +16,41 @@ import org.andstatus.game2048.model.ShortRecord
 @OptIn(KorgeExperimental::class)
 fun ViewData.showRecentGames(recentGames: List<ShortRecord>) = myWindow("recent_games") {
     val listTop = winTop + cellMargin + buttonSize + buttonMargin
-    val nItems = recentGames.size
     val itemHeight = buttonSize
-    val textWidth = winWidth * 2
     val textSize = defaultTextSize
-
-    fun Container.rowText(value: String, xPosition: Float) = text(
-        value, textSize,
-        gameColors.buttonText, font, TextAlignment.MIDDLE_LEFT
-    ) {
-        position(xPosition, itemHeight / 2)
+    val columnKeys = listOf("score", "board_size", "last_changed", "duration", "id", "note")
+    val headers = columnKeys.map { stringResources.label(it) }
+    val rows = recentGames.sortedByDescending { it.finalPosition.startingDateTime }.map { game ->
+        game.id to listOf(
+            game.finalPosition.score.toString(),
+            stringResources.label(game.board.boardSize.labelKey),
+            game.finalPosition.startingDateTimeString,
+            game.finalPosition.gameClock.playedSecondsString,
+            game.id.toString(),
+            game.note
+        )
     }
 
-    fun Container.oneRow(
-        index: Int, score: String, lastChanged: String, duration: String, id: String,
-        note: String, action: () -> Unit
-    ) {
+    fun textWidth(value: String): Double = font.getTextBounds(textSize.toDouble(), value).width
+
+    val minimumWidths = listOf(3.1, 2.0, 6.4, 4.6, 1.4, 0.0)
+    val columnWidths = minimumWidths.mapIndexed { column, minimumWidth ->
+        val headerWidth = textWidth(headers[column])
+        val valueWidth = rows.maxOfOrNull { (_, values) -> textWidth(values[column]) } ?: 0.0
+        maxOf(textSize * minimumWidth, maxOf(headerWidth, valueWidth) + cellMargin)
+    }
+    val columnEdges = columnWidths.runningFold(cellMargin.toDouble()) { left, width -> left + width }
+    val rowWidth = maxOf(winWidth * 2, columnEdges.last())
+
+    fun Container.oneRow(index: Int, values: List<String>, action: () -> Unit) {
         container {
-            roundRect(Size(textWidth, itemHeight), RectCorners(buttonRadius), fill = gameColors.buttonBackground)
-            var xPos = cellMargin
-            rowText(score, xPos)
-            xPos += textSize * 3.1f
-            rowText(lastChanged, xPos)
-            xPos += textSize * 6.4f
-            rowText(duration, xPos)
-            xPos += textSize * 4.6f
-            rowText(id, xPos)
-            if (note.isNotBlank()) {
-                xPos += textSize * 1.4f
-                rowText(note, xPos)
+            roundRect(Size(rowWidth, itemHeight), RectCorners(buttonRadius), fill = gameColors.buttonBackground)
+            values.forEachIndexed { column, value ->
+                if (value.isNotBlank()) {
+                    text(value, textSize, gameColors.buttonText, font, TextAlignment.MIDDLE_LEFT) {
+                        position(columnEdges[column], itemHeight / 2)
+                    }
+                }
             }
 
             position(0.0f, index * (itemHeight + cellMargin))
@@ -57,23 +64,11 @@ fun ViewData.showRecentGames(recentGames: List<ShortRecord>) = myWindow("recent_
         scaledHeight = winTop + winHeight - listTop - cellMargin
         backgroundColor = gameColors.stageBackground
     }) {
-        oneRow(
-            0, stringResources.label("score"), stringResources.label("last_changed"),
-            stringResources.label("duration"), stringResources.label("id"),
-            stringResources.label("note")
-        ) {}
-
-        recentGames.sortedByDescending { it.finalPosition.startingDateTime }.forEachIndexed { index, game ->
-            oneRow(
-                index + 1,
-                game.finalPosition.score.toString(),
-                game.finalPosition.startingDateTimeString,
-                game.finalPosition.gameClock.playedSecondsString,
-                game.id.toString(),
-                game.note
-            ) {
+        oneRow(0, headers) {}
+        rows.forEachIndexed { index, (id, values) ->
+            oneRow(index + 1, values) {
                 window.removeFromParent()
-                presenter.onHistoryItemClick(game.id)
+                presenter.onHistoryItemClick(id)
             }
         }
     }

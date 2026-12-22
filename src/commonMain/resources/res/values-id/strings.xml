@@ -7,6 +7,7 @@
   <string name="ai_longest_random">main acak terpanjang</string>
   <string name="app_name">2048 Open Fun Game</string>
   <string name="best">TERBAIK</string>
+  <string name="board_size">Ukuran</string>
   <string name="dark">Gelap</string>
   <string name="delete_game">Hapus permainan</string>
   <string name="device_default">Perangkat menurut bawaan</string>

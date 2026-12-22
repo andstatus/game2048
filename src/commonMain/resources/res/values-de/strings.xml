@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Längste zufällige Folge</string>
   <string name="app_name">2048 Open Fun Game</string>
   <string name="best">HÖCHSTERGEBNIS</string>
+  <string name="board_size">Größe</string>
   <string name="dark">Dunkel</string>
   <string name="delete_game">Spiel löschen</string>
   <string name="device_default">Gerätestandard</string>

@@ -7,6 +7,7 @@
   <string name="ai_longest_random">최장 무작위 플레이</string>
   <string name="app_name">2048 재미있는 오픈 게임</string>
   <string name="best">최고</string>
+  <string name="board_size">크기</string>
   <string name="dark">어둡게</string>
   <string name="delete_game">게임 삭제</string>
   <string name="device_default">기기 기본값</string>

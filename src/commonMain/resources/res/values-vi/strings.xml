@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Nước đi ngẫu nhiên dài nhất</string>
   <string name="app_name">Trò chơi 2048 mở vui vẻ</string>
   <string name="best">TỐT NHẤT</string>
+  <string name="board_size">Kích cỡ</string>
   <string name="dark">Tối</string>
   <string name="delete_game">Xóa trò chơi</string>
   <string name="device_default">Mặc định thiết bị</string>

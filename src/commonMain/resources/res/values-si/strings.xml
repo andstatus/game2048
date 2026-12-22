@@ -7,6 +7,7 @@
   <string name="ai_longest_random">දිගම අහඹු සෙල්ලම</string>
   <string name="app_name">2048 ඕපන් ෆන් ගේම්</string>
   <string name="best">හොඳම</string>
+  <string name="board_size">ප්‍රමාණය</string>
   <string name="dark">අඳුරු</string>
   <string name="delete_game">ක්රීඩාව මකන්න</string>
   <string name="device_default">උපාංගය පෙරනිමිය</string>

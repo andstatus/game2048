@@ -7,6 +7,7 @@
   <string name="ai_longest_random">Najdłuższa losowa gra</string>
   <string name="app_name">2048 Otwarta Gra</string>
   <string name="best">NAJLEPSZE</string>
+  <string name="board_size">Rozmiar</string>
   <string name="dark">Ciemny</string>
   <string name="delete_game">Usuń grę</string>
   <string name="device_default">Domyślny urządzenia</string>
